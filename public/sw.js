@@ -1,6 +1,6 @@
 // Guarda el juego en el dispositivo cuando el jugador pulsa «Descargar». Si no lo ha pulsado, no interviene.
 const C = 'az-datos'; let L = null;
-const lee = async k => { const r = await (await caches.open(C)).match(k); return r ? r.json() : null; };
+const lee = async k => { if (!await caches.has(C)) return null; const r = await (await caches.open(C)).match(k); return r ? r.json() : null; };
 const usa = async l => { L = l; await (await caches.open(C)).put('/_actual', new Response(JSON.stringify(l))); };
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
@@ -15,6 +15,7 @@ async function archivo(req, p) {
   const c = await caches.open(C), k = p + '?h=' + q[0], r = await c.match(k); if (r) return r;
   const n = await fetch(req); if (n.ok && n.status === 200) c.put(k, n.clone()).catch(() => { }); return n;
 }
+self.addEventListener('message', e => { if (e.data === 'olvida') L = null; });
 self.addEventListener('fetch', e => {
   const u = new URL(e.request.url); if (e.request.method !== 'GET' || u.origin !== location.origin || u.pathname === '/ws' || u.pathname === '/salud' || u.pathname === '/archivos.json' || e.request.headers.has('range')) return;
   if (e.request.mode === 'navigate') { e.respondWith(pagina(e.request)); return; }
