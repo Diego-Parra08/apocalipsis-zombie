@@ -6,6 +6,13 @@ Juego 3D cooperativo de supervivencia zombie en una ciudad en ruinas. Se juega e
 
 El servidor es gratuito y se duerme cuando nadie juega. Si tarda en abrir la primera vez, espera un minuto.
 
+![Ciudad](capturas/humo.jpg)
+
+| | |
+| --- | --- |
+| ![Vestíbulo](capturas/vestibulo.jpg) | ![Móvil](capturas/movil.jpg) |
+| ![Azotea](capturas/azotea.jpg) | ![Puerto](capturas/puerto.jpg) |
+
 ## Cómo se juega
 
 De día saqueas edificios y haces misiones. De noche defiendes el refugio. Hay dos modos:
