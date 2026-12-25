@@ -14,7 +14,7 @@
     "restaurar": "node tools/restaurar.mjs",
     "prueba:historia": "esbuild tools/test/historia.ts --bundle --platform=node --format=esm --outfile=tools/test/.hist.mjs --external:recast-navigation --log-level=error && node tools/test/.hist.mjs",
     "prueba:noches": "esbuild tools/test/super.ts --bundle --platform=node --format=esm --outfile=tools/test/.super.mjs --external:recast-navigation --log-level=error && NP=3 node tools/test/.super.mjs",
-    "prueba:multi": "node tools/test/multi.mjs ws://127.0.0.1:8080/ws 20"
+    "prueba:multi": "node tools/test/multi.mjs ws://127.0.0.1:${PORT:-8080}/ws 20"
   },
   "devDependencies": {
     "@fontsource/barlow-condensed": "^5.3.1",

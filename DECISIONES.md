@@ -34,3 +34,14 @@ Diego no estaba delante mientras se hacía el juego, así que aquí queda cada e
 - La calidad automática elige según la tarjeta gráfica y luego baja la resolución si no se llega a la velocidad buscada.
 - De lejos se dibujan versiones ligeras de coches, árboles y muebles, y solo se envían a la gráfica las partes de la ciudad que se ven.
 - La sangre se puede desactivar: entonces sale polvo.
+
+## Añadido a última hora (25 de diciembre por la tarde)
+
+- **Rascacielos.** El centro financiero sube hasta 52 plantas (187 m) con cuerpos escalonados, dos fachadas nuevas y remates. Por encima de la segunda planta las fachadas usan menos geometría para que no pese. Solo se visitan las plantas bajas de las torres nuevas.
+- **Noche.** Se veía demasiado negra. Ahora hay luz de luna y un ajuste de brillo.
+- **Coches.** Hay 18 que funcionan, de tres tipos (turismo, todoterreno y furgoneta), y 4 gasolineras. La física la calcula quien conduce y el servidor rechaza saltos imposibles. Los pasajeros pueden disparar; quien conduce, no.
+- **Heridas.** Los números buscan que pasen cosas sin agobiar: en una historia completa salen unos 15 rasguños, 10 hemorragias, 3 fracturas y 1 o 2 mordeduras. En solitario son algo menos frecuentes.
+- **Paredes.** El pico abre huecos en tabiques y muros finos con suelo al otro lado. No rompe pilares gruesos, plantas macizas ni los muros del refugio, para que nadie deje sin protección al equipo. Los zombies cruzan los huecos si les conviene.
+- **Armas.** Cada personaje empieza con un arma de mano distinta y ninguna de fuego. Se consiguen saqueando, matando zombies o en la mesa. Si aún no llevas ninguna de fuego, la segunda caja que registres trae una pistola, para no llegar a la primera noche sin nada.
+- **Descarga.** Es una aplicación web instalable, no un `.exe`: un ejecutable sin firma haría saltar los avisos de Windows y no serviría en el móvil.
+- **Cielo.** Nubarrones siempre, resplandor de incendios en el horizonte y rayos cada pocos segundos, con el trueno retrasado según la distancia. En Ajustes se pueden apagar los destellos, por si a alguien le molestan.

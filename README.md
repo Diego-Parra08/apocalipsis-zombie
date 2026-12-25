@@ -6,12 +6,12 @@ Juego 3D cooperativo de supervivencia zombie en una ciudad en ruinas. Se juega e
 
 El servidor es gratuito y se duerme cuando nadie juega. Si tarda en abrir la primera vez, espera un minuto.
 
-![Ciudad](capturas/humo.jpg)
+![Rayo sobre la ciudad](capturas/rayo.jpg)
 
 | | |
 | --- | --- |
 | ![Vestíbulo](capturas/vestibulo.jpg) | ![Móvil](capturas/movil.jpg) |
-| ![Azotea](capturas/azotea.jpg) | ![Puerto](capturas/puerto.jpg) |
+| ![Coche](capturas/coche.jpg) | ![Noche](capturas/noche.jpg) |
 
 ## Cómo se juega
 
@@ -36,8 +36,29 @@ Para jugar con amigos: «Jugar con amigos», crea una sala y comparte el enlace 
 | Hablar (si eliges «pulsar para hablar») | V | «Voz» |
 | Mensajes rápidos, marcar un punto | T, Z o rueda | «Avisar», tocar el mapa |
 | Cambiar de arma | 1, 2, 3 o rueda | «Arma» |
+| Subir y bajar de un coche | E | «Usar», «Bajar» |
+| Conducir | WASD, Espacio (freno de mano), F (faros), clic (claxon) | Pulgar izquierdo, «Freno», «Claxon» |
+| Echar gasolina, reparar el motor | Mantener E detrás o delante del coche | Mantener «Usar» |
+| Romper una pared | Golpearla con el pico (unos 5 golpes) | «Golpear» |
+| Pantalla completa | Alt+Intro o el botón del menú | Botón del menú |
 
 Las teclas se cambian en Ajustes. También funciona un mando estándar.
+
+### Heridas
+
+| Herida | Qué hace | Cómo se cura |
+| --- | --- | --- |
+| Rasguño | Casi nada, pero se puede infectar | Venda limpia |
+| Hemorragia | Pierdes vida y atraes a los zombies | Venda limpia |
+| Fractura | No puedes correr ni rodar | Tablilla (madera y tela) |
+| Infección | Fiebre: te cansas antes y pierdes vida | Antibióticos |
+| Mordedura | Mata en 8 minutos | Suero: en el hospital o en la mesa (12 de químicos y 1 antibiótico) |
+
+El botiquín cura casi todo, menos una mordedura.
+
+### Descargarlo
+
+El botón «Descargar» del menú lo instala como aplicación y guarda los archivos para jugar en solitario sin conexión.
 
 ## Ejecutarlo en tu ordenador
 
@@ -82,6 +103,8 @@ Si algún día hay que crear el servicio desde cero: *New → Web Service → Pu
 | --- | --- |
 | Historia completa con jugador automático | `npm run prueba:historia` |
 | 10 noches de supervivencia | `npm run prueba:noches` |
+| Coche con pasajeros en cooperativo | `node tools/test/coche-multi.mjs` |
+| Descarga y juego sin conexión | `node tools/test/descarga.mjs` |
 | 10 jugadores, desconexión y reconexión | `npm run prueba:multi` (con `npm start` abierto) |
 
 Más información: [DECISIONES.md](DECISIONES.md), [PENDIENTE.md](PENDIENTE.md), [PROGRESO.md](PROGRESO.md) y [CREDITOS.md](CREDITOS.md).

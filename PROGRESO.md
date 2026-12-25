@@ -14,7 +14,7 @@
 | 6. Misiones, jefe final y desenlace | Hecha |
 | 7. Móvil, sonido, rendimiento y pulido | Hecha |
 
-Peticiones añadidas después: nombre «Apocalipsis Zombie», gráficos bajos para móviles, vestíbulo con la gente de la sala, 10 personajes con habilidades, minimapa ampliable, muertes realistas, zombies que corren si te ven, 10 jugadores, río y edificios visitables.
+Peticiones añadidas después: nombre «Apocalipsis Zombie», gráficos bajos para móviles, vestíbulo con la gente de la sala, 10 personajes con habilidades, minimapa ampliable, muertes realistas, zombies que corren si te ven, 10 jugadores, río, edificios visitables, rascacielos, vestíbulo con personajes grandes que se giran, descarga, pantalla completa, coches con gasolina, daño de caída, heridas, paredes que se rompen con pico, arma inicial por personaje armas en el botín y los zombies, y cielo de apocalipsis con rayos.
 
 ## Lista del apartado 9
 
@@ -22,7 +22,7 @@ Peticiones añadidas después: nombre «Apocalipsis Zombie», gráficos bajos pa
 | --- | --- | --- |
 | La historia se completa | Sí | Jugador automático de principio a fin: 1 jugador (unos 77 minutos de juego yendo directo) y 4 jugadores |
 | Supervivencia, 10 noches | Sí | Equipos automáticos de 3, 6 y 10 jugadores. Un jugador automático solo y sin esquivar aguanta unas 4 |
-| 5 barrios con interiores y ruinas escalables | Sí | 103 de 119 edificios visitables; se llega andando a todas las misiones y a 2385 de 2386 cajas |
+| 5 barrios con interiores y ruinas escalables | Sí | 100 de 123 edificios visitables; se llega andando a todas las misiones y a 2339 de 2340 cajas |
 | 5 zombies y el jefe, sin atascarse | Sí | Si alguno se queda parado 7 segundos, se recoloca solo |
 | Fabricar, mejorar, construir y reparar | Sí | Recorrido automático pulsando las teclas y botones reales |
 | 10 jugadores a la vez, corte y reconexión | Sí | 10 conexiones contra el servidor publicado: 10 actualizaciones por segundo, 131 MB. Tres navegadores y 7 jugadores simulados en local |
@@ -30,18 +30,22 @@ Peticiones añadidas después: nombre «Apocalipsis Zombie», gráficos bajos pa
 | Ordenador y móvil táctil | Sí, simulado | Toques simulados en pantalla de 844 × 390 |
 | Rendimiento medido | Sí | Tabla de abajo |
 | Sin errores en la consola | Sí | Guiones de interfaz, móvil, combate, final y paseo por la ciudad |
+| Coches | Sí | Subir, conducir, chocar, atropellar, repostar, reparar, explotar y bajar. En cooperativo, con pasajero, desconexión y un tercero que lo ve |
+| Heridas | Sí | Cada una aparece, no se cura sin su remedio y se cura con él. La mordedura mata y se cura con suero |
+| Paredes | Sí | 14 huecos en edificios distintos: los zombies cruzaron los 14 |
+| Descarga | Sí | Descargar, cortar la red, cargar y jugar en Chrome |
 | Publicado con enlace | Sí | Render, plan gratuito |
 
 ## Rendimiento
 
 Tiempo de dibujar un fotograma en el PC de Diego (gráfica integrada AMD Radeon, de gama baja), con la pestaña oculta. Son datos prudentes: con el juego a la vista la gráfica suele ir más rápida.
 
-| Calidad | Resolución | Refugio | Río | Centro | Fotogramas por segundo aproximados |
-| --- | --- | --- | --- | --- | --- |
-| Baja | 836 × 628 | 12,3 ms | 11,3 ms | 13,5 ms | 74 a 88 |
-| Media | 942 × 706 | 21,1 ms | 21,9 ms | 23,1 ms | 43 a 47 |
-| Alta | 1178 × 884 | 45,1 ms | 48,0 ms | 53,5 ms | 19 a 22 |
-| Ultra | 1178 × 884 | 56,6 ms | 62,2 ms | 77,8 ms | 13 a 18 |
+| Calidad | Resolución | Refugio | Río | Centro 1 | Centro 2 | Fotogramas por segundo aproximados |
+| --- | --- | --- | --- | --- | --- | --- |
+| Baja | 836 × 628 | 11,4 ms | 13,9 ms | 16,3 ms | 15,4 ms | 61 a 88 |
+| Media | 942 × 706 | 24,4 ms | 23,3 ms | 26,9 ms | 27,0 ms | 37 a 43 |
+| Alta | 1076 × 806 | 49,1 ms | 51,5 ms | 65,9 ms | 54,1 ms | 15 a 20 |
+| Ultra | 1178 × 884 | 66,1 ms | 75,4 ms | 89,2 ms | 80,2 ms | 11 a 15 |
 
 Alta y Ultra están pensadas para una tarjeta gráfica dedicada. No se han podido medir en una.
 
