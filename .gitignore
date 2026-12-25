@@ -3,3 +3,6 @@ dist/
 *.log
 .cache/
 capturas/tmp/
+public/w/n_*.bin
+public/w/*.bin
+tools/test/.*.mjs

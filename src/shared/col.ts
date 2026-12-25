@@ -1,0 +1,122 @@
+// Mundo de colisiones compartido por cliente y servidor: terreno por alturas + cajas orientadas en una rejilla
+export type V3 = [number, number, number];
+export const S = 800, H = 400, CELL = 8, GN = 104, G0 = -416;
+export interface Hit { t: number; x: number; y: number; z: number; nx: number; ny: number; nz: number; box: number; mat: number; }
+const F = 24; // floats por caja: centro3 mitad3 matriz9 aabb6 mat1 id1 libre1
+export class ColWorld {
+  hm!: Float32Array; holes!: Uint8Array; hn = 0; n = 0; d = new Float32Array(0);
+  start!: Uint32Array; list!: Uint32Array; stamp = new Uint32Array(0); st = 1;
+  dyn = new Map<number, Float32Array>(); dynArr: Float32Array[] = [];
+  static pack(c: V3, h: V3, q: number[], mat = 0, id = 0): Float32Array {
+    const o = new Float32Array(F), [x, y, z, w] = q; o.set(c, 0); o.set(h, 3);
+    const m = [1 - 2 * (y * y + z * z), 2 * (x * y + z * w), 2 * (x * z - y * w), 2 * (x * y - z * w), 1 - 2 * (x * x + z * z), 2 * (y * z + x * w), 2 * (x * z + y * w), 2 * (y * z - x * w), 1 - 2 * (x * x + y * y)];
+    o.set(m, 6); // columnas: ejeX, ejeY, ejeZ
+    for (let a = 0; a < 3; a++) { const e = Math.abs(m[a]) * h[0] + Math.abs(m[3 + a]) * h[1] + Math.abs(m[6 + a]) * h[2]; o[15 + a] = c[a] - e; o[18 + a] = c[a] + e; }
+    o[21] = mat; o[22] = id; return o;
+  }
+  load(boxes: Float32Array, hm: Float32Array, hn: number, holes: Uint8Array) { // boxes: 11 floats (c,h,q,mat)
+    this.hm = hm; this.hn = hn; this.holes = holes; const n = this.n = boxes.length / 11; this.d = new Float32Array(n * F);
+    for (let i = 0; i < n; i++) { const b = boxes.subarray(i * 11, i * 11 + 11); this.d.set(ColWorld.pack([b[0], b[1], b[2]], [b[3], b[4], b[5]], [b[6], b[7], b[8], b[9]], b[10], i), i * F); }
+    const cnt = new Uint32Array(GN * GN + 1), D = this.d;
+    const each = (i: number, f: (c: number) => void) => { const o = i * F, x0 = this.ci(D[o + 15]), x1 = this.ci(D[o + 18]), z0 = this.ci(D[o + 17]), z1 = this.ci(D[o + 20]); for (let z = z0; z <= z1; z++) for (let x = x0; x <= x1; x++) f(z * GN + x); };
+    for (let i = 0; i < n; i++) each(i, c => cnt[c + 1]++);
+    for (let i = 0; i < GN * GN; i++) cnt[i + 1] += cnt[i];
+    this.start = cnt; this.list = new Uint32Array(cnt[GN * GN]); const fill = cnt.slice(); for (let i = 0; i < n; i++) each(i, c => { this.list[fill[c]++] = i; });
+    this.stamp = new Uint32Array(n);
+  }
+  ci(v: number) { const c = Math.floor((v - G0) / CELL); return c < 0 ? 0 : c >= GN ? GN - 1 : c; }
+  setDyn(id: number, b: Float32Array | null) { if (b) { b[22] = id; this.dyn.set(id, b); } else this.dyn.delete(id); this.dynArr = [...this.dyn.values()]; }
+  hole(x: number, z: number) { const i = Math.floor(x + H), j = Math.floor(z + H); return i < 0 || j < 0 || i >= S || j >= S ? 0 : (this.holes[(j * S + i) >> 3] >> ((j * S + i) & 7)) & 1; }
+  height(x: number, z: number) {
+    const s = (this.hn - 1) / S; let fx = (x + H) * s, fz = (z + H) * s; const m = this.hn - 1.001; fx = fx < 0 ? 0 : fx > m ? m : fx; fz = fz < 0 ? 0 : fz > m ? m : fz;
+    const i = fx | 0, j = fz | 0, a = fx - i, b = fz - j, k = j * this.hn + i, h = this.hm;
+    return (h[k] * (1 - a) + h[k + 1] * a) * (1 - b) + (h[k + this.hn] * (1 - a) + h[k + this.hn + 1] * a) * b;
+  }
+  /** Recorre las cajas cuyo AABB toca la zona */
+  query(x0: number, y0: number, z0: number, x1: number, y1: number, z1: number, f: (D: Float32Array, o: number) => boolean | void) {
+    const D = this.d; if (++this.st > 4e9) { this.stamp.fill(0); this.st = 1; }
+    const a = this.ci(x0), b = this.ci(x1), c = this.ci(z0), e = this.ci(z1);
+    for (let z = c; z <= e; z++) for (let x = a; x <= b; x++) { const k = z * GN + x; for (let p = this.start[k], pe = this.start[k + 1]; p < pe; p++) { const i = this.list[p]; if (this.stamp[i] === this.st) continue; this.stamp[i] = this.st; const o = i * F; if (D[o + 15] > x1 || D[o + 18] < x0 || D[o + 16] > y1 || D[o + 19] < y0 || D[o + 17] > z1 || D[o + 20] < z0) continue; if (f(D, o)) return; } }
+    for (const q of this.dynArr) { if (q[15] > x1 || q[18] < x0 || q[16] > y1 || q[19] < y0 || q[17] > z1 || q[20] < z0) continue; if (f(q, 0)) return; }
+  }
+  private pc = [0, 0, 0, 0, 0, 0]; // punto empujado y normal
+  push(p: number[], r: number, D: Float32Array, o: number): number {
+    const dx = p[0] - D[o], dy = p[1] - D[o + 1], dz = p[2] - D[o + 2];
+    const lx = dx * D[o + 6] + dy * D[o + 7] + dz * D[o + 8], ly = dx * D[o + 9] + dy * D[o + 10] + dz * D[o + 11], lz = dx * D[o + 12] + dy * D[o + 13] + dz * D[o + 14];
+    const hx = D[o + 3], hy = D[o + 4], hz = D[o + 5];
+    const cx = lx < -hx ? -hx : lx > hx ? hx : lx, cy = ly < -hy ? -hy : ly > hy ? hy : ly, cz = lz < -hz ? -hz : lz > hz ? hz : lz;
+    let ex = lx - cx, ey = ly - cy, ez = lz - cz, d2 = ex * ex + ey * ey + ez * ez; if (d2 >= r * r) return 0;
+    let pen: number;
+    if (d2 > 1e-10) { const d = Math.sqrt(d2); pen = r - d; ex /= d; ey /= d; ez /= d; }
+    else { const px = hx - Math.abs(lx), py = hy - Math.abs(ly), pz = hz - Math.abs(lz); ex = ey = ez = 0; if (py <= px && py <= pz) { ey = ly < 0 ? -1 : 1; pen = py + r; } else if (px <= pz) { ex = lx < 0 ? -1 : 1; pen = px + r; } else { ez = lz < 0 ? -1 : 1; pen = pz + r; } }
+    const c = this.pc; c[3] = ex * D[o + 6] + ey * D[o + 9] + ez * D[o + 12]; c[4] = ex * D[o + 7] + ey * D[o + 10] + ez * D[o + 13]; c[5] = ex * D[o + 8] + ey * D[o + 11] + ez * D[o + 14];
+    return pen;
+  }
+  /** Mueve una capsula (pies en p). Devuelve si toca suelo y el material */
+  move(p: V3, v: V3, dt: number, r: number, h: number, stepUp: number, out: { ground: boolean; mat: number; ny: number; wall: boolean }) {
+    const L = Math.hypot(v[0], v[1], v[2]) * dt, n = Math.max(1, Math.ceil(L / 0.16)), sdt = dt / n; out.ground = false; out.wall = false; out.mat = 0; out.ny = 1;
+    for (let s = 0; s < n; s++) {
+      const sx = p[0], sy = p[1], sz = p[2]; p[0] += v[0] * sdt; p[1] += v[1] * sdt; p[2] += v[2] * sdt; const wantX = p[0], wantZ = p[2];
+      this.resolve(p, v, r, h, out);
+      if (stepUp > 0 && out.wall && v[1] <= 0.5) { // intento de subir un escalon
+        const gain = (p[0] - sx) * (wantX - sx) + (p[2] - sz) * (wantZ - sz), want = (wantX - sx) ** 2 + (wantZ - sz) ** 2;
+        if (want > 1e-7 && gain < want * 0.7) {
+          const q: V3 = [sx, sy + stepUp, sz], o2 = { ground: false, mat: 0, ny: 1, wall: false }, vv: V3 = [0, 0, 0]; this.resolve(q, vv, r, h, o2);
+          if (q[1] > sy + stepUp * 0.6 && Math.hypot(q[0] - sx, q[2] - sz) < 0.05) {
+            const l = Math.sqrt(want), k = Math.max(l, 0.06) / l; q[0] += (wantX - sx) * k; q[2] += (wantZ - sz) * k; o2.wall = false; this.resolve(q, vv, r, h, o2);
+            const g2 = (q[0] - sx) * (wantX - sx) + (q[2] - sz) * (wantZ - sz);
+            if (g2 > gain + want * 0.3) { const dn = this.down(q[0], q[1] + 0.1, q[2], stepUp + 0.25, r * 0.5); if (dn > -1e8 && dn > sy + 0.03 && dn <= sy + stepUp + 0.05) { p[0] = q[0]; p[1] = dn + 0.01; p[2] = q[2]; out.ground = true; out.wall = false; this.resolve(p, vv, r, h, out); } }
+          }
+        }
+      }
+    }
+  }
+  private tmp = [0, 0, 0];
+  resolve(p: V3, v: V3, r: number, h: number, out: { ground: boolean; mat: number; ny: number; wall: boolean }) {
+    const t = this.tmp, c = this.pc;
+    for (let it = 0; it < 3; it++) {
+      let any = false;
+      this.query(p[0] - r, p[1] - 0.05, p[2] - r, p[0] + r, p[1] + h, p[2] + r, (D, o) => {
+        for (let k = 0; k < 3; k++) {
+          t[0] = p[0]; t[2] = p[2]; t[1] = k === 0 ? p[1] + r : k === 1 ? p[1] + h * 0.5 : p[1] + h - r;
+          const pen = this.push(t, r, D, o); if (pen <= 0) continue; any = true; const nx = c[3], ny = c[4], nz = c[5];
+          if (ny > 0.62) { p[1] += Math.min(pen / ny, 0.6); out.ground = true; out.ny = ny; out.mat = D[o + 21]; if (v[1] < 0) v[1] = 0; }
+          else { p[0] += nx * pen; p[2] += nz * pen; p[1] += ny < -0.3 && !out.ground ? ny * pen : ny > 0 ? ny * pen * 0.5 : 0; if (Math.abs(ny) < 0.62) out.wall = true; const d = v[0] * nx + v[2] * nz; if (d < 0) { v[0] -= nx * d; v[2] -= nz * d; } if (ny < -0.5 && v[1] > 0) v[1] = 0; }
+        }
+      });
+      if (!any) break;
+    }
+    if (!this.hole(p[0], p[2])) { const g = this.height(p[0], p[2]); if (p[1] < g && p[1] > g - 2.2) { p[1] = g; out.ground = true; out.mat = 100; if (v[1] < 0) v[1] = 0; } }
+  }
+  /** Suelo mas alto bajo un punto */
+  down(x: number, y: number, z: number, max: number, r = 0): number {
+    let best = -1e9; if (!this.hole(x, z)) { const g = this.height(x, z); if (g <= y + 0.3 && g >= y - max) best = g; }
+    const h = this.ray(x, y, z, 0, -1, 0, max); if (h && y - h.t > best) best = y - h.t; return best;
+  }
+  private hit: Hit = { t: 0, x: 0, y: 0, z: 0, nx: 0, ny: 0, nz: 0, box: -1, mat: 0 };
+  rayBox(D: Float32Array, o: number, ox: number, oy: number, oz: number, dx: number, dy: number, dz: number, best: number): number {
+    const px = ox - D[o], py = oy - D[o + 1], pz = oz - D[o + 2]; let t0 = 0, t1 = best, ax = -1, sg = 0;
+    for (let a = 0; a < 3; a++) {
+      const m = o + 6 + a * 3, e = px * D[m] + py * D[m + 1] + pz * D[m + 2], f = dx * D[m] + dy * D[m + 1] + dz * D[m + 2], h = D[o + 3 + a];
+      if (Math.abs(f) < 1e-9) { if (Math.abs(e) > h) return -1; continue; }
+      let a0 = (-h - e) / f, a1 = (h - e) / f, s = -1; if (a0 > a1) { const q = a0; a0 = a1; a1 = q; s = 1; }
+      if (a0 > t0) { t0 = a0; ax = a; sg = s; } if (a1 < t1) t1 = a1; if (t0 > t1) return -1;
+    }
+    if (ax < 0) return -1; const m = o + 6 + ax * 3, c = this.pc; c[3] = D[m] * sg; c[4] = D[m + 1] * sg; c[5] = D[m + 2] * sg; return t0;
+  }
+  ray(ox: number, oy: number, oz: number, dx: number, dy: number, dz: number, max: number, noDyn = false): Hit | null {
+    let best = max, found = false; const H1 = this.hit, D = this.d, c = this.pc; this.st++;
+    // terreno
+    { let t = 0; const st = 0.75; let prev = !this.hole(ox, oz) ? oy - this.height(ox, oz) : 1; if (prev > -0.3) while (t < max) { const nt = Math.min(max, t + Math.max(st, Math.abs(prev) * 0.35)); const x = ox + dx * nt, y = oy + dy * nt, z = oz + dz * nt; const g = this.hole(x, z) ? 1 : y - this.height(x, z); if (g < 0 && prev > 0 && g > -3) { let a = t, b = nt; for (let k = 0; k < 7; k++) { const m = (a + b) / 2; if (oy + dy * m < this.height(ox + dx * m, oz + dz * m)) b = m; else a = m; } best = b; found = true; const hx = ox + dx * b, hz = oz + dz * b, e = 0.5, ax = this.height(hx - e, hz) - this.height(hx + e, hz), az = this.height(hx, hz - e) - this.height(hx, hz + e), l = Math.hypot(ax, 1, az); H1.nx = ax / l; H1.ny = 1 / l; H1.nz = az / l; H1.box = -1; H1.mat = 100; break; } prev = g; t = nt; if (nt >= max) break; } }
+    // rejilla (DDA)
+    let cx = this.ci(ox), cz = this.ci(oz); const sx = dx > 0 ? 1 : -1, sz = dz > 0 ? 1 : -1; const tdx = Math.abs(dx) < 1e-9 ? 1e18 : CELL / Math.abs(dx), tdz = Math.abs(dz) < 1e-9 ? 1e18 : CELL / Math.abs(dz);
+    let tx = Math.abs(dx) < 1e-9 ? 1e18 : ((G0 + (cx + (sx > 0 ? 1 : 0)) * CELL) - ox) / dx, tz = Math.abs(dz) < 1e-9 ? 1e18 : ((G0 + (cz + (sz > 0 ? 1 : 0)) * CELL) - oz) / dz, t = 0;
+    for (let k = 0; k < 220 && t <= best; k++) {
+      const q = cz * GN + cx; for (let p = this.start[q], e = this.start[q + 1]; p < e; p++) { const i = this.list[p]; if (this.stamp[i] === this.st) continue; this.stamp[i] = this.st; const h = this.rayBox(D, i * F, ox, oy, oz, dx, dy, dz, best); if (h >= 0 && h < best) { best = h; found = true; H1.nx = c[3]; H1.ny = c[4]; H1.nz = c[5]; H1.box = i; H1.mat = D[i * F + 21]; } }
+      if (tx < tz) { cx += sx; t = tx; tx += tdx; } else { cz += sz; t = tz; tz += tdz; } if (cx < 0 || cz < 0 || cx >= GN || cz >= GN) break;
+    }
+    if (!noDyn) for (const b of this.dynArr) { const h = this.rayBox(b, 0, ox, oy, oz, dx, dy, dz, best); if (h >= 0 && h < best) { best = h; found = true; H1.nx = c[3]; H1.ny = c[4]; H1.nz = c[5]; H1.box = -2 - b[22]; H1.mat = b[21]; } }
+    if (!found) return null; H1.t = best; H1.x = ox + dx * best; H1.y = oy + dy * best; H1.z = oz + dz * best; return H1;
+  }
+  los(a: V3, b: V3, noDyn = false) { const dx = b[0] - a[0], dy = b[1] - a[1], dz = b[2] - a[2], l = Math.hypot(dx, dy, dz); if (l < 0.1) return true; return !this.ray(a[0], a[1], a[2], dx / l, dy / l, dz / l, l - 0.1, noDyn); }
+}

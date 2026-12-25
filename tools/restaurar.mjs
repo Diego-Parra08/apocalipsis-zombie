@@ -1,0 +1,2 @@
+// Descomprime la ciudad ya generada (deploy/web/w/*.br) en public/w para poder trabajar con "npm run dev"
+import fs from 'fs'; import zlib from 'zlib'; for (const f of fs.readdirSync('deploy/web/w')) if (f.endsWith('.br') && !fs.existsSync('public/w/' + f.slice(0, -3))) fs.writeFileSync('public/w/' + f.slice(0, -3), zlib.brotliDecompressSync(fs.readFileSync('deploy/web/w/' + f))); console.log('Listo');

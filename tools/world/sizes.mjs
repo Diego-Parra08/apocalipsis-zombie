@@ -1,0 +1,3 @@
+import { NodeIO, getBounds } from '@gltf-transform/core'; import { ALL_EXTENSIONS } from '@gltf-transform/extensions'; import fs from 'fs';
+const io = new NodeIO().registerExtensions(ALL_EXTENSIONS), o = {}; for (const f of fs.readdirSync('public/m')) { const d = await io.read('public/m/' + f); const b = getBounds(d.getRoot().listScenes()[0]); o[f.slice(0, -4)] = [0, 1, 2].map(i => +(b.max[i] - b.min[i]).toFixed(3)); if (Math.abs((b.max[0] + b.min[0]) / 2) > .3 || Math.abs(b.min[1]) > .15) console.log(f, b.min.map(x => x.toFixed(2)), b.max.map(x => x.toFixed(2))); }
+fs.writeFileSync('tools/world/sizes.json', JSON.stringify(o));
