@@ -20,6 +20,11 @@ void RE_Direct_Baja(const in IncidentLight directLight,const in vec3 geometryPos
 #define RE_Direct RE_Direct_Baja
 #undef RE_IndirectSpecular
 `;
+const MID = /* glsl */`
+void RE_IndSpec_Media(const in vec3 radiance,const in vec3 irradiance,const in vec3 clearcoatRadiance,const in vec3 geometryPosition,const in vec3 geometryNormal,const in vec3 geometryViewDir,const in vec3 geometryClearcoatNormal,const in PhysicalMaterial material,inout ReflectedLight reflectedLight){ reflectedLight.indirectDiffuse+=irradiance*RECIPROCAL_PI*material.diffuseColor; }
+#undef RE_IndirectSpecular
+#define RE_IndirectSpecular RE_IndSpec_Media
+`;
 const VP = /* glsl */`varying vec3 vWP; varying vec3 vWN;`;
 type Ex = { vp?: string; v?: string; fp?: string; map?: string; nrm?: string; rough?: string; metal?: string; uni?: Record<string, any>; key: string; vn?: string; vpos?: string };
 /** Aplica los parches a un material estandar */
@@ -38,9 +43,9 @@ export function patch<T extends THREE.Material>(m: T, ex: Ex): T {
     f = f.replace('#include <common>', '#include <common>\n' + PARS + (ex.fp ?? ''));
     if (ex.map) f = f.replace('#include <map_fragment>', ex.map); if (ex.nrm && (!low || ex.key === 'agua' || ex.key.startsWith('hierba'))) f = f.replace('#include <normal_fragment_maps>', ex.nrm);
     if (ex.rough) f = f.replace('#include <roughnessmap_fragment>', ex.rough); if (ex.metal) f = f.replace('#include <metalnessmap_fragment>', ex.metal);
-    f = f.replace('#include <lights_fragment_begin>', THREE.ShaderChunk.lights_fragment_begin.replace(/directLight\.color \*= \( directLight\.visible && receiveShadow \) \? getShadow\( directionalShadowMap\[ i \][^;]*;/, 'directLight.color *= ( directLight.visible && receiveShadow ) ? nearSh( directionalShadowMap[ i ], directionalLightShadow.shadowMapSize, directionalLightShadow.shadowBias, vDirectionalShadowCoord[ i ] ) : 1.0;\n if(UNROLLED_LOOP_INDEX==0) directLight.color*=farSh();')); f = f.replace('#include <shadowmap_pars_fragment>', '#include <shadowmap_pars_fragment>\n#ifdef USE_SHADOWMAP\n' + NSH(MODE.ns) + '\n#endif'); if (MODE.lit === 1 && /^(mundo|suelo|obj|hiedra|calco|hierba)/.test(ex.key)) f = f.replace('#include <lights_physical_pars_fragment>', '#include <lights_physical_pars_fragment>\n#undef RE_IndirectSpecular'); if (low) f = f.replace('#include <lights_physical_pars_fragment>', '#include <lights_physical_pars_fragment>\n' + CHEAP);
+    f = f.replace('#include <lights_fragment_begin>', THREE.ShaderChunk.lights_fragment_begin.replace(/directLight\.color \*= \( directLight\.visible && receiveShadow \) \? getShadow\( directionalShadowMap\[ i \][^;]*;/, 'directLight.color *= ( directLight.visible && receiveShadow ) ? nearSh( directionalShadowMap[ i ], directionalLightShadow.shadowMapSize, directionalLightShadow.shadowBias, vDirectionalShadowCoord[ i ] ) : 1.0;\n if(UNROLLED_LOOP_INDEX==0) directLight.color*=farSh();')); f = f.replace('#include <shadowmap_pars_fragment>', '#include <shadowmap_pars_fragment>\n#ifdef USE_SHADOWMAP\n' + NSH(MODE.ns) + '\n#endif'); if (MODE.lit === 1 && /^(mundo|suelo|obj|hiedra|calco|hierba)/.test(ex.key)) f = f.replace('#include <lights_physical_pars_fragment>', '#include <lights_physical_pars_fragment>\n' + MID); if (low) f = f.replace('#include <lights_physical_pars_fragment>', '#include <lights_physical_pars_fragment>\n' + CHEAP);
     f = f.replace('#include <aomap_fragment>', /* glsl */`#include <aomap_fragment>
- { vec2 sk=skyAt(vWP+vWN*1.35); float sv=max(uAmbMin,sk.r*sk.r*.35+sk.r*.65); reflectedLight.indirectDiffuse*=sv;
+ { vec2 sk=skyAt(vWP+vWN*1.35); float sv=max(uAmbMin,sk.r*sk.r*.35+sk.r*.65); reflectedLight.indirectDiffuse*=sv${ex.key.startsWith('piel') || ex.key === 'pieza' ? '*1.55' : ''};
 #ifdef STANDARD
  reflectedLight.indirectSpecular*=sv*sv;
 #endif

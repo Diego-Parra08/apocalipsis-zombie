@@ -1,0 +1,18 @@
+# Pendiente
+
+Cosas que no se han podido hacer o comprobar sin Diego.
+
+## Hace falta una persona o aparatos reales
+
+- **Voz con micrófonos y altavoces de verdad.** La conexión, el volumen según la distancia, las paredes, los silencios y la reconexión se probaron con 8 navegadores y micrófonos simulados. Falta comprobar el eco y el ruido con cascos y altavoces reales, y en redes móviles.
+- **Móviles reales.** Los controles táctiles se probaron con toques simulados a tamaño de móvil en Chrome. No se ha podido probar en un iPhone con Safari ni medir la velocidad en un Android.
+- **Mando.** Está programado con la distribución estándar, pero no se ha probado con uno físico.
+
+## Permisos que no se dieron
+
+- **Carpeta en el PC.** El permiso para Documentos y para el Escritorio salió rechazado. El código está en GitHub y en el ZIP.
+
+## Opcional
+
+- **Servidor siempre encendido.** El plan gratuito de Render se duerme tras 15 minutos sin nadie, y la primera conexión tarda cerca de un minuto. Quitarlo cuesta dinero, así que se ha dejado así.
+- **Servidor TURN propio** para la voz. No hace falta: si la conexión directa falla, la voz va por el servidor del juego.
