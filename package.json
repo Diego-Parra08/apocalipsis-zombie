@@ -1,0 +1,11 @@
+{
+  "name": "apocalipsis-zombie",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "render-build": "echo listo",
+    "start": "node deploy/server.mjs"
+  }
+}
