@@ -7,4 +7,4 @@ cv2.imwrite('public/w/suelo_a.png',g[...,[2,1,0]]); cv2.imwrite('public/w/suelo_
 node tools/world/nav.mjs
 python3 tools/world/mapa.py
 [ -x /tmp/a/sky ] || gcc -O3 -march=native -ffast-math -o /tmp/a/sky tools/world/sky.c -lm -lpthread
-/tmp/a/sky
+[ -n "$RAPIDO" ] || /tmp/a/sky
