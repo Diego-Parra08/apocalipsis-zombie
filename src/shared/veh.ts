@@ -6,7 +6,7 @@ export const VEH: Record<string, Vf> = {
   v_uaz: { n: 'Todoterreno', hl: 2.05, hw: .95, h: 1.9, wb: 2.3, r: .95, max: 21, acc: 6, hp: 150, tank: 55, sit: 4, seats: [[.38, .3, -.05], [-.38, .3, -.05], [.38, .3, -.95], [-.38, .3, -.95]], step: .5 },
   v_furgon: { n: 'Furgoneta', hl: 2.2, hw: 1.08, h: 2, wb: 2.5, r: 1.08, max: 19, acc: 4.6, hp: 180, tank: 60, sit: 6, seats: [[.45, .3, .75], [-.45, .3, .75], [.45, .3, -.2], [-.45, .3, -.2], [.45, .3, -1.1], [-.45, .3, -1.1]], step: .34 },
 };
-export const PINT = [0x7d8c94, 0x8a3a2c, 0x3d5a6b, 0xa89a78, 0x4a5a42, 0xb0aca2];
+export const PINT = [0xb9bec2, 0x9c2a20, 0x2c5480, 0xc08f2a, 0x35674a, 0xd8d2c2];
 export interface Ve { id: number; k: string; x: number; y: number; z: number; yaw: number; pit: number; rol: number; v: number; st: number; fuel: number; hp: number; tint: number; seats: number[]; mv: number; burn: number; dead: number; d: boolean; far?: number; nz?: number }
 export const pack = (c: Ve) => [c.id, c.k, +c.x.toFixed(2), +c.y.toFixed(2), +c.z.toFixed(2), +c.yaw.toFixed(3), +c.pit.toFixed(3), +c.rol.toFixed(3), +c.v.toFixed(2), +c.st.toFixed(2), +c.fuel.toFixed(2), Math.round(c.hp), c.tint, c.seats, c.burn > 0 ? 1 : 0, c.dead ? 1 : 0];
 /** Fisica de quien conduce */
