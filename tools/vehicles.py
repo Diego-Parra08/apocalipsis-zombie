@@ -48,7 +48,7 @@ def car(ob,mt,c,v,n):
     return RUST if 'metal' in mt and 'bare' in mt else DARKP if 'black' in mt or 'plastic' in mt or 'leather' in mt else PAINT
 def sedan(ob,mt,c,v,n):
     if ob=='cylinder': return RUBBER if mt=='material.004' else METAL
-    return GLASS if mt=='material.006' else (8,(50,48,46),1) if mt=='material.007' else PAINT
+    return PAINT if mt=='material.006' else GLASS if mt=='material.007' else PAINT
 if __name__=='__main__':
     grab('v_sedan','car-0/car_0.blend',sedan,L=4.5,tris=3800)
     grab('v_bus','3d-bus/3DBus_by_ajanhallinta/BUS.blend',car,L=10.8,yaw=90,tris=4500)

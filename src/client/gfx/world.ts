@@ -9,7 +9,7 @@ interface Near { shell: THREE.Mesh; det: THREE.Mesh; dec: THREE.Mesh; ivy: THREE
 interface Chunk { i: number; j: number; far: THREE.Mesh | null; near: Near | null; state: 0 | 1 | 2; ground: THREE.Mesh | null; vis: boolean }
 export class World {
   group = new THREE.Group(); chunks: Chunk[] = []; matW!: THREE.MeshStandardMaterial; matD!: THREE.MeshStandardMaterial; matI!: THREE.MeshStandardMaterial; matG!: THREE.MeshStandardMaterial; farScene = new THREE.Group(); meta: any; col = new ColWorld(); sky!: Uint8Array;
-  props = new Map<string, { parts: { im: THREE.InstancedMesh; lo: THREE.InstancedMesh; m: THREE.Matrix4 }[]; far: number; load: number; n: number; l: number; big: boolean }>(); veh = new Map<string, THREE.BufferGeometry>(); lastP = new THREE.Vector3(1e9, 0, 0); water: THREE.Mesh[] = []; hidden = new Set<number>();
+  props = new Map<string, { parts: { im: THREE.InstancedMesh; lo: THREE.InstancedMesh; m: THREE.Matrix4 }[]; far: number; load: number; n: number; l: number; big: boolean }>(); veh = new Map<string, THREE.BufferGeometry>(); matCar!: (col: number, quemado: boolean, van?: boolean) => THREE.Material; lastP = new THREE.Vector3(1e9, 0, 0); water: THREE.Mesh[] = []; hidden = new Set<number>();
   loader = new GLTFLoader(); layers = 0; q!: Q; depthInst!: THREE.MeshDepthMaterial;
   constructor(public r: THREE.WebGLRenderer) { }
   async load(q: Q, step: (l: string) => void) {
@@ -32,6 +32,17 @@ export class World {
 #ifdef USE_COLOR
  diffuseColor.rgb/=vc;
 #endif
+ }`,
+      nrm: /* glsl */`{ vec2 nx=gN.xy*2.-1.; vec3 mn=vec3(nx,sqrt(max(0.,1.-dot(nx,nx)))); normal=normalize(cotan(normal,-vViewPosition,vUW)*mn); }`,
+      rough: `float roughnessFactor=clamp(gN.b,.05,1.); ${WETF}`, metal: `float metalnessFactor=MET[int(vL)];`,
+    });
+    this.matCar = (col: number, quemado: boolean, van = false) => patch(new THREE.MeshStandardMaterial({ roughness: 1, metalness: 0, color: col, side: THREE.DoubleSide }), {
+      key: 'mundocoche' + (quemado ? 'q' : '') + (van ? 'v' : ''), uni: wu, vp: 'attribute vec4 aC; flat varying float vL; varying vec3 vT; varying vec2 vUW; varying vec3 vLP;', v: 'vLP=position*.0009765625; vL=floor(aC.a*255.+.5); vT=aC.rgb*2.; vUW=uv/512.;', fp: FP + '\nvarying vec3 vLP;',
+      map: `{ vec3 lp=vLP+diffuse*7.; vec4 tx=texture(tC,vec3(vUW,vL)); gN=texture(tN,vec3(vUW,vL)); gNz=texture2D(tNoise,lp.xz*.05+lp.yy*vec2(.13,.19)).rgb; vec3 t=vT*vT;
+ if(vL>34.5&&vL<35.5) discard; vec3 vc=max(diffuse,vec3(.02)); if(abs(vL-22.)<.5){ float q1=texture2D(tNoise,lp.xz*.21+lp.yy*vec2(.29,.17)).b,q2=texture2D(tNoise,lp.xz*.73+lp.yy*.61).g; float rm=smoothstep(${quemado ? '.30,.42' : '.60,.70'},gNz.g*.42+q1*.42+q2*.24+smoothstep(.9,.1,lp.y)*.05); vec3 rc=textureLod(tC,vec3(vUW*1.3,23.),2.).rgb; tx.rgb=mix(vec3(.23)*(.72+.5*q2)*vc*1.9,rc*vec3(1.05,.80,.62)*.62,rm); gN=mix(vec4(.5,.5,.34+.25*q2,1.),vec4(.5,.5,.92,1.),rm); }
+${van ? ` { float vy=vLP.y, vz=vLP.z, vx=abs(vLP.x); vec3 on=normalize(cross(dFdx(vLP),dFdy(vLP))); float lat=smoothstep(.55,.7,abs(on.x)), fre=smoothstep(.5,.65,abs(on.z))*step(1.4,abs(vz)); float bd=smoothstep(1.20,1.22,vy)*smoothstep(1.70,1.68,vy); float sw=abs(fract((vz+.12)/.82)-.5); float m=lat*bd*smoothstep(.40,.385,sw)*step(-1.75,vz)*step(vz,1.72); m=max(m,fre*bd*smoothstep(.05,.07,vx)*smoothstep(.86,.84,vx)); if(m>.5){ tx.rgb=vec3(.02,.024,.026); gN=vec4(.5,.5,.16,1.); t=vec3(1.); } }` : ''}
+ vec3 c=tx.rgb*t; c*=.62+.72*gNz.r; float nf=texture2D(tNoise,lp.xz*.31+lp.yy*.27).b; float up=smoothstep(.5,.92,vWN.y); float gl=step(34.5,vL)*step(vL,35.5); float du=up*smoothstep(.30,.62,gNz.g*.7+nf*.35)*.62*(1.-gl*.5); c=mix(c,vec3(.235,.19,.138)*(.7+.6*nf),du*step(vL,35.5)); float low=smoothstep(1.1,.1,lp.y)*(1.-up); c*=1.-.42*low*(.4+.8*gNz.b);
+ float mo=smoothstep(.62,.8,gNz.g+.12*low)*(.25+.75*up)*step(-2.,vWP.y)*step(vL,34.5)*(1.-step(19.5,vL)*step(vL,25.5)); c=mix(c,vec3(.075,.095,.038)*(.6+nf),mo*.12); float rk=skyAt(vWP+vWN*.8).g*uWet; c*=1.-.38*rk; diffuseColor.rgb=c;
  }`,
       nrm: /* glsl */`{ vec2 nx=gN.xy*2.-1.; vec3 mn=vec3(nx,sqrt(max(0.,1.-dot(nx,nx)))); normal=normalize(cotan(normal,-vViewPosition,vUW)*mn); }`,
       rough: `float roughnessFactor=clamp(gN.b,.05,1.); ${WETF}`, metal: `float metalnessFactor=MET[int(vL)];`,
