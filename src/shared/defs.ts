@@ -38,7 +38,7 @@ export const Z: Zt[] = [
   { n: 'Trepador', hp: 80, walk: 1.2, run: 4.7, dmg: 14, rate: 1.05, reach: 1.6, r: .4, h: 1.0, knock: 1.1, sight: 38, w: 1.6, models: 1 },
   { n: 'Gigante', hp: 900, walk: .9, run: 2.9, dmg: 38, rate: 2.2, reach: 2.6, r: .75, h: 2.9, knock: .12, sight: 34, w: 6, models: 1 },
   { n: 'Gritón', hp: 75, walk: .7, run: 3.1, dmg: 0, rate: 9, reach: 0, r: .32, h: 1.8, knock: 1, sight: 34, w: 2.5, models: 1 },
-  { n: 'El Coloso', hp: 5200, walk: 1.6, run: 3.7, dmg: 45, rate: 2.6, reach: 4.2, r: 1.2, h: 4.4, knock: 0, sight: 200, w: 40, models: 1 }];
+  { n: 'El Coloso', hp: 3800, walk: 1.6, run: 3.7, dmg: 45, rate: 2.6, reach: 4.2, r: 1.2, h: 4.4, knock: 0, sight: 200, w: 40, models: 1 }];
 // estados de animacion compartidos
 export const enum A { Idle, Walk, Run, Atk, Hit, Down, Climb, Scream, Up, Slam, Charge, Throw, Roar, Stun, Feed, Leap }
 export const DAY = 480, NIGHT = 300;
