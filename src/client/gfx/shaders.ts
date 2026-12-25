@@ -2,16 +2,16 @@
 import * as THREE from 'three';
 export const U = {
   tSky: { value: null as THREE.Data3DTexture | null }, tNoise: { value: null as THREE.Texture | null }, uSun: { value: new THREE.Vector3(0, 1, 0) }, uSunC: { value: new THREE.Color(1, 1, 1) }, uFogC: { value: new THREE.Color(.5, .5, .5) }, uFogD: { value: 0.006 }, uFogG: { value: 1 },
-  uFar: { value: null as THREE.Texture | null }, uFarM: { value: new THREE.Matrix4() }, uFarOn: { value: 0 }, uNearM: { value: new THREE.Matrix4() }, uWet: { value: 0 }, uTime: { value: 0 }, uAmbMin: { value: 0.03 }, uWind: { value: 1 },
+  uFar: { value: null as THREE.Texture | null }, uFarM: { value: new THREE.Matrix4() }, uFarOn: { value: 0 }, uNearM: { value: new THREE.Matrix4() }, uWet: { value: 0 }, uTime: { value: 0 }, uAmbMin: { value: 0.03 }, uBnc: { value: new THREE.Color(0, 0, 0) }, uWind: { value: 1 },
 };
 export const PARS = /* glsl */`
-uniform highp sampler3D tSky; uniform sampler2D tNoise; uniform vec3 uSun; uniform vec3 uSunC; uniform vec3 uFogC; uniform float uFogD; uniform float uFogG; uniform highp sampler2D uFar; uniform mat4 uFarM; uniform mat4 uNearM; uniform float uFarOn; uniform float uWet; uniform float uTime; uniform float uAmbMin;
+uniform highp sampler3D tSky; uniform sampler2D tNoise; uniform vec3 uSun; uniform vec3 uSunC; uniform vec3 uFogC; uniform float uFogD; uniform float uFogG; uniform highp sampler2D uFar; uniform mat4 uFarM; uniform mat4 uNearM; uniform float uFarOn; uniform float uWet; uniform float uTime; uniform float uAmbMin; uniform vec3 uBnc;
 varying vec3 vWP; varying vec3 vWN;
 vec2 skyAt(vec3 p){ vec3 q=vec3(p.x+400.,p.y+14.,p.z+400.)/vec3(800.,90.,800.); if(q.y>.985) return vec2(1.); return texture(tSky,q.xyz).rg; }
 float farSh(){ if(uFarOn<.5) return 1.; vec4 n=uNearM*vec4(vWP,1.); vec3 a=abs(n.xyz*2.-1.); float w=smoothstep(.86,.98,max(a.x,a.y)); if(w<=0.) return 1.; vec4 c=uFarM*vec4(vWP+vWN*.9,1.); if(c.x<0.||c.y<0.||c.x>1.||c.y>1.||c.z>1.) return 1.; float s=0.; vec2 t=vec2(1./2048.); for(int i=0;i<4;i++){ vec2 o=vec2(float(i&1),float(i>>1))-.5; s+=step(c.z-.0012,textureLod(uFar,c.xy+o*t,0.).r); } return mix(1.,s*.25,w); }
 `;
 /** Nivel de sombreado: 0 sencillo (Baja), 1 completo. ns = muestras de sombra */
-export const MODE = { lit: 1, ns: 5 }; const ALL = new Set<THREE.Material>(); export const setMode = (lit: number, ns: number) => { if (MODE.lit === lit && MODE.ns === ns) return; MODE.lit = lit; MODE.ns = ns; for (const m of ALL) m.needsUpdate = true; };
+export const MODE = { lit: 1, ns: 5 }; THREE.ShaderChunk.lights_pars_begin = THREE.ShaderChunk.lights_pars_begin.replace('pow( lightDistance, decayExponent ), 0.01', 'pow( lightDistance, decayExponent ), 0.7'); const ALL = new Set<THREE.Material>(); export const setMode = (lit: number, ns: number) => { if (MODE.lit === lit && MODE.ns === ns) return; MODE.lit = lit; MODE.ns = ns; for (const m of ALL) m.needsUpdate = true; };
 const NSH = (n: number) => /* glsl */`
 float nearSh(sampler2D m,vec2 sz,float bias,vec4 c){ c.xyz/=c.w; c.z+=bias; if(c.x<0.||c.x>1.||c.y<0.||c.y>1.||c.z>1.) return 1.; ${n < 2 ? 'return step(c.z,unpackRGBAToDepth(texture2D(m,c.xy)));' : `float g=fract(52.98*fract(dot(gl_FragCoord.xy,vec2(.0671,.00584))))*6.283,s=0.; for(int i=0;i<${n};i++){ float r=sqrt((float(i)+.5)/${n}.)*1.7,a=g+float(i)*2.39996; s+=step(c.z,unpackRGBAToDepth(textureLod(m,c.xy+vec2(cos(a),sin(a))*r/sz,0.))); } return s/${n}.;`} }`;
 const CHEAP = /* glsl */`
@@ -45,7 +45,7 @@ export function patch<T extends THREE.Material>(m: T, ex: Ex): T {
     if (ex.rough) f = f.replace('#include <roughnessmap_fragment>', ex.rough); if (ex.metal) f = f.replace('#include <metalnessmap_fragment>', ex.metal);
     f = f.replace('#include <lights_fragment_begin>', THREE.ShaderChunk.lights_fragment_begin.replace(/directLight\.color \*= \( directLight\.visible && receiveShadow \) \? getShadow\( directionalShadowMap\[ i \][^;]*;/, 'directLight.color *= ( directLight.visible && receiveShadow ) ? nearSh( directionalShadowMap[ i ], directionalLightShadow.shadowMapSize, directionalLightShadow.shadowBias, vDirectionalShadowCoord[ i ] ) : 1.0;\n if(UNROLLED_LOOP_INDEX==0) directLight.color*=farSh();')); f = f.replace('#include <shadowmap_pars_fragment>', '#include <shadowmap_pars_fragment>\n#ifdef USE_SHADOWMAP\n' + NSH(MODE.ns) + '\n#endif'); if (MODE.lit === 1 && /^(mundo|suelo|obj|hiedra|calco|hierba)/.test(ex.key)) f = f.replace('#include <lights_physical_pars_fragment>', '#include <lights_physical_pars_fragment>\n' + MID); if (low) f = f.replace('#include <lights_physical_pars_fragment>', '#include <lights_physical_pars_fragment>\n' + CHEAP);
     f = f.replace('#include <aomap_fragment>', /* glsl */`#include <aomap_fragment>
- { vec2 sk=skyAt(vWP+vWN*1.35); float sv=max(uAmbMin,sk.r*sk.r*.35+sk.r*.65); reflectedLight.indirectDiffuse*=sv${ex.key.startsWith('piel') || ex.key === 'pieza' ? '*1.55' : ''};
+ { vec2 sk=skyAt(vWP+vWN*1.35); float sv=max(uAmbMin,sk.r*sk.r*.35+sk.r*.65); reflectedLight.indirectDiffuse*=sv${ex.key.startsWith('piel') || ex.key === 'pieza' ? '*1.55' : ''}; reflectedLight.indirectDiffuse+=diffuseColor.rgb*uBnc*(1.-sk.r);
 #ifdef STANDARD
  reflectedLight.indirectSpecular*=sv*sv;
 #endif

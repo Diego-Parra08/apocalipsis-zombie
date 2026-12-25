@@ -36,7 +36,14 @@ Peticiones añadidas después: nombre «Apocalipsis Zombie», gráficos bajos pa
 
 Tiempo de dibujar un fotograma en el PC de Diego (gráfica integrada AMD Radeon, de gama baja), con la pestaña oculta. Son datos prudentes: con el juego a la vista la gráfica suele ir más rápida.
 
-@@TABLA@@
+| Calidad | Resolución | Refugio | Río | Centro | Fotogramas por segundo aproximados |
+| --- | --- | --- | --- | --- | --- |
+| Baja | 836 × 628 | 12,3 ms | 11,3 ms | 13,5 ms | 74 a 88 |
+| Media | 942 × 706 | 21,1 ms | 21,9 ms | 23,1 ms | 43 a 47 |
+| Alta | 1178 × 884 | 45,1 ms | 48,0 ms | 53,5 ms | 19 a 22 |
+| Ultra | 1178 × 884 | 56,6 ms | 62,2 ms | 77,8 ms | 13 a 18 |
+
+Alta y Ultra están pensadas para una tarjeta gráfica dedicada. No se han podido medir en una.
 
 La calidad «Auto» elige sola y baja la resolución si hace falta.
 
