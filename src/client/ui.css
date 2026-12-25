@@ -40,3 +40,7 @@ h1{font:400 clamp(44px,9.5vw,118px)/.86 'Rubik Dirt',Impact,sans-serif;margin:0;
 .hud::before{content:'';position:absolute;left:0;right:0;top:0;height:max(120px,19vh);background:linear-gradient(rgba(8,8,7,.5),rgba(8,8,7,.22) 55%,transparent);pointer-events:none}.obj,.rel{text-shadow:0 0 3px rgba(0,0,0,.9),0 1px 5px #000}
 .hud::after{content:'';position:absolute;left:0;right:0;bottom:0;height:max(120px,20vh);background:linear-gradient(transparent,rgba(8,8,7,.24) 50%,rgba(8,8,7,.5));pointer-events:none;z-index:-1}.hud::before{z-index:-1}
 .hud{isolation:isolate}
+
+.sala{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}.sala.gir{cursor:grabbing}.giro{grid-column:1;grid-row:3;align-self:end;justify-self:center;font-size:15px;color:var(--dim);text-shadow:0 1px 4px #000;pointer-events:none;transition:opacity .4s}.sala.ya .giro{opacity:0}.oc{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#ui button.ico{flex:0 0 auto;display:grid;place-items:center;padding-left:12px;padding-right:12px;position:relative}.dos{display:grid;grid-template-columns:1fr 1fr;gap:8px}#ui .tit .dos button{text-align:center;padding-left:8px;padding-right:8px}.dos button:only-child{grid-column:1/-1}
+@media (max-height:520px){.giro{grid-row:2;font-size:13px}#ui .tit nav .dos{gap:5px}}
+@media (max-width:760px) and (min-height:521px){.giro{grid-row:auto}}
