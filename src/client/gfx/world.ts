@@ -24,11 +24,15 @@ export class World {
     this.matW = patch(new THREE.MeshStandardMaterial({ roughness: 1, metalness: 0 }), {
       key: 'mundo', uni: wu, vp: 'attribute vec4 aC; flat varying float vL; varying vec3 vT; varying vec2 vUW;', v: 'vL=floor(aC.a*255.+.5); vT=aC.rgb*2.; vUW=uv/512.;', fp: FP,
       map: /* glsl */`{ vec4 tx=texture(tC,vec3(vUW,vL)); gN=texture(tN,vec3(vUW,vL)); gNz=texture2D(tNoise,vWP.xz*.017+vWP.yy*vec2(.013,.019)).rgb; vec3 t=vT*vT;
-#ifdef USE_INSTANCING_COLOR
- if(abs(vL-22.)<.5) t*=vColor.rgb*1.7;
+#ifdef USE_COLOR
+ vec3 vc=max(vColor.rgb,vec3(.03)); if(abs(vL-22.)<.5){ float q1=texture2D(tNoise,vWP.xz*.21+vWP.yy*vec2(.29,.17)).b,q2=texture2D(tNoise,vWP.xz*.73+vWP.yy*.61).g; float rm=smoothstep(.52,.63,gNz.g*.42+q1*.42+q2*.24+smoothstep(.9,.1,vWP.y)*.05); vec3 rc=textureLod(tC,vec3(vUW*1.3,23.),2.).rgb; tx.rgb=mix(vec3(.23)*(.72+.5*q2)*vc*1.9,rc*vec3(1.05,.80,.62)*.62,rm); gN=mix(vec4(.5,.5,.34+.25*q2,1.),vec4(.5,.5,.92,1.),rm); }
 #endif
  vec3 c=tx.rgb*t; c*=.62+.72*gNz.r; float nf=texture2D(tNoise,vWP.xz*.11+vWP.yy*.09).b; float up=smoothstep(.5,.92,vWN.y); float gl=step(34.5,vL)*step(vL,35.5); float du=up*smoothstep(.30,.62,gNz.g*.7+nf*.35)*.62*(1.-gl*.5); c=mix(c,vec3(.235,.19,.138)*(.7+.6*nf),du*step(vL,35.5)); float low=smoothstep(3.2,0.,vWP.y)*smoothstep(-3.,-.2,vWP.y)*(1.-up); c*=1.-.42*low*(.4+.8*gNz.b);
- float mo=smoothstep(.62,.8,gNz.g+.12*low)*(.25+.75*up)*step(-2.,vWP.y)*step(vL,34.5)*(1.-step(19.5,vL)*step(vL,25.5)); c=mix(c,vec3(.075,.095,.038)*(.6+nf),mo*.55); float rk=skyAt(vWP+vWN*.8).g*uWet; c*=1.-.38*rk; diffuseColor.rgb=c; }`,
+ float mo=smoothstep(.62,.8,gNz.g+.12*low)*(.25+.75*up)*step(-2.,vWP.y)*step(vL,34.5)*(1.-step(19.5,vL)*step(vL,25.5)); c=mix(c,vec3(.075,.095,.038)*(.6+nf),mo*.55); float rk=skyAt(vWP+vWN*.8).g*uWet; c*=1.-.38*rk; diffuseColor.rgb=c;
+#ifdef USE_COLOR
+ diffuseColor.rgb/=vc;
+#endif
+ }`,
       nrm: /* glsl */`{ vec2 nx=gN.xy*2.-1.; vec3 mn=vec3(nx,sqrt(max(0.,1.-dot(nx,nx)))); normal=normalize(cotan(normal,-vViewPosition,vUW)*mn); }`,
       rough: `float roughnessFactor=clamp(gN.b,.05,1.); ${WETF}`, metal: `float metalnessFactor=MET[int(vL)];`,
     });
