@@ -25,7 +25,7 @@ Peticiones añadidas después: nombre «Apocalipsis Zombie», gráficos bajos pa
 | Más cosas en el mapa: 9 lugares, 5 supervivientes, avión, hordas, moto, ambulancia y barcas | Hecha | Los 5 supervivientes llegan al refugio; se llega andando a 2280 de 2327 cajas |
 | Coches que no se paran con cualquier objeto | Hecha | Bidones, farolas, postes, vallas, barreras y coches rotos, también en cooperativo |
 | Salto realista | Hecha | 13 000 intentos en toda la ciudad: el 98 % de los objetos bajos y el 99 % de las barreras se pasan |
-| Más fluidez con la misma imagen | Hecha, falta medirla en una gráfica real | Comparación de capturas antes y después, y coste por fotograma |
+| Más fluidez con la misma imagen | Hecha, faltan los fotogramas por segundo con el juego a la vista | Comparación de capturas antes y después, y coste por fotograma |
 | Fácil de entender y divertido | Hecha | Guion de interfaz, historia completa y 10 noches con jugadores automáticos |
 | Imagen en la pantalla de inicio | Hecha | Capturas en ordenador y móvil |
 
@@ -51,7 +51,17 @@ Peticiones añadidas después: nombre «Apocalipsis Zombie», gráficos bajos pa
 
 ## Rendimiento
 
-**Estas medidas son de la versión del 25 de diciembre.** La del 26 dibuja menos veces cada píxel: con un procesador en lugar de tarjeta gráfica, el mismo fotograma tarda entre un 20 y un 40 % menos. Falta medirla en el PC de Diego.
+### Versión del 26 de diciembre
+
+Medida en el PC de Diego (gráfica integrada AMD Radeon, de gama baja), con la ventana del juego oculta. Es el tiempo de dibujar un fotograma en calidad Media.
+
+| | Versión del 25 | Versión del 26 |
+| --- | --- | --- |
+| 942 × 706, según el sitio | 23,3 a 27,0 ms | 18,8 a 22,4 ms |
+
+Los puntos de medida no son exactamente los mismos, así que la comparación es aproximada: cerca de un 20 % menos. Además, el juego baja la resolución interna hasta que la gráfica llega a unos 14 ms, y un filtro recupera la nitidez. Los fotogramas por segundo reales no se han podido medir, porque el navegador frena las ventanas ocultas.
+
+### Versión del 25 de diciembre
 
 Tiempo de dibujar un fotograma en el PC de Diego (gráfica integrada AMD Radeon, de gama baja), con la pestaña oculta. Son datos prudentes: con el juego a la vista la gráfica suele ir más rápida.
 

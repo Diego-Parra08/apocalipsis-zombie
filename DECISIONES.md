@@ -57,5 +57,5 @@ Diego no estaba delante mientras se hacía el juego, así que aquí queda cada e
 - **Una misión a la vez.** Antes se veían cuatro objetivos juntos y confundía. Ahora hay uno, con flechas en el suelo hasta él. Se puede cambiar de misión cuando se quiera.
 - **Consejos.** Cada uno sale una sola vez, cuando pasa lo que explica.
 - **Retos.** Siempre hay dos. Dan material y, cada tres, 5 de vida máxima (25 como mucho).
-- **Fluidez.** Cada píxel se calculaba entre dos y tres veces; ahora casi siempre una. La resolución interna baja sola si la tarjeta gráfica no llega a 60 fotogramas por segundo, y un filtro devuelve la nitidez. En Ajustes se puede desactivar.
+- **Fluidez.** Cada píxel se calculaba entre dos y tres veces; ahora casi siempre una. La resolución interna baja sola si la tarjeta gráfica no llega a 60 fotogramas por segundo, y un filtro devuelve la nitidez. En Ajustes se puede desactivar. En Baja y Media el filtro es ligero, porque el de más calidad (FSR) costaba 4 ms en la gráfica de Diego.
 - **Memoria.** Los móviles usan texturas de objetos más pequeñas, para que el navegador no cierre la página.
