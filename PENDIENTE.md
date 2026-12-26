@@ -9,6 +9,8 @@ Cosas que no se han podido hacer o comprobar sin Diego.
 - **Fotogramas por segundo con el juego a la vista.** El tiempo de dibujo ya está medido en el PC de Diego, pero con la ventana oculta el navegador limita los fotogramas. En Ajustes, «Mostrar FPS» enseña los fotogramas por segundo y la resolución.
 - **Mando.** Está programado con la distribución estándar, pero no se ha probado con uno físico.
 
+- **Programa de Windows en un PC normal.** Se ha instalado y abierto en un Windows de GitHub, que no tiene tarjeta gráfica. Falta verlo en un ordenador de verdad: velocidad, mando y sonido.
+
 ## Permisos que no se dieron
 
 - **Carpeta en el PC.** El permiso para Documentos y para el Escritorio salió rechazado. El código está en GitHub y en el ZIP.
@@ -17,3 +19,4 @@ Cosas que no se han podido hacer o comprobar sin Diego.
 
 - **Servidor siempre encendido.** El plan gratuito de Render se duerme tras 15 minutos sin nadie, y la primera conexión tarda cerca de un minuto. Quitarlo cuesta dinero, así que se ha dejado así.
 - **Servidor TURN propio** para la voz. No hace falta: si la conexión directa falla, la voz va por el servidor del juego.
+- **Que la web se actualice sola.** Ahora hay que pulsar un botón en Render con el PC de Diego encendido. Si conecta su cuenta de GitHub en Render, se actualizará sola con cada cambio.

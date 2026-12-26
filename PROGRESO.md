@@ -29,6 +29,18 @@ Peticiones añadidas después: nombre «Apocalipsis Zombie», gráficos bajos pa
 | Fácil de entender y divertido | Hecha | Guion de interfaz, historia completa y 10 noches con jugadores automáticos |
 | Imagen en la pantalla de inicio | Hecha | Capturas en ordenador y móvil |
 
+## Segunda tanda del 26 de diciembre
+
+| Qué | Estado | Cómo se ha comprobado |
+| --- | --- | --- |
+| Coches que no se caen al vacío | Hecho | `tools/test/caidas.ts`: 4000 viajes, 345 km |
+| Terreno dibujado igual que se pisa | Hecho | Comparando alturas y capturas |
+| Furgoneta y ambulancia del derecho | Hecho | Capturas por delante y por detrás |
+| Movimiento del personaje | Hecho | Midiendo cuánto resbala el pie: al trotar, 9 % de la velocidad; antes, cerca del 90 % |
+| Menús que caben enteros | Hecho | `guiones/menus.js` en cinco tamaños |
+| Progreso, ventajas, logros y tres partidas | Hecho | `guiones/progreso.js`: 18 comprobaciones |
+| Programa de Windows | Hecho | Se fabrica y se prueba en un Windows de GitHub |
+
 ## Lista del apartado 9
 
 | Punto | Resultado | Cómo se comprobó |

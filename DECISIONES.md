@@ -43,7 +43,7 @@ Diego no estaba delante mientras se hacía el juego, así que aquí queda cada e
 - **Heridas.** Los números buscan que pasen cosas sin agobiar: en una historia completa salen unos 15 rasguños, 10 hemorragias, 3 fracturas y 1 o 2 mordeduras. En solitario son algo menos frecuentes.
 - **Paredes.** El pico abre huecos en tabiques y muros finos con suelo al otro lado. No rompe pilares gruesos, plantas macizas ni los muros del refugio, para que nadie deje sin protección al equipo. Los zombies cruzan los huecos si les conviene.
 - **Armas.** Cada personaje empieza con un arma de mano distinta y ninguna de fuego. Se consiguen saqueando, matando zombies o en la mesa. Si aún no llevas ninguna de fuego, la segunda caja que registres trae una pistola, para no llegar a la primera noche sin nada.
-- **Descarga.** Es una aplicación web instalable, no un `.exe`: un ejecutable sin firma haría saltar los avisos de Windows y no serviría en el móvil.
+- **Descarga.** Al principio era solo una aplicación web instalable. Desde el 26 de diciembre hay también un programa para Windows, porque Diego lo pidió.
 - **Cielo.** Nubarrones siempre, resplandor de incendios en el horizonte y rayos cada pocos segundos, con el trueno retrasado según la distancia. En Ajustes se pueden apagar los destellos, por si a alguien le molestan.
 
 ## Mejoras del 26 de diciembre
@@ -59,3 +59,16 @@ Diego no estaba delante mientras se hacía el juego, así que aquí queda cada e
 - **Retos.** Siempre hay dos. Dan material y, cada tres, 5 de vida máxima (25 como mucho).
 - **Fluidez.** Cada píxel se calculaba entre dos y tres veces; ahora casi siempre una. La resolución interna baja sola si la tarjeta gráfica no llega a 60 fotogramas por segundo, y un filtro devuelve la nitidez. En Ajustes se puede desactivar. En Baja y Media el filtro es ligero, porque el de más calidad (FSR) costaba 4 ms en la gráfica de Diego.
 - **Memoria.** Los móviles usan texturas de objetos más pequeñas, para que el navegador no cierre la página.
+
+## Segunda tanda del 26 de diciembre
+
+- **Caída al vacío.** Al salir de un hundimiento por el lateral, el coche atravesaba la pared de tierra. Ahora la tierra empinada frena el coche y las cuestas normales se suben. Si aun así algo cayera fuera del mundo, vuelve al último sitio bueno. En 4000 viajes automáticos por toda la ciudad (345 km) no cae ninguno; antes caían 64 de 1500.
+- **El suelo que se ve es el que se pisa.** Se dibujaba con menos detalle del que tenía, y en los hundimientos se diferenciaban hasta 2 metros. Por eso había coches y bidones flotando.
+- **Furgoneta y ambulancia.** El modelo estaba puesto al revés.
+- **Movimiento.** Se midió cuánto avanza cada animación para que los pies no patinen. Sin apuntar, el cuerpo gira hacia donde camina; al apuntar o golpear, mira al frente. Los pies se apoyan en cuestas y escalones, y con la pierna rota se cojea.
+- **Menús.** Ninguno se desplaza: las casillas se encogen hasta que cabe todo. Se comprueba en cinco tamaños de pantalla, de 667 × 375 a 1920 × 1080. Los dibujos salen de los modelos 3D del juego.
+- **Progreso.** Las ventajas son pequeñas (como mucho, un 25 a 50 % en una sola cosa) para que un jugador nuevo pueda jugar con uno veterano. Todos los personajes siguen disponibles desde el principio: no se bloquea nada que ya se podía usar.
+- **Dónde se guarda.** En el dispositivo. El servidor gratuito borra sus archivos al reiniciarse, así que no sirve para guardar cuentas. A cambio hay copias en un archivo. El programa de Windows guarda además una copia propia en su carpeta de datos.
+- **Programa de Windows.** Usa Electron, que lleva su propio navegador, para que el juego vaya igual en todos los ordenadores. Pesa más, pero no depende de lo que haya instalado. Al abrirse mira en GitHub si hay archivos nuevos, baja solo los que cambian y los usa la próxima vez.
+- **Sin firma.** Firmar un programa cuesta dinero cada año, así que Windows avisa la primera vez. Está explicado junto al botón de descarga.
+

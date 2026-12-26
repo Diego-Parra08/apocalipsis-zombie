@@ -1,8 +1,9 @@
 # Apocalipsis Zombie
 
-Juego 3D cooperativo de supervivencia zombie en una ciudad en ruinas. Se juega en el navegador, sin instalar nada, solo o con hasta 9 amigos.
+Juego 3D cooperativo de supervivencia zombie en una ciudad en ruinas. Solo o con hasta 9 amigos.
 
-**Jugar: <https://apocalipsis-zombie-f9g5.onrender.com>**
+- **Jugar en el navegador:** <https://apocalipsis-zombie-f9g5.onrender.com>
+- **Descargar para Windows:** [Apocalipsis-Zombie-Instalador.exe](https://github.com/Diego-Parra08/apocalipsis-zombie/releases/latest/download/Apocalipsis-Zombie-Instalador.exe)
 
 El servidor es gratuito y se duerme cuando nadie juega. Si tarda en abrir la primera vez, espera un minuto.
 
@@ -13,6 +14,7 @@ El servidor es gratuito y se duerme cuando nadie juega. Si tarda en abrir la pri
 | ![Vestíbulo](capturas/vestibulo.jpg) | ![Móvil](capturas/movil.jpg) |
 | ![Coche](capturas/coche.jpg) | ![Noche](capturas/noche.jpg) |
 | ![Misión y mapa](capturas/guia.jpg) | ![Saltar una barrera](capturas/salto.jpg) |
+| ![Mochila](capturas/mochila.jpg) | ![Progreso](capturas/progreso.jpg) |
 
 ## Cómo se juega
 
@@ -47,7 +49,7 @@ Para jugar con amigos: «Jugar con amigos», crea una sala y comparte el enlace 
 | Romper una pared | Golpearla con el pico (unos 5 golpes) | «Golpear» |
 | Pantalla completa | Alt+Intro o el botón del menú | Botón del menú |
 
-Las teclas se cambian en Ajustes. También funciona un mando estándar.
+Las teclas se cambian en Ajustes. También funciona un mando estándar. En los menús, las flechas eligen, Q y E cambian de pestaña y el doble clic usa o fabrica.
 
 ### Heridas
 
@@ -61,9 +63,18 @@ Las teclas se cambian en Ajustes. También funciona un mando estándar.
 
 El botiquín cura casi todo, menos una mordedura.
 
+### Progreso
+
+- La partida se guarda sola cada 20 segundos y al salir. Hay tres huecos.
+- Lo que haces da experiencia. Cada nivel da puntos para ventajas que valen en todas tus partidas: más vida, más sitio en la mochila, fabricar más barato…
+- Hay 24 logros y una pantalla de estadísticas.
+- El progreso está en cada dispositivo. Para llevarlo a otro: Partidas, «Guardar copia», y en el otro «Cargar copia».
+
 ### Descargarlo
 
-El botón «Descargar» del menú lo instala como aplicación y guarda los archivos para jugar en solitario sin conexión.
+**En Windows 10 u 11:** baja el [instalador](https://github.com/Diego-Parra08/apocalipsis-zombie/releases/latest/download/Apocalipsis-Zombie-Instalador.exe) y ábrelo. Crea un icono en el escritorio, funciona sin internet en solitario y se actualiza solo. Windows puede avisar de que no conoce el programa, porque no lleva una firma de pago: pulsa «Más información» y «Ejecutar de todas formas».
+
+**En el móvil o en otros ordenadores:** el botón «Descargar» del menú lo instala como aplicación del navegador y guarda los archivos para jugar en solitario sin conexión.
 
 ## Ejecutarlo en tu ordenador
 
@@ -88,6 +99,7 @@ npm run build       # vuelve a preparar deploy/
 
 | Carpeta | Qué hay |
 | --- | --- |
+| `escritorio/` | El programa de Windows. GitHub lo fabrica, lo prueba y lo publica cuando cambia algo de esa carpeta. |
 | `src/shared` | Reglas del juego, zombies, choques y datos de armas y personajes |
 | `src/client` | Gráficos, sonido, controles, menús y voz |
 | `src/server` | Servidor de salas |
