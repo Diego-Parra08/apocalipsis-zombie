@@ -42,7 +42,7 @@ export const S = 800, Hf = 400, HN = 801;
 export class Terrain {
   h = new Float32Array(HN * HN); holes = new Uint8Array(S * S / 8); gm = new Uint8Array(S * S * 4); // R acera/solar G arena B hierba A escombro
   lock = new Uint8Array(HN * HN);
-  at(x: number, z: number) { const fx = Math.max(0, Math.min(HN - 1.001, x + Hf)), fz = Math.max(0, Math.min(HN - 1.001, z + Hf)), i = fx | 0, j = fz | 0, a = fx - i, b = fz - j, k = j * HN + i, h = this.h; return (h[k] * (1 - a) + h[k + 1] * a) * (1 - b) + (h[k + HN] * (1 - a) + h[k + HN + 1] * a) * b; }
+  at(x: number, z: number) { const fx = Math.max(0, Math.min(HN - 1.001, x + Hf)), fz = Math.max(0, Math.min(HN - 1.001, z + Hf)), i = fx | 0, j = fz | 0, a = fx - i, b = fz - j, k = j * HN + i, h = this.h; const h10 = h[k + 1], h01 = h[k + HN]; if (a + b <= 1) return h[k] + a * (h10 - h[k]) + b * (h01 - h[k]); const h11 = h[k + HN + 1]; return h11 + (1 - a) * (h01 - h11) + (1 - b) * (h10 - h11); }
   isHole(x: number, z: number) { const i = Math.floor(x + Hf), j = Math.floor(z + Hf); if (i < 0 || j < 0 || i >= S || j >= S) return 0; const k = j * S + i; return (this.holes[k >> 3] >> (k & 7)) & 1; }
   hole(x0: number, z0: number, x1: number, z1: number) { for (let j = Math.floor(z0 + Hf); j < z1 + Hf; j++) for (let i = Math.floor(x0 + Hf); i < x1 + Hf; i++) { const k = j * S + i; this.holes[k >> 3] |= 1 << (k & 7); } }
   each(x0: number, z0: number, x1: number, z1: number, f: (x: number, z: number, k: number) => void) { for (let j = Math.max(0, Math.ceil(z0 + Hf)); j <= Math.min(HN - 1, z1 + Hf); j++) for (let i = Math.max(0, Math.ceil(x0 + Hf)); i <= Math.min(HN - 1, x1 + Hf); i++) f(i - Hf, j - Hf, j * HN + i); }

@@ -47,7 +47,7 @@ export class ColWorld {
   height(x: number, z: number) {
     const s = (this.hn - 1) / S; let fx = (x + H) * s, fz = (z + H) * s; const m = this.hn - 1.001; fx = fx < 0 ? 0 : fx > m ? m : fx; fz = fz < 0 ? 0 : fz > m ? m : fz;
     const i = fx | 0, j = fz | 0, a = fx - i, b = fz - j, k = j * this.hn + i, h = this.hm;
-    return (h[k] * (1 - a) + h[k + 1] * a) * (1 - b) + (h[k + this.hn] * (1 - a) + h[k + this.hn + 1] * a) * b;
+    const h10 = h[k + 1], h01 = h[k + this.hn]; if (a + b <= 1) return h[k] + a * (h10 - h[k]) + b * (h01 - h[k]); const h11 = h[k + this.hn + 1]; return h11 + (1 - a) * (h01 - h11) + (1 - b) * (h10 - h11); // los mismos triangulos que se dibujan
   }
   /** Recorre las cajas cuyo AABB toca la zona */
   query(x0: number, y0: number, z0: number, x1: number, y1: number, z1: number, f: (D: Float32Array, o: number) => boolean | void) {
