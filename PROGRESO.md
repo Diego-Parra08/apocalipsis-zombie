@@ -40,7 +40,7 @@ Peticiones añadidas después: nombre «Apocalipsis Zombie», gráficos bajos pa
 | Menús que caben enteros | Hecho | `guiones/menus.js` en cinco tamaños |
 | Progreso, ventajas, logros y tres partidas | Hecho | `guiones/progreso.js`: 18 comprobaciones |
 | Programa de Windows | Hecho | Se fabrica y se prueba en un Windows de GitHub |
-- Manos en los vehículos: en la moto se agarra el manillar, en los coches un volante que gira y en la barca el timón.
+| Manos en el manillar, el volante y el timón | Hecho | Capturas de la moto, los coches y la barca, y `coche-multi.mjs` |
 
 ## Lista del apartado 9
 
