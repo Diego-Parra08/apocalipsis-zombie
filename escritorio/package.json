@@ -1,0 +1,23 @@
+{
+  "name": "apocalipsis-zombie",
+  "productName": "Apocalipsis Zombie",
+  "version": "1.0.0",
+  "description": "Apocalipsis Zombie para Windows",
+  "author": "Diego Parra",
+  "license": "UNLICENSED",
+  "private": true,
+  "main": "principal.js",
+  "scripts": { "juego": "node preparar.mjs", "prueba": "electron . --prueba", "instalador": "node preparar.mjs && electron-builder --win nsis --x64 --publish never" },
+  "devDependencies": { "electron": "45.8.2", "electron-builder": "^26.0.0" },
+  "build": {
+    "appId": "com.apocalipsiszombie.juego",
+    "productName": "Apocalipsis Zombie",
+    "files": ["principal.js", "puente.js", "package.json"],
+    "extraResources": [{ "from": "juego", "to": "juego" }],
+    "electronLanguages": ["es", "en-US"],
+    "compression": "maximum",
+    "directories": { "output": "salida" },
+    "win": { "target": "nsis", "icon": "icono.ico" },
+    "nsis": { "oneClick": true, "perMachine": false, "createDesktopShortcut": "always", "createStartMenuShortcut": true, "shortcutName": "Apocalipsis Zombie", "runAfterFinish": true, "deleteAppDataOnUninstall": false, "artifactName": "Apocalipsis-Zombie-Instalador.${ext}", "installerLanguages": ["es_ES"], "language": "3082" }
+  }
+}

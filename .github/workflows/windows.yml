@@ -1,0 +1,45 @@
+name: Programa de Windows
+on:
+  push: { branches: [main], paths: ['escritorio/**', '.github/workflows/windows.yml'] }
+  workflow_dispatch:
+permissions: { contents: write }
+jobs:
+  instalador:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    env: { GH_TOKEN: '${{ github.token }}', CSC_IDENTITY_AUTO_DISCOVERY: 'false' }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Dependencias
+        working-directory: escritorio
+        run: npm ci --no-audit --no-fund
+      - name: Fabricar el instalador
+        working-directory: escritorio
+        run: npm run instalador
+      - name: Instalar y probar en Windows
+        shell: pwsh
+        run: |
+          $i = Get-Item escritorio/salida/Apocalipsis-Zombie-Instalador.exe
+          "Instalador: $([math]::Round($i.Length/1MB)) MB"
+          Start-Process $i.FullName -ArgumentList '/S' -Wait
+          $exe = Get-ChildItem "$env:LOCALAPPDATA/Programs" -Recurse -Filter 'Apocalipsis Zombie.exe' | Select-Object -First 1
+          if (-not $exe) { throw 'No se ha instalado' }
+          "Instalado en: $($exe.FullName)"
+          $env:AZ_FOTO = "$pwd/foto.png"
+          $env:AZ_DATOS = "$pwd/datos"
+          $p = Start-Process $exe.FullName -ArgumentList '--prueba','--use-angle=swiftshader','--enable-unsafe-swiftshader' -PassThru -RedirectStandardOutput prueba.txt -RedirectStandardError errores.txt
+          if (-not $p.WaitForExit(400000)) { $p.Kill(); 'No ha terminado a tiempo' }
+          Get-Content prueba.txt
+          if (-not (Select-String -Path prueba.txt -Pattern 'empieza una partida' -Quiet)) { Get-Content errores.txt | Select-Object -Last 30; throw 'La prueba ha fallado' }
+          if (Select-String -Path prueba.txt -Pattern 'FALLO' -Quiet) { throw 'La prueba ha fallado' }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: prueba, path: "foto*.png\nprueba.txt\nerrores.txt", if-no-files-found: ignore }
+      - name: Publicar la descarga
+        shell: bash
+        run: |
+          V=v$(node -p "require('./escritorio/package.json').version")
+          printf 'Descarga **Apocalipsis-Zombie-Instalador.exe** y ábrelo con doble clic. Hace falta Windows 10 u 11.\n\nWindows puede avisar de que no conoce el programa, porque no lleva una firma de pago: pulsa «Más información» y «Ejecutar de todas formas».\n\nEl juego se actualiza solo.\n' > notas.md
+          gh release view "$V" >/dev/null 2>&1 && gh release upload "$V" escritorio/salida/Apocalipsis-Zombie-Instalador.exe --clobber || gh release create "$V" escritorio/salida/Apocalipsis-Zombie-Instalador.exe --title "Apocalipsis Zombie para Windows ${V#v}" --notes-file notas.md --latest

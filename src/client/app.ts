@@ -1,7 +1,10 @@
 /** Pantalla completa, instalacion como aplicacion y descarga para jugar sin conexion */
 type Lista = Record<string, [string, number]>; const C = 'az-datos'; let ask: any = null; let vivo: Promise<void> | null = null;
 export const app = { pct: -1, hecho: false, err: '', on: () => { } };
-export const instalada = () => matchMedia('(display-mode: standalone),(display-mode: fullscreen)').matches && !document.fullscreenElement || (navigator as any).standalone === true;
+/** Puente con el programa de Windows; en la web no existe */
+export interface Esc { servidor: string; web: string; version: string; copia: string; guarda(j: string): void; salir(): void; reinicia(): void; pantalla(): void; aviso(f: (m: { t: string; v?: number }) => void): void } export const esc = (window as any).escritorio as Esc | undefined;
+export const EXE = 'https://github.com/Diego-Parra08/apocalipsis-zombie/releases/latest/download/Apocalipsis-Zombie-Instalador.exe'; export const esWin = /Windows NT 1\d/.test(navigator.userAgent);
+export const instalada = () => !!esc || matchMedia('(display-mode: standalone),(display-mode: fullscreen)').matches && !document.fullscreenElement || (navigator as any).standalone === true;
 export const iOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1); const movil = matchMedia('(pointer:coarse)').matches;
 // ---- pantalla completa
 const D = document as any; export const puedeFull = () => !!(document.fullscreenEnabled || D.webkitFullscreenEnabled); export const enFull = () => !!(document.fullscreenElement || D.webkitFullscreenElement);
@@ -10,9 +13,9 @@ export const textoFull = () => enFull() ? 'Salir de pantalla completa' : 'Pantal
 // ---- instalar
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); ask = e; app.on(); }); addEventListener('appinstalled', () => { ask = null; app.on(); }); export const puedeInstalar = () => !!ask;
 export async function instalar() { if (!ask) return false; const a = ask; ask = null; a.prompt(); const r = await a.userChoice; app.on(); return r?.outcome === 'accepted'; }
-if (import.meta.env.PROD && 'serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => { });
+if (import.meta.env.PROD && !esc && 'serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => { });
 // ---- guardar los archivos
-export const guardable = () => import.meta.env.PROD && 'caches' in window && 'serviceWorker' in navigator;
+export const guardable = () => !esc && import.meta.env.PROD && 'caches' in window && 'serviceWorker' in navigator;
 export async function yaGuardado() { try { return !!(guardable() && await caches.has(C) && await (await caches.open(C)).match('/_lista')); } catch { return false; } }
 export function guardar() { return vivo ??= (async () => { app.err = ''; app.pct = 0; app.hecho = false; app.on(); try {
   const l: Lista = await (await fetch('/archivos.json', { cache: 'no-store' })).json(), c = await caches.open(C); try { await navigator.storage?.persist?.(); } catch { }
