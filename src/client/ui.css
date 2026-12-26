@@ -162,3 +162,4 @@ h1{font:400 clamp(44px,min(9.5vw,15vh),118px)/.86 'Rubik Dirt',Impact,sans-serif
 @media(max-height:520px){.sala .cab{grid-row:1}.sala .chs{grid-row:3}.sala .ficha{grid-row:1/3;max-height:calc(100% - 44px)}}
 .rpn{margin:5px 0 6px}
 @media(max-height:400px){.intro .pan p{margin:3px 0;line-height:1.2}.intro .pan h2{margin-bottom:2px}.intro .pan button.p{min-height:38px;padding:6px 18px}}
+.t .hud:has(.avisos .big) .feed{visibility:hidden}
