@@ -1,7 +1,7 @@
 """Convierte las fotos de los zombies (RGBA en bruto, 640x640) en dibujos a tinta y acuarela para el manual.
 Uso: python3 tools/manual/dibujos.py carpeta_con_dz_zN.raw"""
 import sys, numpy as np, cv2
-D = sys.argv[1]; N = 8; W, H = 340, 380; rng = np.random.default_rng(7); hojas = []
+D = sys.argv[1]; N = 11; W, H = 340, 380; rng = np.random.default_rng(7); hojas = []
 for i in range(N):
     a = np.fromfile(f'{D}/dz_z{i}.raw', np.uint8).reshape(640, 640, 4)[::-1].astype(np.float32); al = a[..., 3] / 255; c = a[..., 2::-1].copy()
     m = al > .5; ys, xs = np.where(m); y0, y1, x0, x1 = ys.min(), ys.max(), xs.min(), xs.max()
@@ -18,4 +18,5 @@ for i in range(N):
     tin = np.array([.20, .25, .30], np.float32); t = (tinta * ray)[..., None]; o = col * (t + (1 - t) * tin)
     if y1 > 630: f = np.clip((H * K - 6 - yy - cv2.GaussianBlur(rng.random((H * K, W * K)).astype(np.float32), (0, 0), 7) * 60 + 20) / 60, 0, 1)[..., None]; o = o * f + (1 - f)
     hojas.append(cv2.resize((np.clip(o, 0, 1) * 255).astype(np.uint8), (W, H), interpolation=cv2.INTER_AREA))
-S = np.vstack([np.hstack(hojas[:4]), np.hstack(hojas[4:])]); cv2.imwrite('public/bichos.webp', S, [cv2.IMWRITE_WEBP_QUALITY, 82]); cv2.imwrite('/tmp/a/n2.jpg', S)
+while len(hojas) % 4: hojas.append(np.full((H, W, 3), 255, np.uint8))
+S = np.vstack([np.hstack(hojas[i:i + 4]) for i in range(0, len(hojas), 4)]); cv2.imwrite("public/bichos.webp", S, [cv2.IMWRITE_WEBP_QUALITY, 82]); cv2.imwrite("/tmp/a/n2.jpg", S)
