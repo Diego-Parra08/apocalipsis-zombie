@@ -58,9 +58,14 @@ export const Z: Zt[] = [
   { n: 'Gritón', hp: 75, walk: .7, run: 3.1, dmg: 0, rate: 9, reach: 0, r: .32, h: 1.8, knock: 1, sight: 34, w: 2.5, models: 1 },
   { n: 'El Coloso', hp: 3800, walk: 1.6, run: 3.7, dmg: 45, rate: 2.6, reach: 4.2, r: 1.2, h: 4.4, knock: 0, sight: 200, w: 40, models: 1 },
   { n: 'Antidisturbios', hp: 190, walk: .75, run: 3.2, dmg: 18, rate: 1.5, reach: 1.5, r: .4, h: 1.9, knock: .42, sight: 30, w: 3, models: 1 },
-  { n: 'Hinchado', hp: 110, walk: .7, run: 3, dmg: 0, rate: 9, reach: 0, r: .5, h: 1.8, knock: .7, sight: 30, w: 2.5, models: 1 }];
-/** Los que pesan y no caben por un hueco: el Gigante y el Coloso */
-export const grande = (t: number) => t === 3 || t === 5; export const CASCO = 95;
+  { n: 'Hinchado', hp: 110, walk: .7, run: 3, dmg: 0, rate: 9, reach: 0, r: .5, h: 1.8, knock: .7, sight: 30, w: 2.5, models: 1 },
+  { n: 'El Carnicero', hp: 2600, walk: 1.6, run: 4.5, dmg: 30, rate: 1.3, reach: 2.6, r: .7, h: 2.7, knock: 0, sight: 200, w: 30, models: 1 },
+  { n: 'La Madre', hp: 3000, walk: 1, run: 2.1, dmg: 32, rate: 2, reach: 3, r: .85, h: 2.7, knock: 0, sight: 200, w: 30, models: 1 },
+  { n: 'La Sombra', hp: 1700, walk: 2, run: 7.2, dmg: 17, rate: .85, reach: 2, r: .5, h: 1.5, knock: 0, sight: 200, w: 30, models: 1 }];
+/** Jefes: el Coloso y los de cada cinco noches */
+export const esJefe = (t: number) => t === 5 || t >= 8;
+/** Los que pesan y no caben por un hueco: el Gigante y los jefes grandes */
+export const grande = (t: number) => t === 3 || t === 5 || t === 8 || t === 9; export const CASCO = 95;
 /** Dificultad: daño que hacen, vida, cuantos vienen, mordeduras, municion que se encuentra, experiencia y cuanto cuenta cada golpe de mas en el mismo segundo */
 export const DIF = [
   { n: 'Fácil', d: 'Menos zombies y más flojos. Encuentras más munición.', dmg: .55, hp: .85, num: .65, mor: .35, am: 1.35, exp: .8, rac: .3 },
