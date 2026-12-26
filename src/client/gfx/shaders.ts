@@ -2,10 +2,10 @@
 import * as THREE from 'three';
 export const U = {
   tSky: { value: null as THREE.Data3DTexture | null }, tNoise: { value: null as THREE.Texture | null }, uSun: { value: new THREE.Vector3(0, 1, 0) }, uSunC: { value: new THREE.Color(1, 1, 1) }, uFogC: { value: new THREE.Color(.5, .5, .5) }, uFogD: { value: 0.006 }, uFogG: { value: 1 },
-  uFar: { value: null as THREE.Texture | null }, uFarM: { value: new THREE.Matrix4() }, uFarOn: { value: 0 }, uNearM: { value: new THREE.Matrix4() }, uWet: { value: 0 }, uTime: { value: 0 }, uAmbMin: { value: 0.03 }, uBnc: { value: new THREE.Color(0, 0, 0) }, uRyC: { value: new THREE.Color(0, 0, 0) }, uRyD: { value: new THREE.Vector3(0, 1, 0) }, uWind: { value: 1 }, uNH: { value: 0 }, uHa: { value: Array.from({ length: 12 }, () => new THREE.Vector4()) }, uHb: { value: Array.from({ length: 12 }, () => new THREE.Vector4()) },
+  uFar: { value: null as THREE.Texture | null }, uFarM: { value: new THREE.Matrix4() }, uFarOn: { value: 0 }, uNearM: { value: new THREE.Matrix4() }, uWet: { value: 0 }, uTime: { value: 0 }, uAmbMin: { value: 0.03 }, uBnc: { value: new THREE.Color(0, 0, 0) }, uRyC: { value: new THREE.Color(0, 0, 0) }, uRyD: { value: new THREE.Vector3(0, 1, 0) }, uWind: { value: 1 }, uMip: { value: 0 }, uNH: { value: 0 }, uHa: { value: Array.from({ length: 12 }, () => new THREE.Vector4()) }, uHb: { value: Array.from({ length: 12 }, () => new THREE.Vector4()) },
 };
 export const PARS = /* glsl */`
-uniform highp sampler3D tSky; uniform sampler2D tNoise; uniform vec3 uSun; uniform vec3 uSunC; uniform vec3 uFogC; uniform float uFogD; uniform float uFogG; uniform highp sampler2D uFar; uniform mat4 uFarM; uniform mat4 uNearM; uniform float uFarOn; uniform float uWet; uniform float uTime; uniform float uAmbMin; uniform vec3 uBnc; uniform vec3 uRyC; uniform vec3 uRyD;
+uniform highp sampler3D tSky; uniform sampler2D tNoise; uniform vec3 uSun; uniform vec3 uSunC; uniform vec3 uFogC; uniform float uFogD; uniform float uFogG; uniform highp sampler2D uFar; uniform mat4 uFarM; uniform mat4 uNearM; uniform float uFarOn; uniform float uWet; uniform float uMip; uniform float uTime; uniform float uAmbMin; uniform vec3 uBnc; uniform vec3 uRyC; uniform vec3 uRyD;
 varying vec3 vWP; varying vec3 vWN;
 vec2 skyAt(vec3 p){ vec3 q=vec3(p.x+400.,p.y+14.,p.z+400.)/vec3(800.,90.,800.); if(q.y>.985) return vec2(1.); return textureLod(tSky,q.xyz,0.).rg; }
 float lluviaAt(vec3 p){ return uWet>.002?skyAt(p).g*uWet:0.; }
