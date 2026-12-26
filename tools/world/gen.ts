@@ -8,9 +8,13 @@ const chs = new Map<string, Ch>(); const ch = (x: number, z: number) => { const 
 const COL: number[] = []; let nc = 0;
 const col = (xf: Xf, c: V3, h: V3, mat = 8) => { const p = xf.a(c); COL.push(p[0], p[1], p[2], h[0], h[1], h[2], xf.q[0], xf.q[1], xf.q[2], xf.q[3], mat); nc++; };
 const PN: string[] = []; const pid = (n: string) => { let i = PN.indexOf(n); if (i < 0) { PN.push(n); i = PN.length - 1; } return i; };
+function SZ_X() { Object.assign(SZ, { x_valla: [2.6, 2.2, .1], x_poste: [.26, 8.4, .26], x_palo: [.14, 4.6, .14] }); }
 const SZ: Record<string, V3> = JSON.parse(fs.readFileSync('tools/world/sizes.json', 'utf8')); Object.assign(SZ, JSON.parse(fs.readFileSync('tools/world/veh.json', 'utf8')));
-const NOCOL = /hierba|maleza|helecho|ortiga|vinca|searsia|grass|weed|shrub|fern|nettle|periwinkle|dry_br|rat|medical_box|clipboard|manhole|cable|light|tape|searsia|old_tyre|rim|lifebuoy|trashbag|tree/;
-const prop = (n: string, xf: Xf, p: V3, q: Q = [0, 0, 0, 1], s = 1, tint = 0xffffff, solid = true) => { if (n === 'steel_frame_shelves_01') s *= .1; const w = xf.a(p), r = qmul(xf.q, q), c = ch(w[0], w[2]); c.props.push(pid(n), w[0], w[1], w[2], r[0], r[1], r[2], r[3], s, tint); const z = SZ[n]; if (z && solid && !NOCOL.test(n) && z[1] * s > 0.3) { const hh: V3 = [z[0] * s / 2 * 0.92, z[1] * s / 2, z[2] * s / 2 * 0.92]; col(new Xf(w, r), [0, hh[1], 0], hh, n.startsWith('v_') ? 23 : /wood|crate|book|table|cabinet/i.test(n) ? 26 : 8); } };
+/** Que hace cada objeto si lo golpea un coche: 1 sale despedido, 2 se tumba, 3 se empuja, 4 explota */
+const CHOQ = (n: string) => /^v_(bus|camion|trailer|grua|lancha|heli)$/.test(n) ? 0 : /^v_|barrier/.test(n) ? 3 : /propane/.test(n) ? 4 : /lamp|^x_|hydrant/.test(n) ? 2 : /rock|trunk/.test(n) ? 0 : 1;
+SZ_X();
+const NOCOL = /hierba|maleza|helecho|ortiga|vinca|searsia|grass|weed|shrub|fern|nettle|periwinkle|dry_br|rat|medical_box|clipboard|manhole|cable|light|tape|searsia|old_tyre|rim|lifebuoy|trashbag|(?<!s)tree/;
+const prop = (n: string, xf: Xf, p: V3, q: Q = [0, 0, 0, 1], s = 1, tint = 0xffffff, solid = true) => { if (n === 'steel_frame_shelves_01') s *= .1; const w = xf.a(p), r = qmul(xf.q, q), c = ch(w[0], w[2]); c.props.push(pid(n), w[0], w[1], w[2], r[0], r[1], r[2], r[3], s, tint); const z = SZ[n]; if (z && solid && !NOCOL.test(n) && z[1] * s > 0.3) { const hh: V3 = /lamp/.test(n) ? [.1, z[1] * s / 2, .1] : [z[0] * s / 2 * 0.92, z[1] * s / 2, z[2] * s / 2 * 0.92]; col(new Xf(w, r), [0, hh[1], 0], hh, (n.startsWith('v_') ? 23 : /wood|crate|book|table|cabinet|x_poste/i.test(n) ? 26 : n.startsWith('x_') ? 24 : 8) + 100 * CHOQ(n)); } };
 const ry = (a: number): Q => qax(0, 1, 0, a);
 const META: any = { loot: [], poi: [], slots: [], camps: [], ents: [], text: [], ramps: [] };
 const loot = (kind: string, p: V3, a = 0) => META.loot.push([kind, +p[0].toFixed(2), +p[1].toFixed(2), +p[2].toFixed(2), +a.toFixed(2)]);

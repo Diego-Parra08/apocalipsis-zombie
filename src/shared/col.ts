@@ -7,6 +7,10 @@ const F = 24; // floats por caja: centro3 mitad3 matriz9 aabb6 mat1 id1 libre1
 export interface Hueco { x: number; z: number; y0: number; y1: number; nx: number; nz: number; hw: number }
 export class ColWorld {
   ext: Float32Array[] = []; private orig: [number, Float32Array][] = []; private propio = false;
+  /** Quita una caja del mundo (o la deja donde estaba si ya no esta) */
+  quita(i: number) { if (this.d[i * F + 1] > -9000) this.anula(i); }
+  /** Caja original aunque ya se haya quitado */
+  original(i: number): Float32Array { return this.orig.find(o => o[0] === i)?.[1] ?? this.d.slice(i * F, i * F + F); }
   private anula(i: number) { if (!this.propio) { this.d = this.d.slice(); this.propio = true; } const o = i * F; this.orig.push([i, this.d.slice(o, o + F)]); this.d[o + 1] = -9999; for (let a = 0; a < 3; a++) { this.d[o + 15 + a] = 1e9; this.d[o + 18 + a] = -1e9; } }
   /** Deja la ciudad como estaba */
   restaura() { for (const [i, v] of this.orig.reverse()) this.d.set(v, i * F); this.orig = []; this.ext = []; }
@@ -29,7 +33,7 @@ export class ColWorld {
   }
   load(boxes: Float32Array, hm: Float32Array, hn: number, holes: Uint8Array) { // boxes: 11 floats (c,h,q,mat)
     this.hm = hm; this.hn = hn; this.holes = holes; const n = this.n = boxes.length / 11; this.d = new Float32Array(n * F);
-    for (let i = 0; i < n; i++) { const b = boxes.subarray(i * 11, i * 11 + 11); this.d.set(ColWorld.pack([b[0], b[1], b[2]], [b[3], b[4], b[5]], [b[6], b[7], b[8], b[9]], b[10], i), i * F); }
+    for (let i = 0; i < n; i++) { const b = boxes.subarray(i * 11, i * 11 + 11); this.d.set(ColWorld.pack([b[0], b[1], b[2]], [b[3], b[4], b[5]], [b[6], b[7], b[8], b[9]], b[10] % 100, i), i * F); this.d[i * F + 23] = Math.floor(b[10] / 100); }
     const cnt = new Uint32Array(GN * GN + 1), D = this.d;
     const each = (i: number, f: (c: number) => void) => { const o = i * F, x0 = this.ci(D[o + 15]), x1 = this.ci(D[o + 18]), z0 = this.ci(D[o + 17]), z1 = this.ci(D[o + 20]); for (let z = z0; z <= z1; z++) for (let x = x0; x <= x1; x++) f(z * GN + x); };
     for (let i = 0; i < n; i++) each(i, c => cnt[c + 1]++);

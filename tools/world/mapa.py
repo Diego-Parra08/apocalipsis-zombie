@@ -10,6 +10,7 @@ xs=np.arange(S)/K-400; rz=-11+4*np.sin(xs*.021+.6)+1.5*np.sin(xs*.053); X,Z=np.m
 n=cv2.GaussianBlur(np.random.default_rng(1).normal(0,1,(S,S)).astype(np.float32),(0,0),1.1); c+=n[...,None]*7
 B=np.fromfile('public/w/col.bin',np.float32).reshape(-1,11); im=c.astype(np.float32); L=[]
 for cx,cy,cz,hx,hy,hz,x,y,z,ww,m in B:
+    m=m%100
     if cy<-3 or max(hx,hz)<.5: continue
     R=np.array([[1-2*(y*y+z*z),2*(x*y-z*ww),2*(x*z+y*ww)],[2*(x*y+z*ww),1-2*(x*x+z*z),2*(y*z-x*ww)],[2*(x*z-y*ww),2*(y*z+x*ww),1-2*(x*x+y*y)]])
     P=np.array([[a*hx,b_*hy,d*hz] for a in(-1,1) for b_ in(-1,1) for d in(-1,1)])@R.T+[cx,cy,cz]; L.append((P[:,1].max(),P[:,[0,2]],int(m)))
