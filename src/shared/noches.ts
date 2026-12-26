@@ -1,0 +1,17 @@
+// Noches especiales: apagon, niebla y tormenta. Se avisan un rato antes de que anochezca y dan premio al amanecer
+import type { Sim } from './sim'; import { DAY, NIGHT, nightN } from './defs';
+export const ESP: Record<string, { n: string; d: string; c: string }> = {
+  apagon: { n: 'Apagón', d: 'No funcionan las luces, los focos ni las vallas eléctricas. Los zombies oyen más.', c: 'Lleva la linterna y haz poco ruido.' },
+  niebla: { n: 'Niebla', d: 'No se ve a más de unos pasos. A ellos también les cuesta verte.', c: 'Quédate cerca del refugio y escucha.' },
+  tormenta: { n: 'Tormenta eléctrica', d: 'Caen rayos y el fuego dura la mitad. Los truenos tapan el ruido de los disparos.', c: 'Si ves un círculo en el suelo, apártate. Si hay zombies dentro, mejor para ti.' } };
+export class Noches { sig = ''; ult = ''; dec = -1; private tR = 9;
+  constructor(public s: Sim) { }
+  private toca(n: number) { if (n < 3 || n % 5 === 0 || this.s.mis.fin > 0 || (n > 3 && Math.random() > .45)) return ''; const L = Object.keys(ESP).filter(k => k !== this.ult); return L[Math.floor(Math.random() * L.length)]; }
+  tick(dt: number, nt: boolean) { const s = this.s; if (s.ult) return; const c = s.clock % (DAY + NIGHT), n = nightN(s.clock); if (!nt && c > DAY - 50 && this.dec !== n) { this.dec = n; this.sig = this.toca(s.night + 1); if (this.sig) s.ev.push(['esp0', this.sig]); } if (nt && s.esp === 'tormenta') { this.tR -= dt; if (this.tR <= 0) this.rayo(); } }
+  /** Un rayo cerca de alguien: primero se marca el sitio y luego cae */
+  private rayo() { const s = this.s, al = s.alive.filter(p => p.y > -3); this.tR = 7 + Math.random() * 8; if (!al.length) return; const p = al[Math.floor(Math.random() * al.length)]; for (let k = 0; k < 8; k++) { const a = Math.random() * 6.28, d = 5 + Math.random() * 24, x = p.x + Math.cos(a) * d, z = p.z + Math.sin(a) * d, y = s.col.height(x, z); if (Math.abs(x) > 390 || Math.abs(z) > 390 || s.col.ray(x, y + 1, z, 0, 1, 0, 60, true)) continue; s.ev.push(['rayo', +x.toFixed(1), +y.toFixed(1), +z.toFixed(1), 1.5]); this.cae.push({ x, y, z, t: 1.5 }); return; } }
+  cae: { x: number; y: number; z: number; t: number }[] = [];
+  golpes(dt: number) { if (!this.cae.length) return; const s = this.s; for (const r of this.cae) { r.t -= dt; if (r.t > 0) continue; for (const z of [...s.zs]) { const l = Math.hypot(z.x - r.x, z.z - r.z); if (l < 4 && !z.dead && Math.abs(z.y - r.y) < 4) { z.stun = Math.max(z.stun, z.t >= 8 || z.t === 5 ? .5 : 1.6); s.cau('fuego').hitZ(z, 320 * (1 - l / 6), 0, (z.x - r.x) * 1.6, 3, (z.z - r.z) * 1.6, 0); } } for (const p of s.alive) { const l = Math.hypot(p.x - r.x, p.z - r.z); if (l < 3.4 && Math.abs(p.y - r.y) < 3 && !p.car) s.hurt(p, 30 * (1 - l / 6), p.x - r.x, p.z - r.z); } s.noise(r.x, r.y, r.z, 40); } this.cae = this.cae.filter(r => r.t > 0); }
+  anochece() { const s = this.s; s.esp = this.sig; this.sig = ''; if (!s.esp) return; this.ult = s.esp; this.tR = 9; s.ev.push(['esp', s.esp]); const k = s.esp === 'tormenta' ? 1 : 0; if (s.wx.k !== k) { s.wx.k = k; s.ev.push(['wx', k, 1]); } s.wx.t = NIGHT + 5; }
+  amanece() { const s = this.s, e = s.esp; if (!e) return; s.esp = ''; s.ev.push(['esp', '']); if (e === 'tormenta') s.wx.t = 4; s.ev.push(['msg', `Has superado la noche de ${ESP[e].n.toLowerCase()}. Premio extra para todos.`, 'big']); s.ret.todos([['piezas', 6], ['antibiotico', 1], ['molotov', 1], ['a9', 12]]); }
+}
