@@ -3,7 +3,7 @@ import type { ColWorld } from './col'; import { waterY, Cost } from './defs';
 export interface Vf { n: string; hl: number; hw: number; h: number; wb: number; r: number; max: number; acc: number; hp: number; tank: number; sit: number; seats: [number, number, number][]; step: number; tipo?: 'moto' | 'barca' }
 export const VEH: Record<string, Vf> = {
   v_sedan: { n: 'Turismo', hl: 2.25, hw: .92, h: 1.5, wb: 2.62, r: .92, max: 25, acc: 6.4, hp: 110, tank: 42, sit: 4, seats: [[.38, .02, .02], [-.38, .02, .02], [.38, .02, -.85], [-.38, .02, -.85]], step: .34 },
-  v_uaz: { n: 'Todoterreno', hl: 2.05, hw: .95, h: 1.9, wb: 2.3, r: .95, max: 21, acc: 6, hp: 150, tank: 55, sit: 4, seats: [[.38, .3, -.05], [-.38, .3, -.05], [.38, .3, -.95], [-.38, .3, -.95]], step: .5 },
+  v_uaz: { n: 'Todoterreno', hl: 2.05, hw: .95, h: 1.9, wb: 2.3, r: .95, max: 21, acc: 6, hp: 150, tank: 55, sit: 4, seats: [[.38, .3, .2], [-.38, .3, .2], [.38, .3, -.62], [-.38, .3, -.62]], step: .5 },
   v_furgon: { n: 'Furgoneta', hl: 2.2, hw: 1.08, h: 2, wb: 2.5, r: 1.08, max: 19, acc: 4.6, hp: 180, tank: 60, sit: 6, seats: [[.45, .3, .75], [-.45, .3, .75], [.45, .3, -.2], [-.45, .3, -.2], [.45, .3, -1.1], [-.45, .3, -1.1]], step: .34 },
   v_ambul: { n: 'Ambulancia', hl: 2.2, hw: 1.08, h: 2.1, wb: 2.5, r: 1.08, max: 21, acc: 5.2, hp: 190, tank: 60, sit: 6, seats: [[.45, .3, .75], [-.45, .3, .75], [.45, .3, -.2], [-.45, .3, -.2], [.45, .3, -1.1], [-.45, .3, -1.1]], step: .34 },
   v_moto: { n: 'Moto', hl: 1.02, hw: .34, h: 1.05, wb: 1.36, r: .4, max: 29, acc: 9, hp: 60, tank: 16, sit: 2, seats: [[0, .3, -.12], [0, .38, -.62]], step: .42, tipo: 'moto' },

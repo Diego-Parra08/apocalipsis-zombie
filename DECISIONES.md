@@ -72,3 +72,4 @@ Diego no estaba delante mientras se hacía el juego, así que aquí queda cada e
 - **Programa de Windows.** Usa Electron, que lleva su propio navegador, para que el juego vaya igual en todos los ordenadores. Pesa más, pero no depende de lo que haya instalado. Al abrirse mira en GitHub si hay archivos nuevos, baja solo los que cambian y los usa la próxima vez.
 - **Sin firma.** Firmar un programa cuesta dinero cada año, así que Windows avisa la primera vez. Está explicado junto al botón de descarga.
 
+- **Manos en los vehículos.** El que lleva la moto agarra los dos puños y mueve los brazos al girar; el de atrás se coge a su cintura. En la barca se lleva el timón del motor. Los coches tienen un volante de verdad, que gira con las manos. Al todoterreno se le han quitado dos paredes interiores del modelo que tapaban a los ocupantes.
