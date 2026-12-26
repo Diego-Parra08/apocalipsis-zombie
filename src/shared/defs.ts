@@ -24,8 +24,8 @@ export const W: Record<string, Wpn> = {
 export const RECIPES: { id: string; n: number; cost: Cost; mesa?: boolean; desc: string }[] = [
   { id: 'venda', n: 1, cost: { tela: 4 }, desc: 'Corta una hemorragia, limpia los rasguños y cura 28 de vida.' }, { id: 'tablilla', n: 1, cost: { madera: 3, tela: 2 }, desc: 'Sujeta una fractura.' }, { id: 'botiquin', n: 1, cost: { tela: 8, quimicos: 6 }, desc: 'Cura toda la vida y casi todas las heridas, menos una mordedura.' }, { id: 'suero', n: 1, cost: { quimicos: 12, antibiotico: 1 }, mesa: true, desc: 'Lo único que cura una mordedura.' }, { id: 'molotov', n: 1, cost: { tela: 2, quimicos: 5 }, desc: 'Prende fuego a un grupo.' }, { id: 'trampa', n: 1, cost: { metal: 8, piezas: 2 }, desc: 'Hiere y frena a quien la pisa.' },
   { id: 'a9', n: 18, cost: { metal: 5, quimicos: 2 }, mesa: true, desc: 'Munición de pistola.' }, { id: 'cart', n: 8, cost: { metal: 5, quimicos: 3 }, mesa: true, desc: 'Munición de escopeta.' }, { id: 'a556', n: 30, cost: { metal: 8, quimicos: 4 }, mesa: true, desc: 'Munición de rifle de asalto.' }, { id: 'acaza', n: 5, cost: { metal: 6, quimicos: 3 }, mesa: true, desc: 'Munición de rifle de caza.' }, { id: 'virote', n: 5, cost: { madera: 4, metal: 3 }, mesa: true, desc: 'Munición de ballesta.' }];
-export const BUILD: Record<string, { n: string; hp: number; cost: Cost; h: [number, number, number]; desc: string }> = {
-  barricada: { n: 'Barricada', hp: 420, cost: { madera: 10 }, h: [1, 1, .08], desc: 'En puertas y ventanas del refugio.' }, muro: { n: 'Muro de chapa', hp: 650, cost: { madera: 8, metal: 12 }, h: [1.5, 1.05, .12], desc: 'Corta el paso.' }, pinchos: { n: 'Pinchos', hp: 260, cost: { madera: 12 }, h: [1.25, .45, .55], desc: 'Hieren a los que empujan.' }, foco: { n: 'Foco', hp: 160, cost: { metal: 8, piezas: 6 }, h: [.35, .9, .35], desc: 'Ilumina y ciega a los trepadores.' }, torreta: { n: 'Torreta', hp: 320, cost: { metal: 30, piezas: 18 }, h: [.6, .75, .6], desc: 'Dispara sola. Gasta metal del almacén.' }, trampa: { n: 'Trampa', hp: 60, cost: {}, h: [.5, .1, .5], desc: 'Hiere y frena.' } };
+export const BUILD: Record<string, { n: string; hp: number; cost: Cost; h: [number, number, number]; desc: string; /** no se fabrica: lo pone la partida */ solo?: boolean }> = {
+  barricada: { n: 'Barricada', hp: 420, cost: { madera: 10 }, h: [1, 1, .08], desc: 'En puertas y ventanas del refugio.' }, muro: { n: 'Muro de chapa', hp: 650, cost: { madera: 8, metal: 12 }, h: [1.5, 1.05, .12], desc: 'Corta el paso.' }, pinchos: { n: 'Pinchos', hp: 260, cost: { madera: 12 }, h: [1.25, .45, .55], desc: 'Hieren a los que empujan.' }, foco: { n: 'Foco', hp: 160, cost: { metal: 8, piezas: 6 }, h: [.35, .9, .35], desc: 'Ilumina y ciega a los trepadores.' }, torreta: { n: 'Torreta', hp: 320, cost: { metal: 30, piezas: 18 }, h: [.6, .75, .6], desc: 'Dispara sola. Gasta metal del almacén.' }, trampa: { n: 'Trampa', hp: 60, cost: {}, h: [.5, .1, .5], desc: 'Hiere y frena.' }, bloque: { n: 'Bloque de hormigón', hp: 1500, cost: {}, h: [1.45, .62, .34], desc: '', solo: true }, barril: { n: 'Barril', hp: 18, cost: {}, h: [.31, .46, .31], desc: '', solo: true } };
 export interface Ch { id: string; n: string; rol: string; hp: number; pas: string; act: string; actD: string; cd: number; model: string; col: number; arma: string }
 export const CHARS: Ch[] = [
   { id: 'medica', n: 'Vera', rol: 'Médica', hp: 100, pas: 'Reanima el doble de rápido y cura un 50 % más.', act: 'Pulso vital', actD: 'Cura 45 de vida a todos los que estén a 9 m.', cd: 55, model: 's_medica', col: 0x4f8fe0, arma: 'cuchillo' },
@@ -45,7 +45,16 @@ export const Z: Zt[] = [
   { n: 'Trepador', hp: 80, walk: 1.2, run: 4.7, dmg: 14, rate: 1.05, reach: 1.6, r: .4, h: 1.0, knock: 1.1, sight: 38, w: 1.6, models: 1 },
   { n: 'Gigante', hp: 900, walk: .9, run: 2.9, dmg: 38, rate: 2.2, reach: 2.6, r: .75, h: 2.9, knock: .12, sight: 34, w: 6, models: 1 },
   { n: 'Gritón', hp: 75, walk: .7, run: 3.1, dmg: 0, rate: 9, reach: 0, r: .32, h: 1.8, knock: 1, sight: 34, w: 2.5, models: 1 },
-  { n: 'El Coloso', hp: 3800, walk: 1.6, run: 3.7, dmg: 45, rate: 2.6, reach: 4.2, r: 1.2, h: 4.4, knock: 0, sight: 200, w: 40, models: 1 }];
+  { n: 'El Coloso', hp: 3800, walk: 1.6, run: 3.7, dmg: 45, rate: 2.6, reach: 4.2, r: 1.2, h: 4.4, knock: 0, sight: 200, w: 40, models: 1 },
+  { n: 'Antidisturbios', hp: 190, walk: .75, run: 3.2, dmg: 18, rate: 1.5, reach: 1.5, r: .4, h: 1.9, knock: .42, sight: 30, w: 3, models: 1 },
+  { n: 'Hinchado', hp: 110, walk: .7, run: 3, dmg: 0, rate: 9, reach: 0, r: .5, h: 1.8, knock: .7, sight: 30, w: 2.5, models: 1 }];
+/** Los que pesan y no caben por un hueco: el Gigante y el Coloso */
+export const grande = (t: number) => t === 3 || t === 5; export const CASCO = 95;
+/** Dificultad: daño que hacen, vida, cuantos vienen, mordeduras, municion que se encuentra, experiencia y cuanto cuenta cada golpe de mas en el mismo segundo */
+export const DIF = [
+  { n: 'Fácil', d: 'Menos zombies y más flojos. Encuentras más munición.', dmg: .55, hp: .85, num: .65, mor: .35, am: 1.35, exp: .8, rac: .3 },
+  { n: 'Normal', d: 'Como está pensado el juego.', dmg: .9, hp: 1, num: 1, mor: 1, am: 1, exp: 1, rac: .5 },
+  { n: 'Difícil', d: 'Más zombies, más fuertes y menos munición. Da un 50 % más de experiencia.', dmg: 1.25, hp: 1.2, num: 1.3, mor: 1.4, am: .8, exp: 1.5, rac: .9 }];
 // estados de animacion compartidos
 export const enum A { Idle, Walk, Run, Atk, Hit, Down, Climb, Scream, Up, Slam, Charge, Throw, Roar, Stun, Feed, Leap }
 export const DAY = 480, NIGHT = 300;
@@ -56,3 +65,8 @@ export const zoneOf = (x: number, z: number, y = 0) => y < -3.5 ? 'Metro' : x < 
 export const riverZ = (x: number) => -11 + 4 * Math.sin(x * .021 + .6) + 1.5 * Math.sin(x * .053), RIVER = 10.5;
 export const waterY = (x: number, z: number, y: number) => y < -4 ? -10.75 : (x > 304 && z > -191) || Math.abs(z - riverZ(x)) < RIVER ? -.65 : -99;
 export const PING = ['¡Aquí!', '¡Peligro!', 'Botín', 'Reagrupaos', 'Necesito ayuda', 'Necesito munición', '¡Vamos al refugio!', '¡Gracias!'];
+
+/** Gestos: lo que se lee y la animacion */
+export const GESTOS: [string, string][] = [['Saludar', 'saluda'], ['Señalar', 'senala'], ['Celebrar', 'celebra'], ['Bailar', 'Dance_Loop'], ['Decir que sí', 'Yes'], ['Decir que no', 'Idle_No_Loop'], ['Cruzar los brazos', 'Idle_FoldArms_Loop'], ['Manos arriba', 'arriba']];
+/** Cuanto se da de una vez a un companero */
+export const DAR: Record<string, number> = { madera: 10, metal: 10, tela: 5, quimicos: 5, piezas: 5, a9: 12, cart: 6, a556: 30, acaza: 5, virote: 5, gas: 10 }; export const DABLE = (k: string) => k in CAP && k !== 'chaleco';

@@ -9,9 +9,9 @@ export class Progreso { d: Datos; ses = { exp: 0, bajas: 0, log: [] as string[],
   get tramo(): [number, number] { const n = this.nivel, a = expDe(n); return [this.d.exp - a, expDe(n + 1) - a]; }
   tot(k: string) { return this.d.tot[k] ?? 0; }
   empieza() { this.ses = { exp: 0, bajas: 0, log: [], niv: this.nivel }; }
-  exp(n: number) { if (n <= 0) return; const a = this.nivel; this.d.exp += n; this.ses.exp += n; this.nueva += n; const b = this.nivel; if (b > a) this.cola.push({ k: 'nivel', n: b }); this.sucio = true; }
+  mult = 1; exp(n: number) { n = Math.round(n * this.mult); if (n <= 0) return; const a = this.nivel; this.d.exp += n; this.ses.exp += n; this.nueva += n; const b = this.nivel; if (b > a) this.cola.push({ k: 'nivel', n: b }); this.sucio = true; }
   suma(k: string, n = 1, exp = true) { this.d.tot[k] = this.tot(k) + n; this.sucio = true; if (exp && EXP[k]) this.exp(EXP[k] * n); this.mira(k); } max(k: string, n: number) { if (n > this.tot(k)) { this.d.tot[k] = n; this.sucio = true; this.mira(k); } }
-  mata(tipo: number, cabeza: boolean, como: string) { this.ses.bajas++; this.exp(EXPZ[tipo] ?? 10); if (tipo === 3) this.suma('gigantes'); if (tipo === 5) this.suma('colosos'); if (cabeza && como === 'tiro') this.suma('cabeza'); if (como !== 'tiro') this.suma(como); this.suma('bajas'); }
+  mata(tipo: number, cabeza: boolean, como: string) { this.ses.bajas++; this.exp(EXPZ[tipo] ?? 10); this.suma('z' + tipo, 1, false); if (tipo === 3) this.suma('gigantes'); if (tipo === 5) this.suma('colosos'); if (cabeza && como === 'tiro') this.suma('cabeza'); if (como !== 'tiro') this.suma(como); this.suma('bajas'); }
   private mira(k: string) { for (const l of LOGROS) if (l.k === k && !this.d.log[l.id] && this.tot(k) >= l.m) { this.d.log[l.id] = Date.now(); this.ses.log.push(l.id); this.cola.push({ k: 'logro', n: 0, l }); this.exp(EXPL); } }
   sube(id: string) { const l = (this.d.vt[id] ?? 0) + 1; if (l > 3 || this.puntos < cuestaV(l)) return false; this.d.vt[id] = l; this.sucio = true; this.guarda(); return true; }
   devuelve() { this.d.vt = {}; this.sucio = true; this.guarda(); }

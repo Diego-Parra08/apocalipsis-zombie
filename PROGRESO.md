@@ -42,6 +42,20 @@ Peticiones añadidas después: nombre «Apocalipsis Zombie», gráficos bajos pa
 | Programa de Windows | Hecho | Se fabrica y se prueba en un Windows de GitHub |
 | Manos en el manillar, el volante y el timón | Hecho | Capturas de la moto, los coches y la barca, y `coche-multi.mjs` |
 
+## Tercera tanda del 26 de diciembre
+
+| Qué | Estado | Cómo se ha comprobado |
+| --- | --- | --- |
+| Fallos: arma del pasajero, textos en móvil y del jefe, jugar otra vez | Hecho | Capturas y guiones |
+| Dificultad, horas del día más distintas, zombie antidisturbios e hinchado | Hecho | Capturas y diez noches con jugadores automáticos |
+| Nombres sobre los compañeros y en el mapa, dar objetos, gestos | Hecho | Dos navegadores en la misma sala |
+| Ropa, colores y espalda por nivel | Hecho | Capturas en la sala y en partida |
+| Refugio que crece (6 obras), encargos de los 5 supervivientes, pelea final | Hecho | Capturas, guion del final e historia completa automática |
+| «Último en pie» | Hecho | Solo contra el ordenador y con dos navegadores en parejas: disparar, caer, levantar, mochila, mirar a otros, ganar y volver a la sala |
+| Manual en el inventario | Hecho | `guiones/menus.js` abre todas sus páginas y mira que quepan y se lean, en ordenador y móvil |
+| Interiores con más muebles | Hecho | `tools/test/botin.ts`: se llega a las mismas cajas que antes. Un 4 % más de triángulos en calidad Alta |
+| Pintadas y carteles en inglés | Hecho | Capturas |
+
 ## Lista del apartado 9
 
 | Punto | Resultado | Cómo se comprobó |

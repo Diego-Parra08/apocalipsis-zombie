@@ -9,10 +9,10 @@ Todos los recursos son gratuitos y se pueden usar en un juego. No se ha comprado
 | Texturas del suelo, paredes, metal y madera | [Poly Haven](https://polyhaven.com) y [ambientCG](https://ambientcg.com) | CC0 |
 | Muebles, plantas, cajas, herramientas y parte de las armas | [Poly Haven](https://polyhaven.com) | CC0 |
 | Vehículos, otras armas, sonidos y música | [OpenGameArt](https://opengameart.org), autores abajo | CC0 |
-| Letras: Barlow Condensed, Rubik Dirt, Special Elite | [Fontsource](https://fontsource.org) / Google Fonts | OFL 1.1 (las dos primeras), Apache 2.0 (Special Elite) |
+| Letras: Barlow Condensed, Rubik Dirt, Caveat Brush, Special Elite, Permanent Marker (pintadas) | [Fontsource](https://fontsource.org) / Google Fonts | OFL 1.1 (las tres primeras), Apache 2.0 (las dos últimas) |
 | Motor gráfico [three.js](https://threejs.org) | npm | MIT |
 | Reescalado nítido, adaptado de [FidelityFX Super Resolution 1.0](https://github.com/GPUOpen-Effects/FidelityFX-FSR) de AMD | código propio a partir del original | MIT |
-| Imágenes de la pantalla de inicio | hechas dentro del propio juego | propias |
+| Imágenes de la pantalla de inicio y dibujos del manual | hechas dentro del propio juego | propias |
 | Búsqueda de caminos [recast-navigation-js](https://github.com/isaac-mason/recast-navigation-js) | npm | MIT (Recast: zlib) |
 | Servidor [ws](https://github.com/websockets/ws), [meshoptimizer](https://github.com/zeux/meshoptimizer), [Vite](https://vite.dev), [esbuild](https://esbuild.github.io) | npm | MIT |
 

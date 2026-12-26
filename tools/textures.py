@@ -89,7 +89,7 @@ def text(ix,lines,col,sc=2.6,th=12):
             xx=int(rng.integers(max(0,x),max(1,x+int(w*s/sc)))); ln=int(rng.integers(20,120)); ys=np.where(im[:,min(xx,511)]>0)[0]
             if len(ys): cv2.line(im,(xx,ys[-1]),(xx,min(511,ys[-1]+ln)),255,3)
     n=noise(512,16); a=(cv2.GaussianBlur(im,(0,0),1.2)*np.clip(n*2.6-.4,0,1)).astype(np.uint8); put(ix,np.full((512,512,3),col,np.uint8),a)
-text(8,['NO ENTREIS','AL METRO'],(20,18,110)); text(9,['Nos fuimos','al puerto'],(190,195,200)); text(10,['ELLOS','TREPAN'],(20,18,120),3.2,16); text(11,['Lucia, papa','esta en el','hospital'],(160,170,60)); text(12,['ZONA','INFECTADA'],(20,120,200),3,18)
+# las pintadas con texto (casillas 8 a 12) las pone despues tools/pintadas.py, en ingles
 def blood(ix,n):
     im=np.zeros((512,512),np.float32)
     for _ in range(n):

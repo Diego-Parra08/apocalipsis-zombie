@@ -73,3 +73,17 @@ Diego no estaba delante mientras se hacía el juego, así que aquí queda cada e
 - **Sin firma.** Firmar un programa cuesta dinero cada año, así que Windows avisa la primera vez. Está explicado junto al botón de descarga.
 
 - **Manos en los vehículos.** El que lleva la moto agarra los dos puños y mueve los brazos al girar; el de atrás se coge a su cintura. En la barca se lleva el timón del motor. Los coches tienen un volante de verdad, que gira con las manos. Al todoterreno se le han quitado dos paredes interiores del modelo que tapaban a los ocupantes.
+
+## Tercera tanda del 26 de diciembre
+
+- **Manual.** Es un librito dentro del inventario (tecla J). Tiene los pasos con una marca al hacerlos, el progreso, los vecinos, las obras, los zombies, las heridas, los lugares, los vehículos y los controles. Sustituye a la ayuda y a la mayoría de los avisos en pantalla.
+- **Flechas del suelo.** Ya no están siempre. Salen en los primeros pasos de la primera partida y cuando se pulsa «Llévame» en el manual. En Ajustes se pueden dejar siempre puestas.
+- **Último en pie.** Todos contra todos, dos equipos o parejas, con zombies y un gas que se va cerrando. Se rellena con rivales del ordenador, para que se pueda jugar solo o con pocos amigos. Cada caja sirve solo para el primero que llega, y al caer se suelta una mochila. Entre jugadores las armas hacen algo más de la mitad del daño que a los zombies, para que un encuentro no dure un segundo.
+- **Refugio.** Seis obras que se quedan toda la partida. Cada una resuelve un problema concreto (luz, curarse, comida, vigilancia, coste de las armas, volver tras caer).
+- **Encargos.** Cada superviviente rescatado pide algo y da un premio y una mejora para todos. Son opcionales.
+- **Pelea final.** Hay bloques para cubrirse, barriles que explotan y una grúa que suelta un contenedor encima del Coloso.
+- **Dificultad.** Fácil, Normal y Difícil. En Difícil se gana más experiencia.
+- **Ropa.** Colores, dibujos y cosas para la espalda que se consiguen al subir de nivel. No dan ventaja.
+- **Interiores.** Los muebles nuevos son 82 piezas ligeras que se repiten, no mallas propias en cada habitación: la primera versión añadía 105 MB a la ciudad y esta, 3 MB. Se colocan dejando libres las puertas, los rellanos y el centro. Se comprueba que se sigue llegando a las mismas cajas que antes (2278 de 2327; el resto ya estaba cerrado).
+- **Pico.** Al abrir un hueco desaparecen los muebles pegados a ese trozo de pared. Ya no deja abrir donde hay otra pared justo detrás.
+- **Carteles en inglés.** Las pintadas y los letreros de la ciudad están en inglés porque Diego lo pidió. Los menús, el manual, las misiones y las notas siguen en español.

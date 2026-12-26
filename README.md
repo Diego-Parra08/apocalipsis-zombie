@@ -15,15 +15,17 @@ El servidor es gratuito y se duerme cuando nadie juega. Si tarda en abrir la pri
 | ![Coche](capturas/coche.jpg) | ![Noche](capturas/noche.jpg) |
 | ![Misión y mapa](capturas/guia.jpg) | ![Saltar una barrera](capturas/salto.jpg) |
 | ![Mochila](capturas/mochila.jpg) | ![Progreso](capturas/progreso.jpg) |
+| ![Manual](capturas/manual.jpg) | ![Último en pie](capturas/ultimo.jpg) |
 
 ## Cómo se juega
 
-De día saqueas edificios y haces misiones. De noche defiendes el refugio. Hay dos modos:
+De día saqueas edificios y haces misiones. De noche defiendes el refugio. Hay tres modos:
 
 - **Historia: escapar de la ciudad.** Repara la antena de la torre inclinada, trae medicinas del hospital, enciende el generador del metro y reúne gasolina en el puerto. Luego llama a la lancha y aguanta la última noche.
 - **Supervivencia: refugio sin fin.** Noches cada vez más duras hasta que caigáis. Se guarda el récord.
+- **Último en pie.** Todos contra todos, dos equipos o parejas, con zombies por medio y un gas que se cierra. Gana quien queda en pie. Se puede jugar con amigos, contra el ordenador o mezclado.
 
-Arriba a la izquierda pone qué hacer en cada momento, y las flechas del suelo llevan hasta allí. En la ciudad hay nueve lugares con premio, cinco supervivientes que rescatar y suministros que caen de un avión.
+Arriba a la izquierda pone qué hacer en cada momento. En el manual (tecla J) están todos los pasos, lo que ya has hecho y cómo funciona cada cosa; «Llévame» enciende unas flechas en el suelo hasta el sitio. En la ciudad hay nueve lugares con premio, cinco supervivientes que rescatar y suministros que caen de un avión.
 
 Para jugar con amigos: «Jugar con amigos», crea una sala y comparte el enlace o el código de 4 letras.
 
@@ -33,7 +35,8 @@ Para jugar con amigos: «Jugar con amigos», crea una sala y comparte el enlace 
 | Correr | Mayús | Empujar la palanca más allá del borde |
 | Saltar, agacharse, rodar | Espacio, C, X | «Saltar»: un toque, deslizar hacia abajo, dos toques |
 | Pasar por encima o trepar | Espacio junto al obstáculo | «Saltar» junto al obstáculo |
-| Cambiar de misión | N, o el mapa | Tocar la misión, o el mapa |
+| Manual | J, o la pestaña del inventario | Tocar la misión, arriba a la izquierda |
+| Cambiar de misión | N, el manual o el mapa | El manual o el mapa |
 | Disparar o golpear, apuntar | Clic, clic derecho | Botones |
 | Recargar | R | Sola |
 | Usar, registrar, reparar | Mantener E | Botón que aparece al acercarte |
@@ -66,8 +69,8 @@ El botiquín cura casi todo, menos una mordedura.
 ### Progreso
 
 - La partida se guarda sola cada 20 segundos y al salir. Hay tres huecos.
-- Lo que haces da experiencia. Cada nivel da puntos para ventajas que valen en todas tus partidas: más vida, más sitio en la mochila, fabricar más barato…
-- Hay 24 logros y una pantalla de estadísticas.
+- Lo que haces da experiencia. Cada nivel da puntos para ventajas que valen en todas tus partidas: más vida, más sitio en la mochila, fabricar más barato… También desbloquea ropa, colores y cosas para la espalda.
+- Hay 30 logros y una pantalla de estadísticas.
 - El progreso está en cada dispositivo. Para llevarlo a otro: Partidas, «Guardar copia», y en el otro «Cargar copia».
 
 ### Descargarlo

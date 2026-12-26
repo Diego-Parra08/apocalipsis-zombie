@@ -19,4 +19,6 @@ Cosas que no se han podido hacer o comprobar sin Diego.
 
 - **Servidor siempre encendido.** El plan gratuito de Render se duerme tras 15 minutos sin nadie, y la primera conexión tarda cerca de un minuto. Quitarlo cuesta dinero, así que se ha dejado así.
 - **Servidor TURN propio** para la voz. No hace falta: si la conexión directa falla, la voz va por el servidor del juego.
-- **Que la web se actualice sola.** Ahora hay que pulsar un botón en Render con el PC de Diego encendido. Si conecta su cuenta de GitHub en Render, se actualizará sola con cada cambio.
+- **Que la web se actualice sola.** El servicio de Render se creó con la dirección pública del repositorio, y así Render no actualiza solo. Diego puede arreglarlo una vez, gratis: en Render, Account Settings, Account Security, Git Deployment Credentials, «Add credential», GitHub. Después, en el servicio, Settings, Build & Deploy: elegir su cuenta como credencial de Git y dejar Auto-Deploy en «On Commit».
+- **Web en Render sin la última versión.** Hay que pulsar «Deploy latest commit» con el PC de Diego encendido. Hasta entonces, el programa de Windows ya tiene lo nuevo en solitario, pero con amigos usa el servidor antiguo, que no tiene «Último en pie», ni obras, ni encargos.
+- **Último en pie con muchas personas.** Probado con dos navegadores y con rivales del ordenador. Falta ver si el daño, el tamaño de la zona y los tiempos quedan bien con amigos de verdad.

@@ -6,3 +6,4 @@ capturas/tmp/
 public/w/n_*.bin
 public/w/*.bin
 tools/test/.*.mjs
+deploy/server_pruebas.mjs
