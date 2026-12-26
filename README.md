@@ -6,12 +6,13 @@ Juego 3D cooperativo de supervivencia zombie en una ciudad en ruinas. Se juega e
 
 El servidor es gratuito y se duerme cuando nadie juega. Si tarda en abrir la primera vez, espera un minuto.
 
-![Rayo sobre la ciudad](capturas/rayo.jpg)
+![Pantalla de inicio](capturas/titulo.jpg)
 
 | | |
 | --- | --- |
 | ![Vestíbulo](capturas/vestibulo.jpg) | ![Móvil](capturas/movil.jpg) |
 | ![Coche](capturas/coche.jpg) | ![Noche](capturas/noche.jpg) |
+| ![Misión y mapa](capturas/guia.jpg) | ![Saltar una barrera](capturas/salto.jpg) |
 
 ## Cómo se juega
 
@@ -20,25 +21,29 @@ De día saqueas edificios y haces misiones. De noche defiendes el refugio. Hay d
 - **Historia: escapar de la ciudad.** Repara la antena de la torre inclinada, trae medicinas del hospital, enciende el generador del metro y reúne gasolina en el puerto. Luego llama a la lancha y aguanta la última noche.
 - **Supervivencia: refugio sin fin.** Noches cada vez más duras hasta que caigáis. Se guarda el récord.
 
+Arriba a la izquierda pone qué hacer en cada momento, y las flechas del suelo llevan hasta allí. En la ciudad hay nueve lugares con premio, cinco supervivientes que rescatar y suministros que caen de un avión.
+
 Para jugar con amigos: «Jugar con amigos», crea una sala y comparte el enlace o el código de 4 letras.
 
 | Acción | Teclado y ratón | Móvil |
 | --- | --- | --- |
 | Moverse y mirar | WASD y ratón | Pulgar izquierdo y derecho |
 | Correr | Mayús | Empujar la palanca más allá del borde |
-| Saltar, agacharse, rodar | Espacio, C, X | Botones |
+| Saltar, agacharse, rodar | Espacio, C, X | «Saltar»: un toque, deslizar hacia abajo, dos toques |
+| Pasar por encima o trepar | Espacio junto al obstáculo | «Saltar» junto al obstáculo |
+| Cambiar de misión | N, o el mapa | Tocar la misión, o el mapa |
 | Disparar o golpear, apuntar | Clic, clic derecho | Botones |
-| Recargar | R | Botón |
-| Usar, registrar, reparar | Mantener E | Mantener «Usar» |
+| Recargar | R | Sola |
+| Usar, registrar, reparar | Mantener E | Botón que aparece al acercarte |
 | Habilidad del personaje | Q | «Poder» |
-| Linterna, cóctel, curarse | F, G, H | Botones |
-| Construir, inventario, mapa | B, Tab, M | «Obra», «Bolsa», tocar el minimapa |
-| Hablar (si eliges «pulsar para hablar») | V | «Voz» |
-| Mensajes rápidos, marcar un punto | T, Z o rueda | «Avisar», tocar el mapa |
-| Cambiar de arma | 1, 2, 3 o rueda | «Arma» |
-| Subir y bajar de un coche | E | «Usar», «Bajar» |
+| Linterna, cóctel, curarse | F, G, H | La linterna va sola; el cóctel, en «Más»; «Curar» |
+| Construir, inventario, mapa | B, Tab, M | «Más», y tocar el minimapa |
+| Hablar (si eliges «pulsar para hablar») | V | «Más» |
+| Mensajes rápidos, marcar un punto | T, Z o rueda | «Más», tocar el mapa |
+| Cambiar de arma | 1, 2, 3 o rueda | Tocar el nombre del arma |
+| Subir y bajar de un coche | E | «Conducir», «Bajar» |
 | Conducir | WASD, Espacio (freno de mano), F (faros), clic (claxon) | Pulgar izquierdo, «Freno», «Claxon» |
-| Echar gasolina, reparar el motor | Mantener E detrás o delante del coche | Mantener «Usar» |
+| Echar gasolina, reparar el motor | Mantener E detrás o delante del coche | Botón que aparece |
 | Romper una pared | Golpearla con el pico (unos 5 golpes) | «Golpear» |
 | Pantalla completa | Alt+Intro o el botón del menú | Botón del menú |
 

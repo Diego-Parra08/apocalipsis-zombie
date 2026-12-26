@@ -6,6 +6,7 @@ Cosas que no se han podido hacer o comprobar sin Diego.
 
 - **Voz con micrófonos y altavoces de verdad.** La conexión, el volumen según la distancia, las paredes, los silencios y la reconexión se probaron con 8 navegadores y micrófonos simulados. Falta comprobar el eco y el ruido con cascos y altavoces reales, y en redes móviles.
 - **Móviles reales.** Los controles táctiles se probaron con toques simulados a tamaño de móvil en Chrome. No se ha podido probar en un iPhone con Safari ni medir la velocidad en un Android.
+- **Velocidad de la versión del 26 de diciembre en una tarjeta gráfica real.** Aquí no hay ninguna. En Ajustes, «Mostrar FPS» enseña los fotogramas por segundo y la resolución.
 - **Mando.** Está programado con la distribución estándar, pero no se ha probado con uno físico.
 
 ## Permisos que no se dieron

@@ -1,6 +1,6 @@
 # Progreso
 
-Última actualización: 25 de diciembre de 2026. **El juego está completo y publicado** en <https://apocalipsis-zombie-f9g5.onrender.com>.
+Última actualización: 26 de diciembre de 2026. **El juego está completo y publicado** en <https://apocalipsis-zombie-f9g5.onrender.com>.
 
 ## Fases
 
@@ -14,7 +14,20 @@
 | 6. Misiones, jefe final y desenlace | Hecha |
 | 7. Móvil, sonido, rendimiento y pulido | Hecha |
 
-Peticiones añadidas después: nombre «Apocalipsis Zombie», gráficos bajos para móviles, vestíbulo con la gente de la sala, 10 personajes con habilidades, minimapa ampliable, muertes realistas, zombies que corren si te ven, 10 jugadores, río, edificios visitables, rascacielos, vestíbulo con personajes grandes que se giran, descarga, pantalla completa, coches con gasolina, daño de caída, heridas, paredes que se rompen con pico, arma inicial por personaje armas en el botín y los zombies, y cielo de apocalipsis con rayos.
+Peticiones añadidas después: nombre «Apocalipsis Zombie», gráficos bajos para móviles, vestíbulo con la gente de la sala, 10 personajes con habilidades, minimapa ampliable, muertes realistas, zombies que corren si te ven, 10 jugadores, río, edificios visitables, rascacielos, vestíbulo con personajes grandes que se giran, descarga, pantalla completa, coches con gasolina, daño de caída, heridas, paredes que se rompen con pico, arma inicial por personaje, armas en el botín y los zombies, y cielo de apocalipsis con rayos.
+
+## Mejoras del 26 de diciembre
+
+| Petición | Estado | Cómo se comprobó |
+| --- | --- | --- |
+| Móvil con menos controles | Hecha | Guion táctil completo a 844 × 390 |
+| Coches reconocibles a simple vista | Hecha | Capturas y guion de coche |
+| Más cosas en el mapa: 9 lugares, 5 supervivientes, avión, hordas, moto, ambulancia y barcas | Hecha | Los 5 supervivientes llegan al refugio; se llega andando a 2280 de 2327 cajas |
+| Coches que no se paran con cualquier objeto | Hecha | Bidones, farolas, postes, vallas, barreras y coches rotos, también en cooperativo |
+| Salto realista | Hecha | 13 000 intentos en toda la ciudad: el 98 % de los objetos bajos y el 99 % de las barreras se pasan |
+| Más fluidez con la misma imagen | Hecha, falta medirla en una gráfica real | Comparación de capturas antes y después, y coste por fotograma |
+| Fácil de entender y divertido | Hecha | Guion de interfaz, historia completa y 10 noches con jugadores automáticos |
+| Imagen en la pantalla de inicio | Hecha | Capturas en ordenador y móvil |
 
 ## Lista del apartado 9
 
@@ -37,6 +50,8 @@ Peticiones añadidas después: nombre «Apocalipsis Zombie», gráficos bajos pa
 | Publicado con enlace | Sí | Render, plan gratuito |
 
 ## Rendimiento
+
+**Estas medidas son de la versión del 25 de diciembre.** La del 26 dibuja menos veces cada píxel: con un procesador en lugar de tarjeta gráfica, el mismo fotograma tarda entre un 20 y un 40 % menos. Falta medirla en el PC de Diego.
 
 Tiempo de dibujar un fotograma en el PC de Diego (gráfica integrada AMD Radeon, de gama baja), con la pestaña oculta. Son datos prudentes: con el juego a la vista la gráfica suele ir más rápida.
 

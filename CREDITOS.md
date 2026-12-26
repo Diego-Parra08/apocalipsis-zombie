@@ -11,6 +11,8 @@ Todos los recursos son gratuitos y se pueden usar en un juego. No se ha comprado
 | Vehículos, otras armas, sonidos y música | [OpenGameArt](https://opengameart.org), autores abajo | CC0 |
 | Letras: Barlow Condensed, Rubik Dirt, Special Elite | [Fontsource](https://fontsource.org) / Google Fonts | OFL 1.1 (las dos primeras), Apache 2.0 (Special Elite) |
 | Motor gráfico [three.js](https://threejs.org) | npm | MIT |
+| Reescalado nítido, adaptado de [FidelityFX Super Resolution 1.0](https://github.com/GPUOpen-Effects/FidelityFX-FSR) de AMD | código propio a partir del original | MIT |
+| Imágenes de la pantalla de inicio | hechas dentro del propio juego | propias |
 | Búsqueda de caminos [recast-navigation-js](https://github.com/isaac-mason/recast-navigation-js) | npm | MIT (Recast: zlib) |
 | Servidor [ws](https://github.com/websockets/ws), [meshoptimizer](https://github.com/zeux/meshoptimizer), [Vite](https://vite.dev), [esbuild](https://esbuild.github.io) | npm | MIT |
 
@@ -97,3 +99,13 @@ asphalt_02, cracked_concrete, concrete_pavement_02, dense_sand, grass_path_3, co
 ## Modelos de Poly Haven
 
 ArmChair_01, Barrel_01, Barrel_02, SchoolChair_01, Television_01, WetFloorSign_01, WoodenTable_01, ammo_box, barrel_03, barrel_stove, bench_vice_01, bolt_action_rifle_7_62, caged_hanging_light, cardboard_box_01, cement_bag, classic_laptop, concrete_road_barrier, concrete_road_barrier_02, crowbar_01, dead_tree_trunk, drawer_cabinet, dry_branches_medium_01, exterior_aircon_unit, fire_hydrant, hatchet, industrial_storage_cart, island_tree_02, lifebuoy, machete, medical_box, metal_jerrycan, metal_office_desk, metal_stool_01, metal_tool_chest, metal_trash_can, mounted_fluorescent_lights, old_bed_frame, old_military_crate, old_tyre, painted_wooden_cabinet, plastic_crate_01, plastic_monobloc_chair_01, portable_generator, portable_searchlight, power_box_01, propane_tank, rock_07, rock_09, rusted_wheel_rim_01, searsia, service_pistol, shrub_01, shrub_04, sofa_02, steel_frame_shelves_01, street_lamp_01, street_rat, trashbag, tree_small_02, utility_box_01, vintage_crutches_01, vintage_radio_transceiver, water_manhole_cover, wheelchair_01, wooden_axe_02, wooden_bookshelf_worn, wooden_crate_01, wooden_military_crate. Las plantas pequeñas (hierba, maleza, ortiga, helecho y vinca) también son de Poly Haven.
+
+## Texto de la licencia de FidelityFX Super Resolution 1.0
+
+Copyright (c) 2021 Advanced Micro Devices, Inc. All rights reserved.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.

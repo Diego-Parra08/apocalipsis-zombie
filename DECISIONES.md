@@ -45,3 +45,17 @@ Diego no estaba delante mientras se hacía el juego, así que aquí queda cada e
 - **Armas.** Cada personaje empieza con un arma de mano distinta y ninguna de fuego. Se consiguen saqueando, matando zombies o en la mesa. Si aún no llevas ninguna de fuego, la segunda caja que registres trae una pistola, para no llegar a la primera noche sin nada.
 - **Descarga.** Es una aplicación web instalable, no un `.exe`: un ejecutable sin firma haría saltar los avisos de Windows y no serviría en el móvil.
 - **Cielo.** Nubarrones siempre, resplandor de incendios en el horizonte y rayos cada pocos segundos, con el trueno retrasado según la distancia. En Ajustes se pueden apagar los destellos, por si a alguien le molestan.
+
+## Mejoras del 26 de diciembre
+
+- **Mandos del móvil.** Quedan tres botones fijos (atacar, saltar y poder) y «Más». Los demás aparecen solo cuando sirven para algo.
+- **Coches.** Se sabe si uno funciona por su aspecto: limpio y con luces, o hecho chatarra. No hay mensaje de «no arranca».
+- **Choques.** Lo ligero sale volando, las farolas, postes y vallas se tumban, y las barreras y los coches rotos se empujan. Muros, autobuses y camiones sí paran el coche. Lo tumbado se guarda con la partida y lo ven todos.
+- **Salto.** Se puede pasar por encima de cualquier cosa de hasta 1,75 m y trepar hasta 2,1 m (2,4 m la atleta). Las vallas de 2,2 m siguen cerrando el paso, para que haga falta buscar la entrada.
+- **Los zombies no saltan barreras**, pero te alcanzan si te subes a algo de menos de 2 m. Más arriba solo llega el Trepador.
+- **Lugares.** Nueve sitios nuevos con premio y cinco supervivientes. No hacen falta para acabar la historia.
+- **Una misión a la vez.** Antes se veían cuatro objetivos juntos y confundía. Ahora hay uno, con flechas en el suelo hasta él. Se puede cambiar de misión cuando se quiera.
+- **Consejos.** Cada uno sale una sola vez, cuando pasa lo que explica.
+- **Retos.** Siempre hay dos. Dan material y, cada tres, 5 de vida máxima (25 como mucho).
+- **Fluidez.** Cada píxel se calculaba entre dos y tres veces; ahora casi siempre una. La resolución interna baja sola si la tarjeta gráfica no llega a 60 fotogramas por segundo, y un filtro devuelve la nitidez. En Ajustes se puede desactivar.
+- **Memoria.** Los móviles usan texturas de objetos más pequeñas, para que el navegador no cierre la página.
