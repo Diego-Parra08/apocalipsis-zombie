@@ -1,5 +1,5 @@
 /** Obras del refugio, encargos de los supervivientes y todo lo de la pelea final que se mueve */
-import type { Cost } from './defs';
+import type { Cost } from './defs'; import { postes, TIRO_REF } from './tirolinas';
 /** c: cajas con las que se choca [x, y, z, medio ancho, medio alto, medio fondo, giro] */
 export interface Obra { id: string; n: string; ico: string; d: string; cost: Cost; p: [number, number, number]; c?: number[][] }
 const Y = .2; export const OBRAS: Obra[] = [
@@ -8,7 +8,8 @@ const Y = .2; export const OBRAS: Obra[] = [
   { id: 'enfermeria', n: 'Enfermería', ico: 'medicinas', d: 'Te cura poco a poco dentro del refugio. Cada mañana hay un botiquín para cada uno.', cost: { tela: 16, quimicos: 14, metal: 8 }, p: [-242.2, Y, 148.4], c: [[-242.2, Y, 146.7, .95, .5, .4, 0], [-240.3, Y, 146.7, .35, .7, .3, 0]] },
   { id: 'huerto', n: 'Huerto', ico: 'comida', d: 'Cada mañana da tres raciones de comida a cada uno.', cost: { madera: 28, tela: 6, quimicos: 6 }, p: [-268.4, Y, 152], c: [[-271.5, Y, 149.2, 2.1, .3, .75, 0], [-271.5, Y, 152, 2.1, .3, .75, 0], [-271.5, Y, 154.8, 2.1, .3, .75, 0]] },
   { id: 'torre', n: 'Torre de vigilancia', ico: 'caza', d: 'Enseña en el mapa a los zombies que rondan el refugio y dispara a los que se acercan de noche.', cost: { madera: 36, metal: 26, piezas: 8 }, p: [-234.2, Y, 163], c: [[-1.25, -1.25], [1.25, -1.25], [-1.25, 1.25], [1.25, 1.25]].map(q => [-231.4 + q[0], Y, 165.4 + q[1], .13, 3.2, .13, 0]) },
-  { id: 'banco', n: 'Banco de armero', ico: 'piezas', d: 'Fabricar y mejorar armas y munición cuesta un 25 % menos.', cost: { metal: 30, piezas: 18 }, p: [-246, Y, 155.4], c: [[-246, Y, 156.95, 1.2, .5, .38, 0]] }];
+  { id: 'banco', n: 'Banco de armero', ico: 'piezas', d: 'Fabricar y mejorar armas y munición cuesta un 25 % menos.', cost: { metal: 30, piezas: 18 }, p: [-246, Y, 155.4], c: [[-246, Y, 156.95, 1.2, .5, .38, 0]] },
+  { id: 'tirolina', n: 'Tirolina', ico: 'tirolina', d: 'Une la azotea del refugio con la calle del norte. Para salir deprisa si se os llena de zombies.', cost: { metal: 14, tela: 8, madera: 10 }, p: [-248, 8.29, 143.6], c: postes(TIRO_REF) }];
 /** Lo que protege y lo que explota en el muelle, colocado alrededor del centro de la pelea */
 export const ARENA = { x: 262, y: .25, z: 262, grua: [262, 262, 14.6], palanca: [249.4, .25, 264.6] as [number, number, number], patas: [[247.6, .3, 262, .75, 6, 1.9, 0], [276.4, .3, 262, .75, 6, 1.9, 0]],
   bloques: [[254, 254], [270, 254], [254, 270], [270, 270], [262, 248], [262, 276], [243, 262], [281, 262], [247, 247], [277, 277]].map(([x, z]) => [x, z, Math.atan2(x - 262, z - 262)]), barriles: [[256, 249], [268, 275], [274, 257], [250, 267], [283, 268], [241, 256], [266, 243], [258, 281]] };

@@ -5,7 +5,7 @@ const NOMB = ['Lobo', 'Chispa', 'Sombra', 'Tuerca', 'Duende', 'Halcón', 'Grillo
 /** Esperar, cerrarse, cuanto queda de la zona y dano por segundo fuera */
 export const FASES = [[60, 45, .62, 1.5], [45, 38, .56, 3], [35, 32, .52, 5], [28, 28, .42, 8], [18, 24, 0, 12]]; export const PVP = .56;
 const CENTROS = [[-150, 60], [-60, 110], [70, 90], [160, 70], [100, -110], [-60, -120], [-190, -110], [40, 200], [-150, 220], [190, 210]];
-export interface Mo { id: number; x: number; y: number; z: number; n: string; inv: Record<string, number>; arm: Record<string, { lv: number; mag: number }> }
+export interface Mo { id: number; x: number; y: number; z: number; n: string; inv: Record<string, number>; arm: Record<string, { lv: number; mag: number; ac?: number }> }
 interface Bot { path: number[][] | null; pi: number; rp: number; g: number[] | null; k: string; ob: number; usa: number; pi0: number; dis: number; ref: number; lado: number; tl: number; vis: number; atas: number; cura: number }
 export class Ultimo { cfg = { eq: 0, bots: 0 }; ini = 14; fase = -1; tf = 0; z = [0, 0, 200]; a = [0, 0, 200]; b = [0, 0, 200]; cie = false; ab = new Set<number>(); mo: Mo[] = []; nm = 1; vv = 0; fuera: { id: number; pu: number }[] = []; mov = false; emp = false; tS = 0; tK = 0; bt = new Map<number, Bot>();
   constructor(public s: Sim) { }
