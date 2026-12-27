@@ -21,10 +21,17 @@ F = {
  'repartidor': ['Paquete listo. ¡En marcha!', '¡Entregado!', 'Firme aquí, por favor.', '¡Un momento, recargo!', '¡Se me han acabado las balas!', 'Esto no lo cubre el seguro.', '¡Ayuda, que me quedo sin reparto!', 'Se acaba el horario de reparto.', '¡Buenos días! ¿Alguien ha pedido café?', '¡Ese pedido es demasiado grande!', 'Eso no cabe en la furgoneta.', '¡Esto sí que es una propina!', 'Siempre llego a tiempo.', 'Hola, amigo. Hoy el reparto es contigo.'],
  'quimico': ['Todo es cuestión de química.', 'Reacción completada.', 'Resultado positivo. Para mí.', 'Paciencia, estoy recargando.', 'No queda munición. Qué contrariedad.', 'Curioso. Eso es mi sangre.', '¡Socorro! ¡Esto no es un experimento!', 'Oscurece. Aumenta su actividad.', 'Amanece. La hipótesis era correcta: seguimos vivos.', 'La concentración de zombies es muy alta.', 'Fascinante. Y horrible.', 'Excelente muestra.', 'Según mis cálculos, cabemos todos.', 'Canis lupus familiaris. Encantado.'] }
 tot = 0; TX = {}
-for ch, (m, sp, tono, vel) in V.items():
+SOLO = sys.argv[2:]  # con claves (r1 m3…) solo rehace esas frases de la doctora
+for ch, (m, sp, tono, vel) in ({} if SOLO else V).items():
     os.makedirs(f'{OUT}/{ch}', exist_ok=True); assert len(F[ch]) == len(K), ch; TX[ch] = dict(zip(K, F[ch]))
     for k, t in [*zip(K, F[ch]), *[(f'p{i}', q) for i, q in enumerate(PING)]]:
         # al bajar el tono se alarga: se pide mas deprisa para que quede a la velocidad buscada
         a = M[m].generate(t, sid=sp, speed=vel); w = f'/tmp/v_{ch}_{k}.wav'; sf.write(w, a.samples, a.sample_rate); o = f'{OUT}/{ch}/{k}.mp3'
         subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', w, '-af', f'asetrate={int(a.sample_rate * tono)},aresample=24000,atempo={1 / tono:.4f},silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,highpass=f=95,acompressor=threshold=-20dB:ratio=3:attack=5:release=80,loudnorm=I=-16:TP=-1.5', '-ac', '1', '-ar', '24000', '-b:a', '40k', o], check=True); os.remove(w); tot += os.path.getsize(o)
-open('src/shared/frases.ts', 'w').write('/** Lo que dice cada personaje (generado por tools/voces.py, que tambien hace los audios de public/v) */\nexport const FRASES: Record<string, Record<string, string>> = ' + json.dumps(TX, ensure_ascii=False) + ';\n'); print('clips', len(V) * (len(K) + len(PING)), 'KB', tot // 1024)
+# La doctora Soler, de la segunda parte (textos en src/shared/parte2.ts). r: la oyes por la radio
+import re; E = dict(re.findall(r"(\w\d): '([^']*)'", re.search(r'ELIA[^{]*\{(.*?)\};', open('src/shared/parte2.ts').read()).group(1))); os.makedirs(f'{OUT}/elia', exist_ok=True)
+for k, t in E.items():
+    if SOLO and k not in SOLO: continue
+    a = M['s'].generate(t, sid=1, speed=.97); w = f'/tmp/v_elia_{k}.wav'; sf.write(w, a.samples, a.sample_rate); r = k[0] in 'rcvfb'
+    subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', w, '-af', f'asetrate={int(a.sample_rate * .965)},aresample=24000,atempo={1 / .965:.4f},silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,' + ('highpass=f=420,lowpass=f=2900,acompressor=threshold=-24dB:ratio=6:attack=2:release=60,volume=6dB,alimiter=limit=.7,' if r else 'highpass=f=95,acompressor=threshold=-20dB:ratio=3:attack=5:release=80,') + 'loudnorm=I=-16:TP=-1.5', '-ac', '1', '-ar', '24000', '-b:a', '40k', f'{OUT}/elia/{k}.mp3'], check=True); os.remove(w); tot += os.path.getsize(f'{OUT}/elia/{k}.mp3')
+if not SOLO: open('src/shared/frases.ts', 'w').write('/** Lo que dice cada personaje (generado por tools/voces.py, que tambien hace los audios de public/v) */\nexport const FRASES: Record<string, Record<string, string>> = ' + json.dumps(TX, ensure_ascii=False) + ';\n'); print('clips', len(V) * (len(K) + len(PING)), 'KB', tot // 1024)

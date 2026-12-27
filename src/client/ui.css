@@ -225,3 +225,5 @@ h1{font:400 clamp(44px,min(9.5vw,15vh),118px)/.86 'Rubik Dirt',Impact,sans-serif
 @media (max-height:650px){.sala:has(.ficha.rp) .ops{display:none}}
 
 .t .hud:has(.pr:not(.hide)) .con{opacity:0!important;visibility:hidden}
+
+#ui .mi.s:disabled{opacity:1;color:inherit}

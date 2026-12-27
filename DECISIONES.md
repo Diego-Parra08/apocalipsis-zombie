@@ -120,3 +120,17 @@ Diego no estaba delante mientras se hacía el juego, así que aquí queda cada e
 - **Tablón.** Cada dispositivo guarda el suyo: hasta 8 fotos y 11 récords. Las fotos de grupo se mandan una vez a todos (unos 30 KB) y no se quedan en el servidor. También van en la copia de «Partidas».
 - **Mando.** Mantener la cruceta hacia arriba da órdenes a Rufo; mantenerla a la izquierda abre mensajes y gestos.
 - **Voces.** «¡Reagrupaos!» no se entendía en casi ninguna voz. Ahora dicen «¡Venid todos aquí!», y el texto en pantalla no cambia.
+
+## 27 de diciembre, segunda tanda
+
+- **Morir.** Tu mochila se queda con el cuerpo y los zombies van a comérselo. Aguanta 40, 35 o 30 segundos según la dificultad, y 15 más con el dormitorio. El tiempo y el sitio salen en la pantalla y en el mapa de todos, también del que ha muerto. Antes se perdía el 30 % del material sin más.
+- **Armas al morir.** En Fácil no se pierden. En Normal tampoco si juegas solo, porque nadie puede ir a por ellas mientras reapareces. En grupo y en Difícil, sí. El arma inicial y las cosas de las misiones no se pierden nunca.
+- **La mochila de otro.** Quien la recoge no se queda con nada: la lleva encima y se devuelve sola al acercarse a su dueño. Solo se puede abrir si el dueño ya no está en la partida.
+- **Soltar.** Todo lo que se suelta junto va a una sola bolsa, que aguanta diez minutos. El material se elige en la barra de abajo de la mochila.
+- **Trueque.** Cada superviviente ofrece tres tratos al día, distintos y con existencias limitadas para todo el grupo. Se paga también con lo del almacén.
+- **Platos.** Seis, uno por cada mezcla de dos ingredientes, para que se aprendan solos. Solo cuenta la ventaja del último que se come. Los «platos calientes» de partidas viejas siguen valiendo.
+- **Pesca en barca.** El peso depende de la distancia a la orilla. A partir de 8 kilos hay que tirar varias veces, siempre con el mismo gesto. La barca tiene que estar parada, y se pesca con el botón del poder, que dentro de un vehículo no se usaba.
+- **Segunda parte.** Seis pasos seguidos, en sitios de la ciudad que en la primera parte eran opcionales: cárcel, estadio, feria, iglesia, colegio y faro. Se puede empezar por ella; en ese caso se sale con una pistola y algo de material.
+- **Lo que se repite si caéis.** La defensa de la máquina y la batalla del estadio empiezan de nuevo. Lo demás se conserva.
+- **La doctora.** No puede morir: solo te sigue. Perder una escolta larga por un despiste no era divertido. Tiene voz; por la radio suena filtrada.
+- **Paciente Cero.** Salta (con aviso rojo en el suelo), da zarpazos y grita para llamar a otros. El helicóptero no baja mientras siga vivo.

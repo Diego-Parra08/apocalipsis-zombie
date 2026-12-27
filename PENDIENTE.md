@@ -25,4 +25,5 @@ Cosas que no se han podido hacer o comprobar sin Diego.
 - **Último en pie con amigos de verdad.** Probado con 8 jugadores simulados y 2 del ordenador, con retraso de red. Falta ver si el daño, la zona y los tiempos gustan jugando de verdad.
 - **Contrarreloj con amigos de verdad.** Los tiempos están calculados con jugadores automáticos que no se distraen. Si resulta muy fácil o muy difícil, se cambia en `RITMO`, en `src/shared/contra.ts`.
 - **Hambre.** Baja unos 65 puntos por día y noche. Falta ver si jugando de verdad molesta o se queda corta (`src/shared/vida.ts`).
-- **Seguir la historia (segunda parte).** Diego la quiere más adelante.
+- **Segunda parte de la historia con amigos de verdad.** Se ha probado por trozos, con dos navegadores y con un guion que la recorre entera. Falta ver si la defensa de la máquina (90 s), el Paciente Cero y el estadio (115 s) gustan o hay que ajustarlos. Los números están en `src/shared/parte2.ts`.
+- **Tiempo para salvar la mochila.** 40, 35 o 30 segundos según la dificultad (`AGUANTA`, en `src/shared/cuerpos.ts`). Si resulta corto o largo, se cambia ahí.

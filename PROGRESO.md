@@ -139,6 +139,17 @@ Alta y Ultra están pensadas para una tarjeta gráfica dedicada. No se han podid
 
 La calidad «Auto» elige sola y baja la resolución si hace falta.
 
+## Segunda tanda del 27 de diciembre
+
+| Petición | Estado | Cómo se comprobó |
+| --- | --- | --- |
+| Zombies que se comen el cuerpo, 40, 35 o 30 segundos para salvar la mochila, tiempo y sitio en el mapa de todos | Hecha | 24 comprobaciones de la simulación, dos navegadores en la misma sala y móvil |
+| Soltar cosas para que las recoja otro | Hecha | Simulación y pantalla |
+| Trueque con los supervivientes | Hecha | Simulación: pagos, existencias y tratos de cada día |
+| Seis platos con ventajas distintas | Hecha | Cada ventaja medida en la simulación |
+| Pesca en barca, con peces de hasta 38 kg | Hecha | 120 lances automáticos y prueba en pantalla |
+| Segunda parte de la historia | Hecha | 47 comprobaciones de principio a fin, dos navegadores y pulsaciones al azar. Falta jugarla con amigos |
+
 ## Si se retoma el trabajo
 
 1. `npm install`, `npm run restaurar` y `npm run dev`.

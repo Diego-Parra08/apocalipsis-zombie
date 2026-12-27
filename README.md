@@ -20,17 +20,20 @@ El servidor es gratuito y se duerme cuando nadie juega. Si tarda en abrir la pri
 | ![Tirolina](capturas/tirolina.jpg) | ![Defensas de noche](capturas/defensas.jpg) |
 | ![Contrarreloj](capturas/contrarreloj.jpg) | ![Ciervos](capturas/ciervos.jpg) |
 | ![Pesca](capturas/pesca.jpg) | ![Huerto](capturas/huerto.jpg) |
+| ![Cocinar](capturas/cocina.jpg) | ![Cambiar cosas con un superviviente](capturas/trueque.jpg) |
+| ![Pescar en barca](capturas/barca.jpg) | ![El helicóptero de la segunda parte](capturas/helicoptero.jpg) |
 
 ## Cómo se juega
 
 De día saqueas edificios y haces misiones. De noche defiendes el refugio. Hay cuatro modos:
 
 - **Historia: escapar de la ciudad.** Repara la antena de la torre inclinada, trae medicinas del hospital, enciende el generador del metro y reúne gasolina en el puerto. Luego llama a la lancha y aguanta la última noche.
+- **Historia, segunda parte: la cura.** Rescata a la doctora Soler de la cárcel, consigue tres muestras, haz la vacuna en el colegio, enciende el faro y aguanta en el estadio hasta que llegue el helicóptero. Se sigue desde el final de la primera, con todo lo que llevabas, o se elige en la sala.
 - **Supervivencia: refugio sin fin.** Noches cada vez más duras hasta que caigáis. Se guarda el récord.
 - **Último en pie.** Todos contra todos, dos equipos o parejas, con zombies por medio y un gas que se cierra. Gana quien queda en pie. Cada uno elige en el mapa dónde empieza. Se puede jugar con amigos, contra el ordenador o mezclado, a una partida o al mejor de 3 o de 5.
 - **Contrarreloj.** Hay que cruzar la ciudad, del estadio al muelle, antes de que las bombas lo alcancen todo. Casi todo a pie: quedan cinco vehículos con gasolina para unos 150 metros. Solo o en grupo.
 
-Arriba a la izquierda pone qué hacer en cada momento. En el manual (tecla J) están todos los pasos, lo que ya has hecho y cómo funciona cada cosa; «Llévame» enciende unas flechas en el suelo hasta el sitio. Hay 2900 puertas que se abren, se cierran y se atrancan, tirolinas entre azoteas, accesorios para las armas, un perro que te acompaña, noches especiales y un jefe distinto cada cinco noches. Hay hambre: se come de lo que encuentras, cazas, pescas o plantas, y en la hoguera del refugio se cocina. El tablón del refugio guarda las fotos y los récords del grupo. En la ciudad hay nueve lugares con premio, cinco supervivientes que rescatar y suministros que caen de un avión.
+Arriba a la izquierda pone qué hacer en cada momento. En el manual (tecla J) están todos los pasos, lo que ya has hecho y cómo funciona cada cosa; «Llévame» enciende unas flechas en el suelo hasta el sitio. Hay 2900 puertas que se abren, se cierran y se atrancan, tirolinas entre azoteas, accesorios para las armas, un perro que te acompaña, noches especiales y un jefe distinto cada cinco noches. Hay hambre: se come de lo que encuentras, cazas, pescas o plantas, y en la hoguera del refugio se cocina: seis platos, cada uno con su ventaja. Los supervivientes rescatados cambian unas cosas por otras. Si mueres, los zombies van a comerse tu cuerpo y hay unos 35 segundos para salvar la mochila; sale en el mapa de todos. El tablón del refugio guarda las fotos y los récords del grupo. En la ciudad hay nueve lugares con premio, cinco supervivientes que rescatar y suministros que caen de un avión.
 
 Para jugar con amigos: «Jugar con amigos», crea una sala y comparte el enlace o el código de 4 letras.
 
@@ -48,6 +51,8 @@ Para jugar con amigos: «Jugar con amigos», crea una sala y comparte el enlace 
 | Habilidad del personaje | Q | «Poder» |
 | Linterna, cóctel, curarse o comer | F, G, H | La linterna va sola; el cóctel, en «Más»; «Curar» o «Comer» |
 | Cocinar, plantar, pescar | Mantener E junto a la hoguera, el bancal o la orilla | Botón que aparece |
+| Pescar desde la barca parada | Q | «Pescar» |
+| Soltar algo para que lo coja otro | En la mochila, «Soltar» | Igual |
 | Foto de grupo | T, Gestos | «Más», Gestos |
 | Construir, inventario, mapa | B, Tab, M | «Más», y tocar el minimapa |
 | Hablar (si eliges «pulsar para hablar») | V | «Más» |
@@ -131,6 +136,7 @@ Si algún día hay que crear el servicio desde cero: *New → Web Service → Pu
 | Prueba | Orden |
 | --- | --- |
 | Historia completa con jugador automático | `npm run prueba:historia` |
+| Segunda parte de la historia, muerte y mochilas, comida y trueque | `tools/test/parte2.ts`, `cuerpos.ts` y `vida.ts` |
 | 10 noches de supervivencia | `npm run prueba:noches` |
 | Coche con pasajeros en cooperativo | `node tools/test/coche-multi.mjs` |
 | Descarga y juego sin conexión | `node tools/test/descarga.mjs` |
