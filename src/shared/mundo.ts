@@ -1,5 +1,5 @@
 // Lo que pasa en la ciudad por su cuenta: suministros en paracaidas, supervivientes que rescatar, hordas de paso y los lugares con premio
-import { P2 } from './parte2'; import type { Sim, Pl, Zo } from './sim'; import { W, Z, DAY, NIGHT, isNight, zoneOf, CHARS } from './defs'; import { UPG } from './veh';
+import { P2 } from './parte2'; import type { Sim, Pl, Zo } from './sim'; import { W, Z, DAY, NIGHT, isNight, zoneOf, CHARS, UNI } from './defs'; import { UPG } from './veh';
 const hyp = Math.hypot;
 export interface Sup { /** ropa */ lk?: number[];  n: string; ch: string; of: string; pre: string; fr: string }
 /** Supervivientes: cada uno ayuda en el refugio de una manera */
@@ -16,8 +16,12 @@ export class Mundo {
   np: Np[] = []; caja: Caja | null = null; tAv = 170; tMar = 260; tN = 0; cam = 0; feT = 0; feH = 0; pob: Record<number, number> = {}; tL = 0; mar = 0; tMk = 0; nc = 1; tE = 0;
   constructor(public s: Sim) { const M = s.meta; if (s.mode === 'ultimo' || s.mode === 'contra') this.tMar = 1e9; else (M.sup ?? []).forEach((q0: number[], i: number) => { const n = s.nav.near(q0[0], q0[1] + .1, q0[2], 2.5, 1.3), q = n ? [n.point.x, n.point.y, n.point.z, q0[3] ?? 0] : q0; this.np.push({ i, x: q[0], y: q[1], z: q[2], yaw: q[3] ?? 0, e: 0, p: 0, path: null, pi: 0, rp: 0, per: 0, ref: 0, v: 0, an: 0, cd: 0 }); }); }
   get radio() { return this.np[4]?.e === 2; }
+  /** Azoteas: cuando se lleno cada una por ultima vez */ azT: number[] = [];
+  /** Arriba siempre hay alguien esperando: llegan antes que quien sube */
+  azotea(i: number) { const s = this.s, a = s.meta.asc?.[i], dia = Math.floor(s.clock / (DAY + NIGHT)); if (!a) return; s.noise(a[0], a[1], a[2], 46); if ((this.azT[i] ?? -9) >= dia) return; this.azT[i] = dia; const q = s.meta.azot.find((z: number[]) => z[4] === i), y = a[3] - 1, n = Math.round((q ? 5 : 3) * (.7 + .3 * s.np())); const c = q ?? [s.meta.helip[0], y, s.meta.helip[2]]; for (let k = 0, t = 0; k < n && t < n * 9; t++) { const x = c[0] + (Math.random() - .5) * 15, z = c[2] + (Math.random() - .5) * 15; if (hyp(x - a[0], z - a[2]) < 5.5) continue; const w = s.nav.near(x, y + .1, z, .8, .7); if (!w) continue; const o = s.spawn(k === 0 && q ? 3 : Math.random() < .3 ? 1 : 0, w.point.x, w.point.y, w.point.z); if (!o) return; k++; } }
   // ---- mensajes
   use(p: Pl, m: any): boolean { const s = this.s, M = s.mis, me = s.meta; switch (m.k) {
+    case 'asc': this.azotea(m.i | 0); return true; case 'paraca': if ((p.inv.paraca ?? 0) > 0) { p.inv.paraca--; p.dirty = true; } return true;
     case 'campana': { if (!me.campana || !s.near(p, [me.campana[0], me.campana[1] - 1.5, me.campana[2]], 6)) return true; if (this.cam > 0) { s.out(p.id, { t: 'no', m: `Deja descansar la campana ${Math.ceil(this.cam)} s` }); return true; } this.cam = 90; s.ev.push(['campana']); s.ev.push(['msg', 'La campana atrae a los zombies hacia la iglesia', 'info']); for (const z of s.zs) if (z.t !== 5 && hyp(z.x - me.campana[0], z.z - me.campana[2]) < 330) { (z as any).ceb = s.t + 40; z.tgt = 0; z.lost = 0; z.path = null; z.rp = 0; z.lx = me.campana[0] + (Math.random() - .5) * 14; z.ly = .3; z.lz = me.campana[2] + 14 + Math.random() * 6; z.nost = 1; z.wt = 45; } return true; }
     case 'feria': { if (!me.feria || !s.near(p, me.feria, 5) || M.feria || s.sinBase) return true; M.feria = 1; this.feT = 60; this.feH = 0; s.md = true; s.ev.push(['msg', 'La feria vuelve a girar… y todos la han oído. ¡Aguantad 60 segundos!', 'big']); s.ev.push(['snd2', 'mision']); s.horde(p, 6 + s.np() * 3); return true; }
     case 'sup': { const n = this.np[m.i | 0]; if (!n || n.e !== 0 || !s.near(p, [n.x, n.y, n.z], 4)) return true; n.e = 1; n.p = p.id; n.per = 0; const q = s.nav.near(n.x, n.y, n.z, 2, 2); if (q) n.ref = q.polyRef; const S = SUP[n.i]; s.ev.push(['npdi', n.i, S.fr]); s.ev.push(['msg', `${S.n} te sigue. Llévale vivo al refugio.`, 'big']); s.horde(p, 3 + s.np()); this.manda(true); return true; }
@@ -34,6 +38,7 @@ export class Mundo {
     case 'armeria': g('a9', 18, 30); g('cart', 6, 12); g('a556', 20, 40, .7); g('chaleco', 60, 100, .4); arma(['escopeta', 'rifle', 'pistola', 'caza'], 1); return true;
     case 'antidisturbios': g('chaleco', 100); g('cart', 12, 20); g('molotov', 1, 2); arma(['escopeta', 'porra', 'rifle'], 1); return true;
     case 'militar': g('a556', 30, 60); g('granada', 2, 3, .7); g('acaza', 3, 6, .5); g('botiquin', 1, 1, .5); g('piezas', 4, 9); g('chaleco', 50, 80, .25); arma(['rifle', 'caza', 'machete'], .55); return true;
+    case 'azotea': { g('piezas', 8, 14); g('metal', 10, 16); g('a556', 20, 40, .5); g('a9', 15, 30, .5); g('granada', 1, 2, .6); g('paraca', 1); const q = this.s.meta.azot?.find((z: number[]) => hyp(z[0] - L[1], z[2] - L[3]) < 3); if (q && !p.arm[UNI[q[3] - 1].w]?.u) this.s.daUni(p, q[3]); return true; }
     case 'lab': g('quimicos', 6, 12); g('antibiotico', 1, 2, .6); g('suero', 1, 1, .12); g('molotov', 1, 1, .3); g('piezas', 1, 3, .4); return true;
     case 'caza': g('acaza', 8, 14); g('comida', 1, 2); arma(['caza'], 1); return true;
     case 'tiro': g('a9', 20, 36); g('virote', 6, 10); arma(['ballesta', 'pistola'], 1); return true;
