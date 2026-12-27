@@ -250,3 +250,4 @@ h1{font:400 clamp(44px,min(9.5vw,15vh),118px)/.86 'Rubik Dirt',Impact,sans-serif
 @media(max-height:520px){.jgl{gap:8px}#ui .jgl button{padding:5px}.jgl canvas{max-height:96px;width:auto}.jgl b{font-size:19px}.jgl span,.jgl small{font-size:12.5px}.jg{grid-template-columns:minmax(0,1fr) 190px}.jg aside{padding:8px;gap:6px}.jg dl{gap:2px}.jg dt{font-size:13px}.jg dd{font-size:16px}.jg p{font-size:13px}.jg small{font-size:12px}.jgb{gap:5px}#ui .jgb button{padding:6px 8px;font-size:15px;min-height:0}}
 .dos.cua{grid-template-columns:repeat(2,1fr)}
 .esb .vit,.esh .arm,.esh .vit>.n,.esh .vit>.vb.h,.esh .vit>.nvh{display:none!important}
+.ls.dos2{display:grid;grid-template-columns:1fr 1fr;column-gap:.6em}
