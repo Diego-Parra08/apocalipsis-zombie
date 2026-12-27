@@ -18,16 +18,19 @@ El servidor es gratuito y se duerme cuando nadie juega. Si tarda en abrir la pri
 | ![Manual](capturas/manual.jpg) | ![Último en pie](capturas/ultimo.jpg) |
 | ![Rufo](capturas/rufo.jpg) | ![La Madre, jefa de la noche 10](capturas/jefe.jpg) |
 | ![Tirolina](capturas/tirolina.jpg) | ![Defensas de noche](capturas/defensas.jpg) |
+| ![Contrarreloj](capturas/contrarreloj.jpg) | ![Ciervos](capturas/ciervos.jpg) |
+| ![Pesca](capturas/pesca.jpg) | ![Huerto](capturas/huerto.jpg) |
 
 ## Cómo se juega
 
-De día saqueas edificios y haces misiones. De noche defiendes el refugio. Hay tres modos:
+De día saqueas edificios y haces misiones. De noche defiendes el refugio. Hay cuatro modos:
 
 - **Historia: escapar de la ciudad.** Repara la antena de la torre inclinada, trae medicinas del hospital, enciende el generador del metro y reúne gasolina en el puerto. Luego llama a la lancha y aguanta la última noche.
 - **Supervivencia: refugio sin fin.** Noches cada vez más duras hasta que caigáis. Se guarda el récord.
 - **Último en pie.** Todos contra todos, dos equipos o parejas, con zombies por medio y un gas que se cierra. Gana quien queda en pie. Cada uno elige en el mapa dónde empieza. Se puede jugar con amigos, contra el ordenador o mezclado, a una partida o al mejor de 3 o de 5.
+- **Contrarreloj.** Hay que cruzar la ciudad, del estadio al muelle, antes de que las bombas lo alcancen todo. Casi todo a pie: quedan cinco vehículos con gasolina para unos 150 metros. Solo o en grupo.
 
-Arriba a la izquierda pone qué hacer en cada momento. En el manual (tecla J) están todos los pasos, lo que ya has hecho y cómo funciona cada cosa; «Llévame» enciende unas flechas en el suelo hasta el sitio. Hay 2900 puertas que se abren, se cierran y se atrancan, tirolinas entre azoteas, accesorios para las armas, un perro que te acompaña, noches especiales y un jefe distinto cada cinco noches. En la ciudad hay nueve lugares con premio, cinco supervivientes que rescatar y suministros que caen de un avión.
+Arriba a la izquierda pone qué hacer en cada momento. En el manual (tecla J) están todos los pasos, lo que ya has hecho y cómo funciona cada cosa; «Llévame» enciende unas flechas en el suelo hasta el sitio. Hay 2900 puertas que se abren, se cierran y se atrancan, tirolinas entre azoteas, accesorios para las armas, un perro que te acompaña, noches especiales y un jefe distinto cada cinco noches. Hay hambre: se come de lo que encuentras, cazas, pescas o plantas, y en la hoguera del refugio se cocina. El tablón del refugio guarda las fotos y los récords del grupo. En la ciudad hay nueve lugares con premio, cinco supervivientes que rescatar y suministros que caen de un avión.
 
 Para jugar con amigos: «Jugar con amigos», crea una sala y comparte el enlace o el código de 4 letras.
 
@@ -43,7 +46,9 @@ Para jugar con amigos: «Jugar con amigos», crea una sala y comparte el enlace 
 | Recargar | R | Sola |
 | Usar, registrar, reparar | Mantener E | Botón que aparece al acercarte |
 | Habilidad del personaje | Q | «Poder» |
-| Linterna, cóctel, curarse | F, G, H | La linterna va sola; el cóctel, en «Más»; «Curar» |
+| Linterna, cóctel, curarse o comer | F, G, H | La linterna va sola; el cóctel, en «Más»; «Curar» o «Comer» |
+| Cocinar, plantar, pescar | Mantener E junto a la hoguera, el bancal o la orilla | Botón que aparece |
+| Foto de grupo | T, Gestos | «Más», Gestos |
 | Construir, inventario, mapa | B, Tab, M | «Más», y tocar el minimapa |
 | Hablar (si eliges «pulsar para hablar») | V | «Más» |
 | Mensajes rápidos, marcar un punto | T, Z o rueda | «Más», tocar el mapa |
@@ -56,7 +61,7 @@ Para jugar con amigos: «Jugar con amigos», crea una sala y comparte el enlace 
 | Romper una pared | Golpearla con el pico (unos 5 golpes) | «Golpear» |
 | Pantalla completa | Alt+Intro o el botón del menú | Botón del menú |
 
-Las teclas se cambian en Ajustes. También funciona un mando estándar. En los menús, las flechas eligen, Q y E cambian de pestaña y el doble clic usa o fabrica.
+Las teclas se cambian en Ajustes. También funciona un mando estándar; con él conectado, sus botones salen en el manual, en Controles. En los menús, las flechas eligen, Q y E cambian de pestaña y el doble clic usa o fabrica.
 
 ### Heridas
 
@@ -74,7 +79,7 @@ El botiquín cura casi todo, menos una mordedura.
 
 - La partida se guarda sola cada 20 segundos y al salir. Hay tres huecos.
 - Lo que haces da experiencia. Cada nivel da puntos para ventajas que valen en todas tus partidas: más vida, más sitio en la mochila, fabricar más barato… También desbloquea ropa, colores y cosas para la espalda.
-- Hay 32 logros y una pantalla de estadísticas.
+- Hay 35 logros y una pantalla de estadísticas.
 - El progreso está en cada dispositivo. Para llevarlo a otro: Partidas, «Guardar copia», y en el otro «Cargar copia».
 
 ### Descargarlo
@@ -129,6 +134,7 @@ Si algún día hay que crear el servicio desde cero: *New → Web Service → Pu
 | 10 noches de supervivencia | `npm run prueba:noches` |
 | Coche con pasajeros en cooperativo | `node tools/test/coche-multi.mjs` |
 | Descarga y juego sin conexión | `node tools/test/descarga.mjs` |
+| Contrarreloj en grupo, con uno que entra tarde | `node tools/test/contra-multi.mjs` |
 | 8 jugadores en «Último en pie», serie entera | `node tools/test/ultimo-multi.mjs` |
 | 10 jugadores, desconexión y reconexión | `npm run prueba:multi` (con `npm start` abierto) |
 

@@ -179,3 +179,21 @@ h1{font:400 clamp(44px,min(9.5vw,15vh),118px)/.86 'Rubik Dirt',Impact,sans-serif
 
 .spad{display:none}body.pad .spad{display:inline}
 @media(max-height:640px){#ui:has(.sala) .labs{display:none}}
+
+/* Contrarreloj, hambre, tablon y fotos */
+.tit nav .dos.tri{grid-template-columns:1.15fr 1.05fr 1fr}.tit nav .tri button{padding-left:8px;padding-right:8px}
+.rel .crn{position:relative;display:inline-block;font-size:1.9em;line-height:.95;font-variant-numeric:tabular-nums}.crn.ya{color:#ff6a4a}.crn i{position:absolute;left:calc(100% + 10px);top:.12em;font-style:normal;font-size:.62em;animation:sube 2.4s forwards}.crn .mas{color:#a9e07a}.crn .men{color:#ff6a4a}@keyframes sube{0%{opacity:0;transform:translateY(8px)}12%{opacity:1;transform:none}75%{opacity:1}100%{opacity:0;transform:translateY(-8px)}}
+.vit .her .g0{background:rgba(60,72,40,.85);color:#d6e8b0}
+.tarj .fot{display:block;width:min(300px,60vw);margin:6px 0;border:6px solid #efe8d6;box-shadow:0 4px 14px rgba(0,0,0,.6)}
+.tabl{flex:1;min-height:0;display:flex;padding:14px 18px;box-sizing:border-box;background:radial-gradient(circle at 30% 40%,rgba(40,24,10,.35) 1.2px,transparent 1.6px) 0 0/9px 11px,radial-gradient(circle at 70% 60%,rgba(205,165,115,.22) 1px,transparent 1.5px) 3px 4px/13px 10px,#6f5332}
+.tbf{flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(2,minmax(0,1fr));gap:14px}.tbf>button,.tbf>i{min-height:0;min-width:0;transform:rotate(var(--r,0deg))}#ui .tbf>button{display:flex;flex-direction:column;gap:4px;padding:8px 8px 4px;background:#ece5d3;border:0;color:#2c2620;box-shadow:0 4px 10px rgba(0,0,0,.5);clip-path:none;text-align:center}#ui .tbf>button:hover,#ui .tbf>button:focus-visible{background:#fffaf0;color:#2c2620}.tbf img{flex:1;min-height:0;width:100%;object-fit:cover;display:block}.tbf span{font-size:15px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tbf>i{border:2px dashed rgba(236,226,200,.28)}
+.tb1{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;gap:8px}.tb1 img{flex:1;min-height:0;max-width:100%;aspect-ratio:16/9;object-fit:contain;border:10px solid #ece5d3;box-sizing:border-box;box-shadow:0 6px 18px rgba(0,0,0,.55);background:#ece5d3}.tb1 p{margin:0;font-size:19px}
+.tbr{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:10px}.tbr>div{display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:center;gap:0 10px;padding:4px 14px;background:#e4dcc6;color:#2c2620;min-height:0;box-shadow:0 2px 6px rgba(0,0,0,.4)}.tbr span{font-size:18px;line-height:1.15;align-self:center}.tbr b{font-size:26px;line-height:1.1;color:#7a1e12;align-self:center;text-align:right}.tbr small{grid-column:1/-1;font-size:15px;color:#5c5142;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tbr .no{opacity:.62}.tbr .no b{font-size:17px;font-weight:500;color:#5c5142}
+.tbn{color:var(--dim);font-size:16px;align-self:center;margin-right:auto}
+@media(max-height:520px){.tabl{padding:7px 10px}.tbf{gap:7px}#ui .tbf>button{padding:4px 4px 2px}.tbf span{font-size:12px}.tbr{gap:5px}.tbr>div{padding:1px 8px}.tbr span{font-size:13px}.tbr b{font-size:17px}.tbr .no b{font-size:13px}.tbr small{font-size:11px}.tbn{font-size:13px}.tb1 img{border-width:5px}.tb1 p{font-size:14px}.tarj .fot{width:34vw}.rel .crn{font-size:1.6em}}
+.fin .jun td,.fin .jun th{padding-top:3px;padding-bottom:3px}
+.mdo{display:contents}.mdo i{font-style:normal}@media(max-height:460px){.mdo{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px}#ui .mdo button{margin:0;text-align:center}.mdo i{display:none}.fin .jun td,.fin .jun th{padding:0 6px;font-size:12px;line-height:1.15}.fin:has(.jun) h1{font-size:23px!important}.fin:has(.jun) .pan{padding:5px 12px}.fin:has(.jun) .pan>p{font-size:14px!important;margin:2px 0!important}.fin:has(.jun) .pan>.row{margin-top:5px!important}}
+@media(max-height:400px){.pa .gra .dib{width:3.8em}}
+.rel em{font-style:normal;color:#e8c98a}.rel .bo{color:#ff6a4a;font-weight:700}
+.hud.posa>:not(.avisos):not(.dd){opacity:0}
+.rel.n .crn:not(.ya){color:#f4ecd8}

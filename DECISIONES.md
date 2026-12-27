@@ -107,3 +107,16 @@ Diego no estaba delante mientras se hacía el juego, así que aquí queda cada e
 - **Bajar del coche y curarse.** Se abre la puerta, se sale y se cierra. Cada remedio tiene su gesto y se ve en la mano.
 - **Datos.** Diego decidió no cambiar nada del límite de Render: con unas 25 horas de juego en grupo al mes tiene bastante. Los cambios nuevos no gastan más: unos 6 KB por segundo y jugador.
 
+## Quinta tanda, 27 de diciembre
+
+- **Hambre.** Baja despacio y no mata: con mucha hambre te cansas antes y, a cero, pierdes vida hasta quedarte en algo menos de la mitad. Solo sale en pantalla cuando importa. En «Último en pie» y «Contrarreloj» no hay.
+- **Cocinar.** Dos ingredientes cualesquiera hacen un plato caliente. No hay recetas que aprenderse.
+- **Huerto.** Antes daba comida solo. Ahora se planta, se riega y se recoge, y al amanecer está todo maduro.
+- **Pesca.** Es un único gesto: tirar cuando pica. En cada sitio pican cinco al día, para que no sustituya a buscar.
+- **Ciervos.** Solo de día y lejos del refugio. Huyen del ruido, así que la ballesta y el silenciador sirven para algo más.
+- **Cuervos.** Si alguien pasa corriendo, levantan el vuelo y los zombies de alrededor van a mirar. Agachado no se enteran.
+- **Pilas.** Solo en Difícil. Cada carga dura 4 minutos y las de repuesto se ponen solas.
+- **Contrarreloj.** Diego dudaba entre ir solo a pie o con pocos vehículos: hay cinco, con gasolina para unos 150 metros, y los surtidores están secos. El recorrido cambia en cada partida. Caer no elimina: se vuelve al último punto y se pierden 25 segundos.
+- **Tablón.** Cada dispositivo guarda el suyo: hasta 8 fotos y 11 récords. Las fotos de grupo se mandan una vez a todos (unos 30 KB) y no se quedan en el servidor. También van en la copia de «Partidas».
+- **Mando.** Mantener la cruceta hacia arriba da órdenes a Rufo; mantenerla a la izquierda abre mensajes y gestos.
+- **Voces.** «¡Reagrupaos!» no se entendía en casi ninguna voz. Ahora dicen «¡Venid todos aquí!», y el texto en pantalla no cambia.

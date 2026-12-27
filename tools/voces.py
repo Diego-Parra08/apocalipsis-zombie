@@ -7,7 +7,7 @@ def carga(n):
 M = {'d': carga('davefx'), 's': carga('sharvard')}
 # personaje: modelo, hablante, tono, velocidad
 V = {'medica': ('s', 1, 1.0, 1.0), 'bombero': ('d', 0, .87, .92), 'militar': ('s', 0, .9, 1.0), 'policia': ('s', 1, .93, 1.02), 'ingeniero': ('d', 0, 1.0, .98), 'atleta': ('s', 1, 1.09, 1.06), 'lenador': ('s', 0, .83, .92), 'mecanica': ('s', 1, 1.05, 1.03), 'repartidor': ('d', 0, 1.08, 1.02), 'quimico': ('s', 0, 1.02, .94)}
-PING = ['¡Aquí!', '¡Peligro!', '¡Aquí hay botín!', '¡Reagrupaos!', '¡Necesito ayuda!', '¡Necesito munición!', '¡Vamos al refugio!', '¡Gracias!']
+PING = ['¡Aquí!', '¡Cuidado, peligro!', '¡Aquí hay botín!', '¡Venid todos aquí!', '¡Necesito ayuda!', '¡Necesito munición!', '¡Vamos al refugio!', '¡Gracias!']
 K = ['inicio', 'racha', 'racha2', 'recarga', 'sinbalas', 'herido', 'caido', 'noche', 'dia', 'horda', 'jefe', 'botin', 'coche', 'perro']
 F = {
  'medica': ['Vamos con cuidado. Hoy no quiero más heridos.', 'Lo siento, ya no puedo curarte.', 'Uno menos sufriendo.', 'Dadme un segundo, estoy recargando.', 'No me quedan balas.', 'Necesito una venda, rápido.', '¡Ayuda! ¡No me puedo levantar!', 'Se hace de noche. Todos adentro.', 'Ha amanecido. ¿Estáis todos bien?', 'Vienen muchos. No os separéis.', 'Eso no lo cura ninguna medicina.', 'Esto nos puede salvar la vida.', 'Poneos el cinturón, por favor.', 'Hola, bonito. ¿Tienes hambre?'],

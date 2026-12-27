@@ -7,8 +7,8 @@ Cosas que no se han podido hacer o comprobar sin Diego.
 - **Voz con micrófonos y altavoces de verdad.** La conexión, el volumen según la distancia, las paredes, los silencios y la reconexión se probaron con 8 navegadores y micrófonos simulados. Falta comprobar el eco y el ruido con cascos y altavoces reales, y en redes móviles.
 - **Móviles reales.** Los controles táctiles se probaron con toques simulados a tamaño de móvil en Chrome. No se ha podido probar en un iPhone con Safari ni medir la velocidad en un Android.
 - **Fotogramas por segundo con el juego a la vista.** El tiempo de dibujo ya está medido en el PC de Diego, pero con la ventana oculta el navegador limita los fotogramas. En Ajustes, «Mostrar FPS» enseña los fotogramas por segundo y la resolución.
-- **Mando.** Se ha probado con uno simulado: andar, disparar, menús y elegir sitio en «Último en pie». Falta uno físico. Con mando no hay botón para dar órdenes a Rufo.
-- **Voces.** Un programa de reconocer voz entiende bien el 95 % de las palabras. Falta que alguien las oiga y diga si alguna suena rara.
+- **Mando.** Se ha probado con uno simulado: andar, disparar, menús y elegir sitio en «Último en pie». Falta uno físico.
+- **Voces.** Un programa de reconocer voz entiende bien el 98 %, después de volver a grabar las peores. Falta que alguien las oiga y diga si alguna suena rara.
 
 - **Programa de Windows en un PC normal.** Se ha instalado y abierto en un Windows de GitHub, que no tiene tarjeta gráfica. Falta verlo en un ordenador de verdad: velocidad, mando y sonido.
 
@@ -23,4 +23,6 @@ Cosas que no se han podido hacer o comprobar sin Diego.
 - **Que la web se actualice sola.** El servicio de Render se creó con la dirección pública del repositorio, y así Render no actualiza solo. Diego puede arreglarlo una vez, gratis: en Render, Account Settings, Account Security, Git Deployment Credentials, «Add credential», GitHub. Después, en el servicio, Settings, Build & Deploy: elegir su cuenta como credencial de Git y dejar Auto-Deploy en «On Commit».
 - **Límite de datos de Render.** El plan gratuito incluye 5 GB al mes. Diego ha decidido dejarlo así. Si algún mes no llega, la solución gratis es poner la web en GitHub Pages y dejar en Render solo el juego en grupo.
 - **Último en pie con amigos de verdad.** Probado con 8 jugadores simulados y 2 del ordenador, con retraso de red. Falta ver si el daño, la zona y los tiempos gustan jugando de verdad.
+- **Contrarreloj con amigos de verdad.** Los tiempos están calculados con jugadores automáticos que no se distraen. Si resulta muy fácil o muy difícil, se cambia en `RITMO`, en `src/shared/contra.ts`.
+- **Hambre.** Baja unos 65 puntos por día y noche. Falta ver si jugando de verdad molesta o se queda corta (`src/shared/vida.ts`).
 - **Seguir la historia (segunda parte).** Diego la quiere más adelante.

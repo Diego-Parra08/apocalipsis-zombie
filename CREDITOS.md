@@ -8,7 +8,7 @@ Todos los recursos son gratuitos y se pueden usar en un juego. No se ha comprado
 | Animaciones de combate, movimiento y zombies | [Quaternius, Universal Animation Library 1 y 2](https://quaternius.com) | CC0 |
 | Texturas del suelo, paredes, metal y madera | [Poly Haven](https://polyhaven.com) y [ambientCG](https://ambientcg.com) | CC0 |
 | Muebles, plantas, cajas, herramientas y parte de las armas | [Poly Haven](https://polyhaven.com) | CC0 |
-| Rufo, el perro (modelo y animaciones) | [Quaternius, Ultimate Animated Animals](https://quaternius.com) | CC0 |
+| Rufo, el perro, y los ciervos (modelos y animaciones) | [Quaternius, Ultimate Animated Animals](https://quaternius.com) | CC0 |
 | Voz de Bruno, Tomás y Samir | [Piper](https://github.com/rhasspy/piper), voz «davefx» ([NabuCasa/voice-datasets](https://github.com/NabuCasa/voice-datasets)) | CC0 |
 | Voz del resto de personajes | [Piper](https://github.com/rhasspy/piper), voz «sharvard», entrenada con el [Sharvard Corpus](https://datashare.ed.ac.uk/handle/10283/574) de la Universidad de Edimburgo (Aubanel, García Lecumberri y Cooke). Se ha cambiado el tono y la velocidad | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
 | Programa que genera las voces, [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) (no va dentro del juego) | PyPI | Apache 2.0 |
@@ -48,6 +48,7 @@ La ciudad, el río, los edificios, el mapa, la interfaz, la niebla, el fuego, la
 - [Baby Animals - Sounds Pack](https://opengameart.org/content/baby-animals-sounds-pack) (ladridos de Rufo)
 - [Catching fire](https://opengameart.org/content/catching-fire), de themightyglider
 - [CC0 Deep Monster Roar](https://opengameart.org/content/cc0-deep-monster-roar), de trazzz123
+- [Crow](https://opengameart.org/content/crow), de fvcalderan; [Crow caw](https://opengameart.org/content/crow-caw), de zeroisnotnull, y [Crows singing](https://opengameart.org/content/crows-singing), de IgnasD (cuervos)
 - [Different steps on wood, stone, leaves, gravel and mud](https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud), de TinyWorlds
 - [Dog Growl](https://opengameart.org/content/dog-growl) (gruñido de Rufo)
 - [Explosions](https://opengameart.org/content/explosions-4), de EZduzziteh

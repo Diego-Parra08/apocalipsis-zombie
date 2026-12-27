@@ -75,6 +75,22 @@ Peticiones añadidas después: nombre «Apocalipsis Zombie», gráficos bajos pa
 
 Rendimiento frente a la versión anterior, en la misma máquina: entre un 0 y un 3 % más de dibujos por fotograma y hasta un 2 % más de triángulos en Alta. El trabajo del procesador es el mismo. Jugar en grupo gasta lo mismo: unos 6 KB por segundo y jugador.
 
+## Quinta tanda, 27 de diciembre
+
+| Qué | Estado | Cómo se ha comprobado |
+| --- | --- | --- |
+| Rufo con el mando, y mensajes y gestos | Hecho | Mando simulado |
+| Voces más claras | Hecho | `tools/voces_revisa.py`: del 94 al 98 % de parecido |
+| Personaje de más en la sala | Arreglado | Capturas en solitario y en grupo |
+| Avisos de heridas encima de la misión en el móvil | Arreglado | Capturas a 844 × 390 |
+| Aros y luces que salían blancos (grúa, mochilas, linterna apagada) | Arreglado | Capturas de día y de noche |
+| Ciervos y cuervos | Hecho | `tools/test/vida.ts` y capturas |
+| Hambre, cocina, huerto y pesca | Hecho | `tools/test/vida.ts`, capturas, y dos navegadores en la misma sala |
+| Pilas en Difícil | Hecho | `tools/test/vida.ts` y capturas |
+| Contrarreloj | Hecho | `tools/test/contra.ts`, `tools/test/contra-multi.mjs` y dos navegadores |
+| Tablón con fotos y récords | Hecho | Dos navegadores: la foto llega a los dos |
+| Pulsar al azar en todos los modos | Sin fallos | 5 pruebas de 100 segundos, en ordenador y móvil |
+
 ## Lista del apartado 9
 
 | Punto | Resultado | Cómo se comprobó |
