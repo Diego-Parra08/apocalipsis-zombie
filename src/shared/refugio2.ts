@@ -1,0 +1,30 @@
+// El refugio por dentro: decorar, comodidad, generador, garaje y el trabajo de cada superviviente
+import type { Sim, Pl } from './sim'; import { NOM } from './defs'; import { DECO } from './deco'; import { spec } from './veh'; import { SUP } from './mundo';
+const hyp = Math.hypot;
+/** Trabajos. k: lo que dejan en el almacen cada mañana; esp: a quien se le da mejor (hace un 60 % mas) */
+export const TRAB: { id: string; n: string; d: string; k: [string, number][]; esp: number }[] = [
+  { id: 'nada', n: 'Descansar', d: 'Hoy no trabaja en nada más.', k: [], esp: -1 },
+  { id: 'busca', n: 'Buscar material', d: 'Cada mañana trae madera, metal y tela.', k: [['madera', 8], ['metal', 6], ['tela', 3]], esp: 4 },
+  { id: 'cocina', n: 'Cocina y huerto', d: 'Cada mañana deja comida y verduras.', k: [['comida', 1], ['verdura', 2]], esp: 3 },
+  { id: 'taller', n: 'Taller', d: 'Cada mañana deja piezas y químicos.', k: [['piezas', 4], ['quimicos', 2]], esp: 1 },
+  { id: 'guardia', n: 'Guardia', d: 'De noche dispara a los zombies que se acercan.', k: [], esp: 2 },
+  { id: 'botica', n: 'Botica', d: 'Cada mañana prepara vendas y, a veces, un botiquín.', k: [['venda', 2]], esp: 0 }];
+export const GEN = { p: [-233.3, .2, 147.7] as [number, number, number], max: 60 }; export const GAR = { x: -225.6, z: 150.5, hx: 2.6, hz: 4.4 };
+export class Refugio2 { private tg = 0; private tr = 0; private te = 0; private tc: number[] = [];
+  constructor(public s: Sim) { }
+  get tra(): number[] { return (this.s.mis as any).tra ??= [0, 0, 0, 0, 0]; }
+  /** Litros que quedan en el generador */ get litros() { return (this.s.mis as any).ge ?? 0; }
+  marcha(nt: boolean) { return nt && this.litros > 0 && this.s.plus.tiene('generador') && this.s.esp !== 'apagon'; }
+  dentro(x: number, z: number) { const R = this.s.meta.refugio; return Math.abs(x - R[0]) < 15.5 && Math.abs(z - R[2]) < 9.5; }
+  /** Cosas distintas que hay para decorar: 0 a 10 */
+  comodo() { const k = new Set<string>(); for (const q of this.s.ss.values()) if (DECO[q.k]) k.add(q.k); return k.size; }
+  use(p: Pl, m: any): boolean { const s = this.s, no = (t: string) => s.out(p.id, { t: 'no', m: t });
+    if (m.k === 'gen2') { if (!s.plus.tiene('generador') || !s.near(p, GEN.p, 4)) return true; const n = Math.min(p.inv.gas ?? 0, GEN.max - Math.floor(this.litros)); if (n <= 0) { no((p.inv.gas ?? 0) ? 'El depósito está lleno' : 'No llevas gasolina'); return true; } p.inv.gas -= n; (s.mis as any).ge = this.litros + n; p.dirty = true; s.md = true; s.ev.push(['snd', 'dejar', ...GEN.p]); return true; }
+    if (m.k === 'tra') { const i = m.i | 0, j = m.j | 0, n = s.mun.np[i]; if (!n || n.e !== 2 || i > 4 || !TRAB[j] || !s.near(p, [n.x, n.y, n.z], 6)) return true; this.tra[i] = j; s.md = true; s.ev.push(['msg', j ? `${SUP[i].n}: ${TRAB[j].n.toLowerCase()}` : `${SUP[i].n} descansa`, 'info']); return true; } return false; }
+  /** Lo que han hecho durante la noche */
+  amanece() { const s = this.s, T: Record<string, number> = {}; s.mun.np.slice(0, 5).forEach((n, i) => { const j = this.tra[i]; if (n.e !== 2 || !j) return; const q = TRAB[j], f = q.esp === i ? 1.6 : 1; for (const [k, c] of q.k) T[k] = (T[k] ?? 0) + Math.round(c * f * (.85 + Math.random() * .3)); if (q.id === 'botica' && Math.random() < .3 * f) T.botiquin = (T.botiquin ?? 0) + 1; }); if (this.litros > 0 && s.plus.tiene('generador')) T.comida = (T.comida ?? 0) + 1; const L = Object.entries(T).filter(q => q[1] > 0); if (!L.length) return; for (const [k, n] of L) s.stash[k] = (s.stash[k] ?? 0) + n; s.sd = true; s.ev.push(['msg', `En el almacén: ${L.map(([k, n]) => `${n} de ${NOM[k].toLowerCase().replace(' limpia', '')}`).join(', ').replace(/, ([^,]*)$/, ' y $1')}`, 'info']); }
+  tick(dt: number, nt: boolean) { const s = this.s, R = s.meta.refugio; if (s.sinBase) return; this.tg -= dt; if (this.tg <= 0) { this.tg = 1.5; const c = this.comodo(); if (c) for (const p of s.alive) if (p.hp < p.mx && s.t - p.dmgT > 5 && this.dentro(p.x, p.z)) { p.hp = Math.min(p.mx, p.hp + .45 * c); p.dirty = true; }
+      if (s.plus.tiene('garaje')) for (const v of s.vs.values()) { if (v.dead || v.burn > 0 || v.seats[0] || Math.abs(v.x - GAR.x) > GAR.hx + .6 || Math.abs(v.z - GAR.z) > GAR.hz + .8) continue; const F = spec(v), h = v.hp, g = v.fuel; v.hp = Math.min(F.hp, v.hp + F.hp * .015); if (v.fuel < F.tank * .5 && !F.bici) v.fuel = Math.min(F.tank * .5, v.fuel + .35); if (v.hp !== h || v.fuel !== g) v.d = true; } }
+    if (this.marcha(nt)) { const a = Math.ceil(this.litros / 5); (s.mis as any).ge = Math.max(0, this.litros - dt / 15); if (Math.ceil(this.litros / 5) !== a || this.litros <= 0) { s.md = true; if (this.litros <= 0) s.ev.push(['msg', 'El generador se ha quedado sin gasolina', 'info']); } this.tr -= dt; if (this.tr <= 0) { this.tr = 3; s.noise(GEN.p[0], GEN.p[1], GEN.p[2], 42); }
+      this.te -= dt; if (this.te <= 0) { this.te = 1.3; let k = 0; for (const z of s.zs) { if (z.dead || z.y > 3.4) continue; const ax = Math.abs(z.x - R[0]) - 14, az = Math.abs(z.z - R[2]) - 8; if (Math.max(ax, az) > 1.7 || Math.max(ax, az) < -.4) continue; s.ev.push(['calam', +z.x.toFixed(1), +z.y.toFixed(1), +z.z.toFixed(1)]); if (z.t !== 3) z.stun = Math.max(z.stun, .7); s.cau('valla').hitZ(z, 20, 0, 0, 0, 0, 0); if (++k > 3) break; } } }
+    if (nt) s.mun.np.slice(0, 5).forEach((n, i) => { if (n.e !== 2 || TRAB[this.tra[i]]?.id !== 'guardia') return; this.tc[i] = (this.tc[i] ?? 1) - dt; if (this.tc[i] > 0) return; this.tc[i] = i === 2 ? 1.9 : 3; const o: [number, number, number] = [R[0] + (i - 2) * 4.6, 9.4, R[2] + (i % 2 ? 6 : -6)]; let b: any = null, d = 34; for (const z of s.zs) { if (z.dead || (!z.tgt && !z.horde)) continue; const l = hyp(z.x - o[0], z.z - o[2]); if (l < d && s.col.los(o, [z.x, z.y + 1.2, z.z], true)) { d = l; b = z; } } if (!b) return; s.ev.push(['guar', ...o.map(v => +v.toFixed(1)), +b.x.toFixed(1), +(b.y + 1.2).toFixed(1), +b.z.toFixed(1)]); s.hitZ(b, 48, 0, (b.x - o[0]) / (d || 1) * 2, .2, (b.z - o[2]) / (d || 1) * 2, 0); }); } }
