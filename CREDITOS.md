@@ -8,6 +8,10 @@ Todos los recursos son gratuitos y se pueden usar en un juego. No se ha comprado
 | Animaciones de combate, movimiento y zombies | [Quaternius, Universal Animation Library 1 y 2](https://quaternius.com) | CC0 |
 | Texturas del suelo, paredes, metal y madera | [Poly Haven](https://polyhaven.com) y [ambientCG](https://ambientcg.com) | CC0 |
 | Muebles, plantas, cajas, herramientas y parte de las armas | [Poly Haven](https://polyhaven.com) | CC0 |
+| Rufo, el perro (modelo y animaciones) | [Quaternius, Ultimate Animated Animals](https://quaternius.com) | CC0 |
+| Voz de Bruno, Tomás y Samir | [Piper](https://github.com/rhasspy/piper), voz «davefx» ([NabuCasa/voice-datasets](https://github.com/NabuCasa/voice-datasets)) | CC0 |
+| Voz del resto de personajes | [Piper](https://github.com/rhasspy/piper), voz «sharvard», entrenada con el [Sharvard Corpus](https://datashare.ed.ac.uk/handle/10283/574) de la Universidad de Edimburgo (Aubanel, García Lecumberri y Cooke). Se ha cambiado el tono y la velocidad | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| Programa que genera las voces, [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) (no va dentro del juego) | PyPI | Apache 2.0 |
 | Vehículos, otras armas, sonidos y música | [OpenGameArt](https://opengameart.org), autores abajo | CC0 |
 | Letras: Barlow Condensed, Rubik Dirt, Caveat Brush, Special Elite, Permanent Marker (pintadas) | [Fontsource](https://fontsource.org) / Google Fonts | OFL 1.1 (las tres primeras), Apache 2.0 (las dos últimas) |
 | Motor gráfico [three.js](https://threejs.org) | npm | MIT |
@@ -39,10 +43,13 @@ La ciudad, el río, los edificios, el mapa, la interfaz, la niebla, el fuego, la
 - [35 wooden cracks/hits/destructions](https://opengameart.org/content/35-wooden-crackshitsdestructions), de qubodup
 - [37 hits/punches](https://opengameart.org/content/37-hitspunches), de qubodup
 - [8 wet squish, slurp impacts](https://opengameart.org/content/8-wet-squish-slurp-impacts), de qubodup
+- [80 CC0 creature SFX](https://opengameart.org/content/80-cc0-creature-sfx), de rubberduck
 - [Ambient horror](https://opengameart.org/content/ambient-horror), de techiew
+- [Baby Animals - Sounds Pack](https://opengameart.org/content/baby-animals-sounds-pack) (ladridos de Rufo)
 - [Catching fire](https://opengameart.org/content/catching-fire), de themightyglider
 - [CC0 Deep Monster Roar](https://opengameart.org/content/cc0-deep-monster-roar), de trazzz123
 - [Different steps on wood, stone, leaves, gravel and mud](https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud), de TinyWorlds
+- [Dog Growl](https://opengameart.org/content/dog-growl) (gruñido de Rufo)
 - [Explosions](https://opengameart.org/content/explosions-4), de EZduzziteh
 - [Fantozzi's Footsteps (Grass/Sand & Stone)](https://opengameart.org/content/fantozzis-footsteps-grasssand-stone), de qubodup
 - [Female high-pitched scream SFX](https://opengameart.org/content/female-high-pitched-scream-sfx), de WuxiaScrub

@@ -1,6 +1,6 @@
 # Progreso
 
-Última actualización: 26 de diciembre de 2026. **El juego está completo y publicado** en <https://apocalipsis-zombie-f9g5.onrender.com>.
+Última actualización: 27 de diciembre de 2026. **El juego está completo y publicado** en <https://apocalipsis-zombie-f9g5.onrender.com>.
 
 ## Fases
 
@@ -55,6 +55,24 @@ Peticiones añadidas después: nombre «Apocalipsis Zombie», gráficos bajos pa
 | Manual en el inventario | Hecho | `guiones/menus.js` abre todas sus páginas y mira que quepan y se lean, en ordenador y móvil |
 | Interiores con más muebles | Hecho | `tools/test/botin.ts`: se llega a las mismas cajas que antes. Un 4 % más de triángulos en calidad Alta |
 | Pintadas y carteles en inglés | Hecho | Capturas |
+
+## Cuarta tanda, 26 y 27 de diciembre
+
+| Qué | Estado | Cómo se ha comprobado |
+| --- | --- | --- |
+| Las 49 cajas inalcanzables | Hecho | `tools/test/botin.ts`: se llega a las 2327 |
+| Puertas que se abren, se cierran y se atrancan | Hecho | `tools/test/puertas.ts` y capturas |
+| Silenciador, mira y cargador grande | Hecho | Capturas y simulación |
+| Un jefe distinto cada cinco noches | Hecho | `tools/test/jefes.ts`, y diez noches automáticas con dos jefes vencidos |
+| Elegir dónde empezar y series en «Último en pie» | Hecho | `tools/test/ultimo-multi.mjs`: 8 jugadores, 2 del ordenador, 90 ms de retraso, uno se cae y vuelve, serie entera |
+| Rufo, el perro | Hecho | `tools/test/perro.ts` y capturas |
+| Valla eléctrica, trampa de fuego y tirolinas | Hecho | Capturas y simulación |
+| Apagón, niebla y tormenta | Hecho | Capturas y simulación |
+| Voces y subtítulos de los 10 personajes | Hecho | 220 frases, pasadas por un reconocedor de voz: 95 % de acierto |
+| Bajar del coche, curarse y pantalla del almacén | Hecho | Capturas en ordenador y móvil |
+| Manual: jefes y página de Trucos | Hecho | `guiones/menus.js` en siete tamaños |
+
+Rendimiento frente a la versión anterior, en la misma máquina: entre un 0 y un 3 % más de dibujos por fotograma y hasta un 2 % más de triángulos en Alta. El trabajo del procesador es el mismo. Jugar en grupo gasta lo mismo: unos 6 KB por segundo y jugador.
 
 ## Lista del apartado 9
 

@@ -87,3 +87,21 @@ Diego no estaba delante mientras se hacía el juego, así que aquí queda cada e
 - **Interiores.** Los muebles nuevos son 82 piezas ligeras que se repiten, no mallas propias en cada habitación: la primera versión añadía 105 MB a la ciudad y esta, 3 MB. Se colocan dejando libres las puertas, los rellanos y el centro. Se comprueba que se sigue llegando a las mismas cajas que antes (2278 de 2327; el resto ya estaba cerrado).
 - **Pico.** Al abrir un hueco desaparecen los muebles pegados a ese trozo de pared. Ya no deja abrir donde hay otra pared justo detrás.
 - **Carteles en inglés.** Las pintadas y los letreros de la ciudad están en inglés porque Diego lo pidió. Los menús, el manual, las misiones y las notas siguen en español.
+
+## Cuarta tanda, 26 y 27 de diciembre
+
+- **Puertas.** Hay 2908 y un tercio empiezan cerradas. Un toque abre o cierra y mantener pulsado las atranca con 3 de madera. Tapan la vista y el oído de los zombies, que las golpean si te persiguen: unos 8 segundos cerrada y 30 atrancada.
+- **Cajas inalcanzables.** Las 49 estaban en sitios a los que no se podía llegar andando. Se han añadido una escalera, tablones y rampas, y el resto se ha movido al sitio pisable más cercano.
+- **Accesorios.** Silenciador, mira y cargador grande. Se fabrican o se encuentran, y se ponen en la mesa de trabajo.
+- **Jefes.** Cada cinco noches, por turnos: Carnicero, Madre, Sombra y Coloso. Salen en Historia y en Supervivencia. Cada uno tiene un punto débil escrito en el manual. El premio es para todos.
+- **Noches especiales.** La tercera noche siempre lo es, para que se conozcan pronto. Después, casi la mitad. Nunca coinciden con un jefe. Se avisa antes de que anochezca.
+- **Último en pie, elegir sitio.** Hay 20 segundos y empieza antes si todos están listos. Nadie sale a menos de 17 metros de un rival.
+- **Último en pie, series.** Al mejor de 3 o de 5. Los rivales del ordenador son los mismos en toda la serie.
+- **Rufo.** No puede morir. Perder al perro sería triste y no aporta nada al juego.
+- **Defensas.** La valla eléctrica y la trampa de fuego se gastan. La valla no funciona en un apagón.
+- **Tirolinas.** Seis puestas en la ciudad, y una más que se construye en la azotea del refugio.
+- **Voces.** Son sintéticas y se generan una vez, al preparar el juego. No se usa la voz de nadie que no lo haya permitido. Cada frase lleva subtítulo, y se pueden quitar en Ajustes. Pesan 1,5 MB en total y se bajan según hacen falta.
+- **Almacén.** Tiene pantalla propia: a la izquierda lo que llevas y a la derecha lo guardado. Antes solo se podía guardar, y lo guardado salía como un número verde que no se entendía.
+- **Bajar del coche y curarse.** Se abre la puerta, se sale y se cierra. Cada remedio tiene su gesto y se ve en la mano.
+- **Datos.** Diego decidió no cambiar nada del límite de Render: con unas 25 horas de juego en grupo al mes tiene bastante. Los cambios nuevos no gastan más: unos 6 KB por segundo y jugador.
+

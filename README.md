@@ -16,6 +16,8 @@ El servidor es gratuito y se duerme cuando nadie juega. Si tarda en abrir la pri
 | ![Misión y mapa](capturas/guia.jpg) | ![Saltar una barrera](capturas/salto.jpg) |
 | ![Mochila](capturas/mochila.jpg) | ![Progreso](capturas/progreso.jpg) |
 | ![Manual](capturas/manual.jpg) | ![Último en pie](capturas/ultimo.jpg) |
+| ![Rufo](capturas/rufo.jpg) | ![La Madre, jefa de la noche 10](capturas/jefe.jpg) |
+| ![Tirolina](capturas/tirolina.jpg) | ![Defensas de noche](capturas/defensas.jpg) |
 
 ## Cómo se juega
 
@@ -23,9 +25,9 @@ De día saqueas edificios y haces misiones. De noche defiendes el refugio. Hay t
 
 - **Historia: escapar de la ciudad.** Repara la antena de la torre inclinada, trae medicinas del hospital, enciende el generador del metro y reúne gasolina en el puerto. Luego llama a la lancha y aguanta la última noche.
 - **Supervivencia: refugio sin fin.** Noches cada vez más duras hasta que caigáis. Se guarda el récord.
-- **Último en pie.** Todos contra todos, dos equipos o parejas, con zombies por medio y un gas que se cierra. Gana quien queda en pie. Se puede jugar con amigos, contra el ordenador o mezclado.
+- **Último en pie.** Todos contra todos, dos equipos o parejas, con zombies por medio y un gas que se cierra. Gana quien queda en pie. Cada uno elige en el mapa dónde empieza. Se puede jugar con amigos, contra el ordenador o mezclado, a una partida o al mejor de 3 o de 5.
 
-Arriba a la izquierda pone qué hacer en cada momento. En el manual (tecla J) están todos los pasos, lo que ya has hecho y cómo funciona cada cosa; «Llévame» enciende unas flechas en el suelo hasta el sitio. En la ciudad hay nueve lugares con premio, cinco supervivientes que rescatar y suministros que caen de un avión.
+Arriba a la izquierda pone qué hacer en cada momento. En el manual (tecla J) están todos los pasos, lo que ya has hecho y cómo funciona cada cosa; «Llévame» enciende unas flechas en el suelo hasta el sitio. Hay 2900 puertas que se abren, se cierran y se atrancan, tirolinas entre azoteas, accesorios para las armas, un perro que te acompaña, noches especiales y un jefe distinto cada cinco noches. En la ciudad hay nueve lugares con premio, cinco supervivientes que rescatar y suministros que caen de un avión.
 
 Para jugar con amigos: «Jugar con amigos», crea una sala y comparte el enlace o el código de 4 letras.
 
@@ -49,6 +51,8 @@ Para jugar con amigos: «Jugar con amigos», crea una sala y comparte el enlace 
 | Subir y bajar de un coche | E | «Conducir», «Bajar» |
 | Conducir | WASD, Espacio (freno de mano), F (faros), clic (claxon) | Pulgar izquierdo, «Freno», «Claxon» |
 | Echar gasolina, reparar el motor | Mantener E detrás o delante del coche | Botón que aparece |
+| Abrir o cerrar una puerta, atrancarla | Un toque de E, mantener E (3 de madera) | Un toque al botón, mantenerlo |
+| Llamar a Rufo o decirle que espere | L | «Más» |
 | Romper una pared | Golpearla con el pico (unos 5 golpes) | «Golpear» |
 | Pantalla completa | Alt+Intro o el botón del menú | Botón del menú |
 
@@ -70,7 +74,7 @@ El botiquín cura casi todo, menos una mordedura.
 
 - La partida se guarda sola cada 20 segundos y al salir. Hay tres huecos.
 - Lo que haces da experiencia. Cada nivel da puntos para ventajas que valen en todas tus partidas: más vida, más sitio en la mochila, fabricar más barato… También desbloquea ropa, colores y cosas para la espalda.
-- Hay 30 logros y una pantalla de estadísticas.
+- Hay 32 logros y una pantalla de estadísticas.
 - El progreso está en cada dispositivo. Para llevarlo a otro: Partidas, «Guardar copia», y en el otro «Cargar copia».
 
 ### Descargarlo
@@ -125,6 +129,7 @@ Si algún día hay que crear el servicio desde cero: *New → Web Service → Pu
 | 10 noches de supervivencia | `npm run prueba:noches` |
 | Coche con pasajeros en cooperativo | `node tools/test/coche-multi.mjs` |
 | Descarga y juego sin conexión | `node tools/test/descarga.mjs` |
+| 8 jugadores en «Último en pie», serie entera | `node tools/test/ultimo-multi.mjs` |
 | 10 jugadores, desconexión y reconexión | `npm run prueba:multi` (con `npm start` abierto) |
 
 Más información: [DECISIONES.md](DECISIONES.md), [PENDIENTE.md](PENDIENTE.md), [PROGRESO.md](PROGRESO.md) y [CREDITOS.md](CREDITOS.md).
