@@ -223,3 +223,5 @@ h1{font:400 clamp(44px,min(9.5vw,15vh),118px)/.86 'Rubik Dirt',Impact,sans-serif
 
 #ui .mm button{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:4px;font-size:20px;cursor:pointer;padding:2px 6px;margin:-2px -6px;border-radius:3px}#ui .mm button:hover,#ui .mm button:focus-visible{background:rgba(236,226,200,.14)}#ui .mm button:focus-visible{outline:2px solid var(--amb)}
 @media (max-height:650px){.sala:has(.ficha.rp) .ops{display:none}}
+
+.t .hud:has(.pr:not(.hide)) .con{opacity:0!important;visibility:hidden}
