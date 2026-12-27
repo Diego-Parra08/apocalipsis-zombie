@@ -176,3 +176,6 @@ h1{font:400 clamp(44px,min(9.5vw,15vh),118px)/.86 'Rubik Dirt',Impact,sans-serif
 @media(max-height:520px){.fin .serie{padding:4px 8px;margin-top:4px}.fin .serie b{font-size:14px}.fin .serie span{font-size:12px;padding:1px 6px}.fin:has(.serie) .pan{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:0 14px;align-items:start}.fin:has(.serie) .pan>h1,.fin:has(.serie) .pan>p,.fin:has(.serie) .pan>.row{grid-column:1/-1}.fin:has(.serie) td,.fin:has(.serie) th{font-size:12px;line-height:1.15}.fin:has(.serie) h1{font-size:23px!important}.fin:has(.serie) .pan{padding:5px 12px}}
 @media(max-height:800px) and (min-height:521px){.fin:has(.serie) h1{font-size:34px!important}.fin:has(.serie) .pan{padding:10px 18px}.fin:has(.serie) td,.fin:has(.serie) th{padding:2px 8px;font-size:15px;line-height:1.15}}
 @media(max-height:400px){.intro .pan{padding:5px 14px}.intro section p{font-size:14px;line-height:1.25}.intro section h3{font-size:16px}.sala .ficha .pan,.sala .ficha.pan{padding-top:8px;padding-bottom:8px}}
+
+.spad{display:none}body.pad .spad{display:inline}
+@media(max-height:640px){#ui:has(.sala) .labs{display:none}}
