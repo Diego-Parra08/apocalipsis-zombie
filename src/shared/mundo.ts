@@ -14,7 +14,7 @@ export interface Np { i: number; x: number; y: number; z: number; yaw: number; e
 interface Caja { id: number; x: number; y: number; z: number; t: number; op: number[]; cae: number }
 export class Mundo {
   np: Np[] = []; caja: Caja | null = null; tAv = 170; tMar = 260; tN = 0; cam = 0; feT = 0; feH = 0; pob: Record<number, number> = {}; tL = 0; mar = 0; tMk = 0; nc = 1; tE = 0;
-  constructor(public s: Sim) { const M = s.meta; if (s.mode === 'ultimo' || s.mode === 'contra') this.tMar = 1e9; else (M.sup ?? []).forEach((q0: number[], i: number) => { const n = s.nav.near(q0[0], q0[1] + .1, q0[2], 2.5, 1.3), q = n ? [n.point.x, n.point.y, n.point.z, q0[3] ?? 0] : q0; this.np.push({ i, x: q[0], y: q[1], z: q[2], yaw: q[3] ?? 0, e: 0, p: 0, path: null, pi: 0, rp: 0, per: 0, ref: 0, v: 0, an: 0, cd: 0 }); }); }
+  constructor(public s: Sim) { const M = s.meta; if (s.mode === 'ultimo' || s.mode === 'contra' || s.mode === 'escon') this.tMar = 1e9; else (M.sup ?? []).forEach((q0: number[], i: number) => { const n = s.nav.near(q0[0], q0[1] + .1, q0[2], 2.5, 1.3), q = n ? [n.point.x, n.point.y, n.point.z, q0[3] ?? 0] : q0; this.np.push({ i, x: q[0], y: q[1], z: q[2], yaw: q[3] ?? 0, e: 0, p: 0, path: null, pi: 0, rp: 0, per: 0, ref: 0, v: 0, an: 0, cd: 0 }); }); }
   get radio() { return this.np[4]?.e === 2; }
   /** Azoteas: cuando se lleno cada una por ultima vez */ azT: number[] = [];
   /** Arriba siempre hay alguien esperando: llegan antes que quien sube */
