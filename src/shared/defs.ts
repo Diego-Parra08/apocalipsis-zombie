@@ -73,6 +73,8 @@ export const DIF = [
   { n: 'Difícil', d: 'Más zombies, más fuertes y menos munición. Da un 50 % más de experiencia.', dmg: 1.25, hp: 1.2, num: 1.3, mor: 1.4, am: .8, exp: 1.5, rac: .9 }];
 // estados de animacion compartidos
 export const enum A { Idle, Walk, Run, Atk, Hit, Down, Climb, Scream, Up, Slam, Charge, Throw, Roar, Stun, Feed, Leap }
+/** Version del juego en grupo: sube cuando un programa antiguo ya no se entiende con el servidor nuevo */
+export const PROTO = 2;
 export const DAY = 480, NIGHT = 300;
 export const todOf = (t: number) => { const p = t % (DAY + NIGHT); return p < DAY ? 6.6 + p / DAY * 12.6 : (19.2 + (p - DAY) / NIGHT * 11.4) % 24; };
 export const isNight = (t: number) => t % (DAY + NIGHT) >= DAY; export const nightN = (t: number) => Math.floor(t / (DAY + NIGHT)) + 1;

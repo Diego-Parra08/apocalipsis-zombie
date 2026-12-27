@@ -101,6 +101,7 @@ Diego no estaba delante mientras se hacía el juego, así que aquí queda cada e
 - **Defensas.** La valla eléctrica y la trampa de fuego se gastan. La valla no funciona en un apagón.
 - **Tirolinas.** Seis puestas en la ciudad, y una más que se construye en la azotea del refugio.
 - **Voces.** Son sintéticas y se generan una vez, al preparar el juego. No se usa la voz de nadie que no lo haya permitido. Cada frase lleva subtítulo, y se pueden quitar en Ajustes. Pesan 1,5 MB en total y se bajan según hacen falta.
+- **Versiones distintas en grupo.** El programa de Windows se actualiza solo desde GitHub, pero el servidor de la web hay que actualizarlo a mano. Si el servidor es más antiguo, se puede jugar igual, con las puertas abiertas y un aviso. Si el programa es más antiguo que el servidor, pide cerrarlo y volver a abrirlo.
 - **Linterna.** Cuelga del cinturón. Al encenderla, el personaje la saca, hace clic y la lleva en alto junto al hombro izquierdo; la luz sale de ella. Con pistola se junta a la mano que dispara y con un arma de dos manos se engancha al cañón. Si la mano está ocupada, pasa al pecho. Al andar hacia atrás, el personaje no da la espalda a lo que alumbra.
 - **Almacén.** Tiene pantalla propia: a la izquierda lo que llevas y a la derecha lo guardado. Antes solo se podía guardar, y lo guardado salía como un número verde que no se entendía.
 - **Bajar del coche y curarse.** Se abre la puerta, se sale y se cierra. Cada remedio tiene su gesto y se ve en la mano.
