@@ -1,5 +1,5 @@
 // Segunda parte de la historia, «La cura»: la doctora Soler, tres muestras, la vacuna, el faro y el helicóptero
-import type { Sim, Pl, Zo } from './sim'; import { A, DAY, NIGHT, W, esJefe, isNight, waterY } from './defs'; import { fijos } from './plus'; const hyp = Math.hypot; type P3 = [number, number, number];
+import type { Sim, Pl, Zo } from './sim'; import { A, DAY, NIGHT, W, esJefe, isNight, waterY } from './defs'; import { fijos } from './plus'; import { finalDe } from './finales'; const hyp = Math.hypot; type P3 = [number, number, number];
 /** Celda de la doctora, su sitio en el refugio, la maquina y la luz del colegio, el cuadro del faro y donde baja el helicoptero */
 export const P2: Record<'celda' | 'reja' | 'elia' | 'maq' | 'luz' | 'faro' | 'heli', P3> = { celda: [249, .28, -170.2], reja: [250.42, .28, -168], elia: [-247.5, .22, 148.5], maq: [-359, .21, -58.9], luz: [-341, .21, -45.3], faro: [365.5, .85, 327.2], heli: [-354, .23, -142] };
 /** Tipo de zombie, sitio donde esta y color de la muestra */
@@ -42,7 +42,7 @@ export class Parte2 { cola: { t: number; s: string }[] = []; tO = 0; tC = 0; tS 
     case 'vac': if (e.c === 3 && e.lab === 3 && q('maq', 3.6)) { e.vac = 1; e.c = 4; for (const o of s.ps.values()) { o.her.mor = 0; o.her.inf = 0; o.hp = o.mx; o.dirty = true; } s.ev.push(['vacuna']); this.dice('v1', 'v2', 'v3'); this.msg('Vacuna conseguida: las mordeduras ya no te matan'); } break;
     case 'faro': if (e.c === 4 && q('faro', 3.6)) { e.c = 5; s.ev.push(['faro', 1]); this.dice('f1', 'f2'); this.msg('El faro está encendido. Ahora, al estadio'); s.horde(p, 4 + s.np() * 2); } break;
     case 'beng': if (e.c === 5 && e.v === 0 && q('heli', 9)) { e.v = 1; e.t = T_FIN; e.j = 0; this.tO = 3; this.tS = 40; s.ev.push(['npdi', 5, ELIA.b1]); this.msg('Bengalas encendidas. ¡A resistir!'); } break;
-    case 'heli': if (e.c === 5 && e.v === 3 && q('heli', 8)) { e.c = 6; s.won = true; s.over = 1; s.md = true; s.ev.push(['fin', 1, { ...s.resumen(), p2: 1 }]); } } return true; }
+    case 'queda': case 'heli': if (e.c === 5 && e.v === 3 && q('heli', 10)) { e.c = 6; s.won = true; s.over = 1; s.md = true; const F = finalDe(s, m.a === 'queda'); s.ev.push(['fin', 1, { ...s.resumen(), p2: 1, fin: F.k, epi: F.l }]); } } return true; }
   /** Un zombie ha muerto: puede llevar una muestra o ser el Paciente Cero */
   muere(z: Zo) { const e = this.e, s = this.s; if (!e) return; const i = e.mz.indexOf(z.id); if (i >= 0) { e.mz[i] = 0; if (!e.m[i]) { const n = s.nav.near(z.x, z.y, z.z, 2, 2.5); e.su[i] = n ? [+n.point.x.toFixed(2), +n.point.y.toFixed(2), +n.point.z.toFixed(2)] : [z.x, z.y, z.z]; this.msg(`Coge la muestra del ${MUES[i].n}`); } } if (z.t === JEFE) { e.j = 2; s.md = true; s.ev.push(['msg', e.v === 1 && e.t > 0 ? 'El Paciente Cero ha caído. Falta poco para el helicóptero' : 'El Paciente Cero ha caído. ¡Ya baja el helicóptero!', 'big']); } }
   /** Coloca al que lleva la muestra en su sitio, lejos de la vista */
