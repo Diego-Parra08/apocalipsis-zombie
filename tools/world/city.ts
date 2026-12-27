@@ -2,8 +2,9 @@ import fs from 'fs'; import zlib from 'zlib';
 import { Rnd, hash, qmul, qax, qrot, Xf, Mesh, box, noise, fbm, sm, S, Hf, HN, V3, Q } from './lib';
 import { riverZ, RIVER } from '../../src/shared/defs';
 import { lugares, reserva, enSolar } from './lugares';
-import { TR, chs, COL, PN, META, building, rubble, occ, free, gp, car, prop, loot, decal, ivy, col, ch, id, ry, g, groundQ, B, carCol } from './gen';
-const R = new Rnd(20261225), PI = Math.PI;
+import { bordes, franja, horizonte } from './bordes';
+import { BORDE, TR, chs, COL, PN, META, building, rubble, occ, free, gp, car, prop, loot, decal, ivy, col, ch, id, ry, g, groundQ, B, carCol } from './gen';
+const R = new Rnd(20261225), PI = Math.PI; BORDE.en = franja;
 const sea = (x: number, z: number) => x > 305 && z > -190;
 const road = (v: number) => Math.abs(v - Math.round(v / 100) * 100); // distancia al eje de calle
 // ---------- 1. terreno base
@@ -197,15 +198,15 @@ function control(x: number, z: number, a: number) { const xf = new Xf([x, 0, z],
 control(-200, 40, 0); control(-100, -240, 0); control(-240, -200, PI / 2); control(0, 60, 0); control(160, -100, PI / 2); control(200, 130, 0); control(-60, 300, PI / 2);
 function camp(x: number, z: number, n: number) { for (let k = 0; k < n; k++) { const a = k / n * 6.28; tent(x + Math.cos(a) * 6, z + Math.sin(a) * 6, -a + PI / 2, [[86, 96, 70], [70, 86, 110], [130, 80, 56], [120, 110, 80]][k % 4] as V3); } gp('barrel_stove', x, z, 0); gp('plastic_monobloc_chair_01', x + 1.7, z + .6, 2); gp('plastic_monobloc_chair_01', x - 1.5, z - .9, 5); gp('vintage_suitcase' in {} ? '' : 'cardboard_box_01', x + 2.4, z - 1.8, 1); loot('casa', [x - 2.2, TR.at(x - 2.2, z + 2), z + 2], 1); loot('medico', [x + 2.6, TR.at(x + 2.6, z - .4), z - .4], 2); META.camps.push(['Campamento', x, z]); META.ents.push(['hoguera', x, +(TR.at(x, z) + .9).toFixed(1), z, 0]); }
 camp(-350, 252, 3); camp(-52, 150, 4); camp(-275, -212, 5); camp(105 + 40, 100 + 28, 3); camp(-150, 352, 3); camp(262, -230, 3); for (let k = 0; k < 7; k++) tent(-262 + k * 6.5 - 40, -236, 0, [128, 126, 116]);
-// extremos de calle bloqueados
-for (const L of [-300, -200, -100, 0, 100, 200, 300]) for (const [x, z, a] of [[L, -390, 0], [L, 390, 0], [-390, L, PI / 2], [390, L, PI / 2]] as V3[]) { if (sea(x, z) || Math.abs(x) > 395) continue; TR.mound(x, z, 11, 3, L); rubble(x, z, 10, 20, L * 3 + (x | 0)); prop(R.p(['v_bus', 'v_trailer', 'v_camion']), id, [x + R.r(-1, 1), TR.at(x, z) - .5, z], qmul(ry(a + PI / 2 + R.r(-.3, .3)), qax(0, 0, 1, R.r(-.25, .25))), 1, R.p(carCol)); }
+// ---------- 7b. el borde
+bordes(bags);
 // notas con historia
 const N: [string, V3][] = [['Si alguien lee esto: la antena de la Torre Meridiano aún tiene corriente. Con una pieza de radio se podría pedir ayuda. — Irene, planta 12', by('Torre Meridiano').r.xf.a([8, 11 * 3.6, -8])], ['Día 41. Ya no quedan vacunas. Hemos cerrado la tercera planta con las medicinas dentro. Que Dios nos perdone.', by('Hospital Santa Clara').r.xf.a([-24, 3 * 3.4, 6])], ['Los que gritan no muerden. Son peores: avisan a los demás. Calladlos primero.', [-202, .3, 46]], ['Lucía: papá te espera en el muelle hasta que se acabe la gasolina. Sigue las flechas azules.', [-50, TR.at(-50, 153), 153]], ['Orden 17: volar el puente cuando pase el último convoy. (Nadie avisó al último convoy.)', [338, 15.05, -97]], ['El agua sube cada noche en el túnel del Intercambiador. El generador está en la sala de servicio, lado sur.', [112, -9.85, 109]], ['Trepan. Ayer vi a uno subir por la fachada como una araña. Tapiad también los pisos altos.', [-146, 20.75, 281]], ['Lista: 6 mantas, 2 linternas, 1 perro. El perro es el que mejor duerme.', [-350, TR.at(-350, 249), 249]], ['El Coloso salió del agua con la marea. Las balas no le hacían nada hasta que le dieron en el bulto de la espalda.', [300, .3, 246]], ['Turno de noche: no encendáis los focos si no hay barricadas. La luz les gusta.', [-256, .3, 146]], ['He contado 14 escalones hasta el andén y 200 pasos hasta la luz. No vayas solo.', [-205, -9.85, 91]], ['Aquí vivió la familia Roca. Nos llevamos las fotos y dejamos las llaves puestas.', [-52, TR.at(-52, 146), 146]]];
 META.notas = N.map(([t, p]) => [t, +p[0].toFixed(2), +p[1].toFixed(2), +p[2].toFixed(2)]);
 // piezas de mision
 META.fusibles = [[-214, -9.9, 108.5], [100 - 9, -9.9, -188], [262, -9.9, 91.5]]; META.pieza = [REF.x, 4.2, REF.z];
 // ---------- 8. horizonte (escala 1/4)
-const HZ = new Mesh(0, 0); { const r = new Rnd(3); const xs = new Xf(); for (let k = 0; k < 420; k++) { const a = r.r(0, 6.283), d = r.r(470, 900), x = Math.cos(a) * d, z = Math.sin(a) * d; if (Math.max(Math.abs(x), Math.abs(z)) < 432 || (x > 300 && z > -230 && Math.abs(x) < 760)) continue; const fin = Math.hypot(x - 20, z + 520) < 400, h = fin ? r.r(50, 130) * (r.c(.22) ? 1.6 : 1) : r.r(16, 46) * (r.c(.18) ? 2 : 1), w = fin ? r.r(11, 18) : r.r(11, 22), q = r.c(.25) ? qax(r.r(-1, 1), 0, r.r(-1, 1), r.r(.06, .34)) : ry(0); const xf = new Xf([x / 4, 0, z / 4], qmul(ry(Math.round(r.r(0, 3)) * PI / 2 + r.r(-.05, .05)), q)); const st = r.p(fin ? [37, 39, 39, 40, 39] : [36, 37, 40, 38, 36]), t = r.p([[112, 104, 92], [92, 92, 92], [104, 84, 72], [76, 76, 78]] as V3[]); for (const [s, U, n] of [[1, [1, 0, 0], [0, 0, 1]], [-1, [-1, 0, 0], [0, 0, -1]], [1, [0, 0, -1], [1, 0, 0]], [-1, [0, 0, 1], [-1, 0, 0]]] as any) { const P = [[-1, 0], [1, 0], [1, 1], [-1, 1]].map(q2 => xf.a([(U[0] * q2[0] * w + n[0] * w) / 4, q2[1] * h / 4 * (q2[0] > 0 && k % 3 === 0 && q2[1] ? .8 : 1), (U[2] * q2[0] * w + n[2] * w) / 4])); const uu = Math.round(w / 2) / 4, vv = Math.round(h / 3.5) / 4; HZ.quad(P[0], P[1], P[2], P[3], qrot(xf.q, n), [0, 0, uu, 0, uu, -vv, 0, -vv], st, t); void s; } void xs; } }
+const HZ = new Mesh(0, 0); horizonte(HZ);
 // ---------- 9. guardar
 const O = 'public/w/'; for (const f of fs.readdirSync(O)) if (/^n_/.test(f)) fs.unlinkSync(O + f);
 /** Ordena los triangulos por celdas (25 x 25 m y tramos de altura) para poder descartar lo que no se ve */
