@@ -1,11 +1,11 @@
 // Modo «Ultimo en pie»: todos contra todos (o por equipos) con zombies, una zona que se cierra y rivales del ordenador
-import type { Sim, Pl, Zo } from './sim'; import { W, CHARS, Z, NOM, waterY } from './defs'; import { COLORES, ESPALDA } from './ropa';
+import type { Sim, Pl, Zo } from './sim'; import { W, CHARS, Z, NOM, waterY, type Arm } from './defs'; import { COLORES, ESPALDA } from './ropa';
 const hyp = Math.hypot; export const EQUIPOS = ['Por libre', '2 equipos', 'Parejas'], EQN = ['', 'Rojo', 'Azul', 'Verde', 'Amarillo', 'Morado'], EQC = ['#ffffff', '#ff6a5a', '#6ab0ff', '#8fce5a', '#ffd25a', '#c58aff'];
 const NOMB = ['Lobo', 'Chispa', 'Sombra', 'Tuerca', 'Duende', 'Halcón', 'Grillo', 'Pólvora', 'Tejón', 'Cobra', 'Canica', 'Trueno'];
 /** Esperar, cerrarse, cuanto queda de la zona y dano por segundo fuera */
 export const FASES = [[60, 45, .62, 1.5], [45, 38, .56, 3], [35, 32, .52, 5], [28, 28, .42, 8], [18, 24, 0, 12]]; export const PVP = .56;
 const CENTROS = [[-150, 60], [-60, 110], [70, 90], [160, 70], [100, -110], [-60, -120], [-190, -110], [40, 200], [-150, 220], [190, 210]];
-export interface Mo { id: number; x: number; y: number; z: number; n: string; inv: Record<string, number>; arm: Record<string, { lv: number; mag: number; ac?: number }> }
+export interface Mo { id: number; x: number; y: number; z: number; n: string; inv: Record<string, number>; arm: Record<string, Arm> }
 /** Marcador de una serie: al = al mejor de cuantas; pts por jugador o equipo; bo: rivales del ordenador, que son los mismos en todas */
 export interface Serie { al: number; n: number; pts: Record<string, number>; nom: Record<string, string>; bo: { n: string; ch: string; lk: number[] }[]; fin?: string }
 export const serie0 = (al: number): Serie | null => al > 1 ? { al, n: 0, pts: {}, nom: {}, bo: [] } : null; export const ALS = [1, 3, 5];

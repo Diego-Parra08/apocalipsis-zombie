@@ -29,11 +29,11 @@ export class Mundo {
     const u = UPG[m.q as string]; if (!u) return; c.up ??= [0, 0, 0]; const L = c.up[u.i]; if (L >= 3) { no('Ya está al máximo'); return; } const k = u.cost[L]; if (!s.can(p, k, s.kcost(p))) { no('Te faltan materiales'); return; } s.pay(p, k, s.kcost(p)); const h = c.hp / F.hp; c.up[u.i]++; c.hp = Math.round(h * s.spec(c).hp); ok(`${u.n}: nivel ${c.up[u.i]}`); }
   /** Premios que solo salen en su sitio. Devuelve false si el botin es de los corrientes */
   botin(p: Pl, k: string, L: any[], g: (it: string, a: number, b?: number, pr?: number) => void, arma: (pool: string[], pr: number) => void): boolean { switch (k) {
-    case 'super': g('comida', 1, 3); g('comida', 1, 1, .5); g('venda', 1, 1, .35); g('antibiotico', 1, 1, .16); g('quimicos', 1, 3, .4); g('tela', 2, 4, .4); return true;
-    case 'comisaria': g('a9', 12, 24); g('cart', 4, 8, .5); g('chaleco', 40, 60, .22); arma(['pistola', 'porra', 'escopeta', 'rifle'], .4); return true;
+    case 'super': g('comida', 1, 3); g('comida', 1, 1, .5); g('venda', 1, 1, .35); g('antibiotico', 1, 1, .16); g('quimicos', 1, 3, .4); g('tela', 2, 4, .4); g('semillas', 1, 3, .35); return true;
+    case 'comisaria': g('a9', 12, 24); g('cart', 4, 8, .5); g('chaleco', 40, 60, .22); g('granada', 1, 1, .12); arma(['pistola', 'porra', 'escopeta', 'rifle'], .4); return true;
     case 'armeria': g('a9', 18, 30); g('cart', 6, 12); g('a556', 20, 40, .7); g('chaleco', 60, 100, .4); arma(['escopeta', 'rifle', 'pistola', 'caza'], 1); return true;
     case 'antidisturbios': g('chaleco', 100); g('cart', 12, 20); g('molotov', 1, 2); arma(['escopeta', 'porra', 'rifle'], 1); return true;
-    case 'militar': g('a556', 30, 60); g('acaza', 3, 6, .5); g('botiquin', 1, 1, .5); g('piezas', 4, 9); g('chaleco', 50, 80, .25); arma(['rifle', 'caza', 'machete'], .55); return true;
+    case 'militar': g('a556', 30, 60); g('granada', 2, 3, .7); g('acaza', 3, 6, .5); g('botiquin', 1, 1, .5); g('piezas', 4, 9); g('chaleco', 50, 80, .25); arma(['rifle', 'caza', 'machete'], .55); return true;
     case 'lab': g('quimicos', 6, 12); g('antibiotico', 1, 2, .6); g('suero', 1, 1, .12); g('molotov', 1, 1, .3); g('piezas', 1, 3, .4); return true;
     case 'caza': g('acaza', 8, 14); g('comida', 1, 2); arma(['caza'], 1); return true;
     case 'tiro': g('a9', 20, 36); g('virote', 6, 10); arma(['ballesta', 'pistola'], 1); return true;

@@ -3,8 +3,8 @@ import type { Sim, Pl } from './sim'; import { W } from './defs';
 /** t: lo que se lee en pantalla ({n} = cuantos) */
 export const RETOS: Record<string, { t: string; n: number }> = {
   cabeza: { t: 'Mata a {n} zombies de un tiro en la cabeza', n: 4 }, cuerpo: { t: 'Mata a {n} zombies cuerpo a cuerpo', n: 6 }, coche: { t: 'Atropella a {n} zombies', n: 5 }, fuego: { t: 'Quema a {n} zombies', n: 3 },
-  caja: { t: 'Registra {n} cajas', n: 8 }, lugar: { t: 'Descubre un lugar con icono en el mapa', n: 1 }, sup: { t: 'Rescata a un superviviente', n: 1 }, noche: { t: 'Supera una noche', n: 1 }, defensa: { t: 'Construye o refuerza {n} defensas', n: 3 }, grande: { t: 'Derriba a un Gigante', n: 1 }, avion: { t: 'Abre una caja de suministros del avión', n: 1 }, puerta: { t: 'Atranca {n} puertas con tablas', n: 2 },
-}; const ORDEN = ['cuerpo', 'caja', 'cabeza', 'lugar', 'defensa', 'puerta', 'noche', 'coche', 'fuego', 'sup', 'grande', 'avion'];
+  caja: { t: 'Registra {n} cajas', n: 8 }, lugar: { t: 'Descubre un lugar con icono en el mapa', n: 1 }, sup: { t: 'Rescata a un superviviente', n: 1 }, noche: { t: 'Supera una noche', n: 1 }, defensa: { t: 'Construye o refuerza {n} defensas', n: 3 }, grande: { t: 'Derriba a un Gigante', n: 1 }, avion: { t: 'Abre una caja de suministros del avión', n: 1 }, puerta: { t: 'Atranca {n} puertas con tablas', n: 2 }, sigilo: { t: 'Mata a {n} zombies agachado y sin que te vean', n: 3 },
+}; const ORDEN = ['cuerpo', 'caja', 'cabeza', 'lugar', 'defensa', 'puerta', 'sigilo', 'noche', 'coche', 'fuego', 'sup', 'grande', 'avion'];
 export interface Ret { l: { k: string; n: number; m: number }[]; h: number; i: number }
 type Item = [string, number];
 export class Retos { constructor(private s: Sim) { }
