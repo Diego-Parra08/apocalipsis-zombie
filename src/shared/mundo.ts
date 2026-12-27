@@ -38,7 +38,7 @@ export class Mundo {
     case 'armeria': g('a9', 18, 30); g('cart', 6, 12); g('a556', 20, 40, .7); g('chaleco', 60, 100, .4); arma(['escopeta', 'rifle', 'pistola', 'caza'], 1); return true;
     case 'antidisturbios': g('chaleco', 100); g('cart', 12, 20); g('molotov', 1, 2); arma(['escopeta', 'porra', 'rifle'], 1); return true;
     case 'militar': g('a556', 30, 60); g('granada', 2, 3, .7); g('acaza', 3, 6, .5); g('botiquin', 1, 1, .5); g('piezas', 4, 9); g('chaleco', 50, 80, .25); arma(['rifle', 'caza', 'machete'], .55); return true;
-    case 'azotea': { g('piezas', 8, 14); g('metal', 10, 16); g('a556', 20, 40, .5); g('a9', 15, 30, .5); g('granada', 1, 2, .6); g('paraca', 1); const q = this.s.meta.azot?.find((z: number[]) => hyp(z[0] - L[1], z[2] - L[3]) < 3); if (q && !p.arm[UNI[q[3] - 1].w]?.u) this.s.daUni(p, q[3]); return true; }
+    case 'azotea': { g('piezas', 8, 14); g('metal', 10, 16); g('a556', 20, 40, .5); g('a9', 15, 30, .5); g('granada', 1, 2, .6); g('paraca', 1); this.s.ret.suma(p, 'azotea'); const q = this.s.meta.azot?.find((z: number[]) => hyp(z[0] - L[1], z[2] - L[3]) < 3); if (q && !p.arm[UNI[q[3] - 1].w]?.u) this.s.daUni(p, q[3]); return true; }
     case 'lab': g('quimicos', 6, 12); g('antibiotico', 1, 2, .6); g('suero', 1, 1, .12); g('molotov', 1, 1, .3); g('piezas', 1, 3, .4); return true;
     case 'caza': g('acaza', 8, 14); g('comida', 1, 2); arma(['caza'], 1); return true;
     case 'tiro': g('a9', 20, 36); g('virote', 6, 10); arma(['ballesta', 'pistola'], 1); return true;
