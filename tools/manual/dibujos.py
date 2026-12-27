@@ -1,7 +1,7 @@
 """Convierte las fotos de los zombies (RGBA en bruto, 640x640) en dibujos a tinta y acuarela para el manual.
 Uso: python3 tools/manual/dibujos.py carpeta_con_dz_zN.raw"""
 import sys, numpy as np, cv2
-D = sys.argv[1]; N = 11; W, H = 340, 380; rng = np.random.default_rng(7); hojas = []
+D = sys.argv[1]; N = 12; W, H = 340, 380; rng = np.random.default_rng(7); hojas = []
 for i in range(N):
     a = np.fromfile(f'{D}/dz_z{i}.raw', np.uint8).reshape(640, 640, 4)[::-1].astype(np.float32); al = a[..., 3] / 255; c = a[..., 2::-1].copy()
     m = al > .5; ys, xs = np.where(m); y0, y1, x0, x1 = ys.min(), ys.max(), xs.min(), xs.max()
