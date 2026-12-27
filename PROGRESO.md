@@ -89,6 +89,7 @@ Rendimiento frente a la versión anterior, en la misma máquina: entre un 0 y un
 | Pilas en Difícil | Hecho | `tools/test/vida.ts` y capturas |
 | Contrarreloj | Hecho | `tools/test/contra.ts`, `tools/test/contra-multi.mjs` y dos navegadores |
 | Tablón con fotos y récords | Hecho | Dos navegadores: la foto llega a los dos |
+| Coste de dibujo en el PC de Diego, ya con todo | Igual que antes | Media, 998 × 748: 23,9 ms por fotograma en la salida de Contrarreloj |
 | Pulsar al azar en todos los modos | Sin fallos | 5 pruebas de 100 segundos, en ordenador y móvil |
 
 ## Lista del apartado 9

@@ -116,7 +116,7 @@ Diego no estaba delante mientras se hacía el juego, así que aquí queda cada e
 - **Ciervos.** Solo de día y lejos del refugio. Huyen del ruido, así que la ballesta y el silenciador sirven para algo más.
 - **Cuervos.** Si alguien pasa corriendo, levantan el vuelo y los zombies de alrededor van a mirar. Agachado no se enteran.
 - **Pilas.** Solo en Difícil. Cada carga dura 4 minutos y las de repuesto se ponen solas.
-- **Contrarreloj.** Diego dudaba entre ir solo a pie o con pocos vehículos: hay cinco, con gasolina para unos 150 metros, y los surtidores están secos. El recorrido cambia en cada partida. Caer no elimina: se vuelve al último punto y se pierden 25 segundos.
+- **Contrarreloj.** Diego dudaba entre ir solo a pie o con pocos vehículos: hay cinco, con gasolina para unos 150 metros, y los surtidores están secos. El recorrido cambia en cada partida. Caer no elimina: se vuelve al último punto y se pierden 25 segundos. El reloj no corre hasta que alguien sale, para que dé tiempo a leer la explicación.
 - **Tablón.** Cada dispositivo guarda el suyo: hasta 8 fotos y 11 récords. Las fotos de grupo se mandan una vez a todos (unos 30 KB) y no se quedan en el servidor. También van en la copia de «Partidas».
 - **Mando.** Mantener la cruceta hacia arriba da órdenes a Rufo; mantenerla a la izquierda abre mensajes y gestos.
 - **Voces.** «¡Reagrupaos!» no se entendía en casi ninguna voz. Ahora dicen «¡Venid todos aquí!», y el texto en pantalla no cambia.
