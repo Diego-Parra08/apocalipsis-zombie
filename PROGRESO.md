@@ -70,6 +70,7 @@ Peticiones añadidas después: nombre «Apocalipsis Zombie», gráficos bajos pa
 | Apagón, niebla y tormenta | Hecho | Capturas y simulación |
 | Voces y subtítulos de los 10 personajes | Hecho | 220 frases, pasadas por un reconocedor de voz: 95 % de acierto |
 | Bajar del coche, curarse y pantalla del almacén | Hecho | Capturas en ordenador y móvil |
+| Linterna en la mano | Hecho | Capturas del gesto paso a paso, y con porra, pistola, rifle, corriendo, agachado y dentro de casas |
 | Manual: jefes y página de Trucos | Hecho | `guiones/menus.js` en siete tamaños |
 
 Rendimiento frente a la versión anterior, en la misma máquina: entre un 0 y un 3 % más de dibujos por fotograma y hasta un 2 % más de triángulos en Alta. El trabajo del procesador es el mismo. Jugar en grupo gasta lo mismo: unos 6 KB por segundo y jugador.
