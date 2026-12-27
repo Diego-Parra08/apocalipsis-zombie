@@ -61,7 +61,8 @@ export const Z: Zt[] = [
   { n: 'Hinchado', hp: 110, walk: .7, run: 3, dmg: 0, rate: 9, reach: 0, r: .5, h: 1.8, knock: .7, sight: 30, w: 2.5, models: 1 },
   { n: 'El Carnicero', hp: 2600, walk: 1.6, run: 4.5, dmg: 30, rate: 1.3, reach: 2.6, r: .7, h: 2.7, knock: 0, sight: 200, w: 30, models: 1 },
   { n: 'La Madre', hp: 3000, walk: 1, run: 2.1, dmg: 32, rate: 2, reach: 3, r: .85, h: 2.7, knock: 0, sight: 200, w: 30, models: 1 },
-  { n: 'La Sombra', hp: 1700, walk: 2, run: 7.2, dmg: 17, rate: .85, reach: 2, r: .5, h: 1.5, knock: 0, sight: 200, w: 30, models: 1 }];
+  { n: 'La Sombra', hp: 1700, walk: 2, run: 7.2, dmg: 17, rate: .85, reach: 2, r: .5, h: 1.5, knock: 0, sight: 200, w: 30, models: 1 },
+  { n: 'El Paciente Cero', hp: 3600, walk: 1.8, run: 5, dmg: 34, rate: 1.2, reach: 2.6, r: .6, h: 2.8, knock: 0, sight: 200, w: 30, models: 1 }];
 /** Jefes: el Coloso y los de cada cinco noches */
 export const esJefe = (t: number) => t === 5 || t >= 8;
 /** Los que pesan y no caben por un hueco: el Gigante y los jefes grandes */
