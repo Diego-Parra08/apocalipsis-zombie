@@ -163,7 +163,9 @@ Diego no estaba delante mientras se hacía el juego, así que aquí queda cada e
 - **Marea.** De día, el mar está 2 metros más bajo. Al anochecer sube, tapa las pasarelas bajas y los zombies salen del agua. Las altas y las tirolinas siguen sirviendo.
 - **Nadar.** No se puede disparar en el agua. Se sale por la arena o por una rampa. Bajo el agua sin aire se aguantan 5 segundos.
 - **El borde.** Arrecife con olas, barcos hundidos y minas. Más allá, una corriente empuja hacia la bahía, también a las lanchas. Nunca es una pared invisible.
-- **Encargos e historia de cada personaje.** Son solo de la ciudad, porque sus sitios están allí. En la isla, los rescatados siguen trabajando y cambiando cosas.
+- **Encargos e historia en la isla.** Los rescatados tienen cinco encargos nuevos y cada personaje sigue su historia en la isla con tres pistas más. Las ventajas ganadas en la ciudad se conservan. La historia da 10 de vida máxima y un lote de cosas; si aún no se tiene el arma «Trueno», también la da. Se activa al hablar por la radio del ferry, para no mezclarla con el principio.
+- **Partidas antiguas de la segunda parte.** Si la doctora ya estaba a salvo, la partida sigue en el ferry de la isla con el mismo capítulo, las muestras, la vacuna y las armas. Si no, empieza en la playa.
+- **Defensa del laboratorio.** Los zombies salen de rincones del propio barco desde los que se llega andando a la máquina, a unos 17 m y donde no se mira. Si quedan menos de dos, la siguiente oleada se adelanta. Se mide con `tools/test/laboratorio.ts`.
 - **Partidas viejas de la segunda parte.** Pasan solas a la isla, al principio del primer paso.
 - **Barcos.** Chapa pintada con chorretones de óxido, dibujada por el propio juego, sin texturas nuevas que descargar.
 - **Sonidos del mar, la cascada, la selva y la tos.** Hechos con `tools/sonidos_isla.py` a partir de ruido filtrado, sin grabaciones de nadie.

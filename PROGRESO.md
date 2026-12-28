@@ -161,6 +161,7 @@ La calidad «Auto» elige sola y baja la resolución si hace falta.
 | Nidos, perros, nadadores, escupidores y dos jefes de zona | Hecha | Simulación y pantalla |
 | Dos poderes, trabajos, generador, garaje y muebles | Hecha | Simulación y pantalla |
 | Misiones por radio e historia de cada personaje | Hecha | 4 tipos por 3 dificultades y las 10 historias |
+| Encargos e historias en la isla, partidas antiguas y defensa del laboratorio | Hecha | `isla-gente.ts` (5 encargos, 10 historias, 6 capítulos antiguos) y `laboratorio.ts` (90 partidas) |
 | Cuatro finales, trucos de Rufo, apodos, cámara lenta, 60 frases y tres juegos | Hecha | Simulación, ordenador y móvil |
 | Escondite | Hecha | 15 partidas automáticas y 4 conexiones contra el servidor |
 | Saqueadores | Hecha | Campamento, patrullas, 24 robos seguidos y pantalla |

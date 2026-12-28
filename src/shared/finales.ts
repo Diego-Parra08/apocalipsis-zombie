@@ -11,6 +11,6 @@ export function finalDe(s: Sim, queda: boolean): { k: FinK; l: string[] } { cons
   const k: FinK = queda ? v >= 3 ? 'hogar' : 'queda' : v >= 3 ? 'todos' : 'vuela';
   if (v >= 5) L.push('Los cinco supervivientes de la ciudad siguen vivos. Los cinco preguntan por ti.'); else if (v > 0) L.push(`${v === 1 ? 'Una persona de la ciudad está viva' : `${v} personas de la ciudad están vivas`} porque alguien fue a buscarla${v > 1 ? 's' : ''}.`); else L.push('En la ciudad quedó gente que pedía ayuda. Nadie llegó a tiempo.');
   if (s.pe?.mio) L.push(queda ? 'Rufo duerme atravesado en la puerta. Por ahí no pasa nadie.' : 'Rufo no quiere saltar al helicóptero. Al final, lo suben en brazos.');
-  const h = [...s.ps.values()].filter(p => ((p as any).his ?? 0) >= (HIST[p.ch]?.pasos.length ?? 9)).length; if (h) L.push(h > 1 ? 'Habéis cerrado las historias que teníais pendientes.' : 'Has cerrado la historia que tenías pendiente.');
+  const h = [...s.ps.values()].filter(p => Math.max((p as any).his ?? 0, (p as any).hisC ?? 0) >= (HIST[p.ch]?.pasos.length ?? 9)).length; if (h) L.push(h > 1 ? 'Habéis cerrado las historias que teníais pendientes.' : 'Has cerrado la historia que tenías pendiente.');
   const n = (M.nid ?? []).length; if (n >= 6) L.push('Sin nidos, la ciudad se va quedando en silencio.');
   if (M.saq === 2) L.push('De los saqueadores no se ha vuelto a saber nada.'); return { k, l: L.slice(0, 4) }; }

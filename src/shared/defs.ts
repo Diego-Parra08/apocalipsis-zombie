@@ -106,7 +106,7 @@ export const DAY = 480, NIGHT = 300;
 export const todOf = (t: number) => { const p = t % (DAY + NIGHT); return p < DAY ? 6.6 + p / DAY * 12.6 : (19.2 + (p - DAY) / NIGHT * 11.4) % 24; };
 export const isNight = (t: number) => t % (DAY + NIGHT) >= DAY; export const nightN = (t: number) => Math.floor(t / (DAY + NIGHT)) + 1;
 /** Mapa de la partida que se esta moviendo ahora. Lo pone cada partida antes de hacer nada (el servidor lleva varias a la vez) y, en el cliente, al cargar el mundo */
-export const MAPA = { isla: false, mar: -.65, /** barco que se inunda: su propio nivel */ inu: -99, h: (_x: number, _z: number) => 0 };
+export const MAPA = { isla: false, mar: -.65, /** barco que se inunda: su propio nivel */ inu: -99, /** velocidad de las lanchas */ lan: 1, h: (_x: number, _z: number) => 0 };
 export const zoneOf = (x: number, z: number, y = 0): string => MAPA.isla ? zonaIsla(x, z, y, MAPA.h(x, z), MAPA.mar) : y < -3.5 ? 'Metro' : x < 304 && Math.abs(z - riverZ(x)) < RIVER + 2 ? 'Río' : x < -200 && z < 0 ? 'Hospital' : x < 200 && z < 0 ? 'Centro financiero' : x < 0 ? 'Barrio residencial' : x < 200 ? 'El Intercambiador' : 'Puerto';
 /** El rio cruza la ciudad de oeste a este y desemboca en el puerto */
 export const riverZ = (x: number) => -11 + 4 * Math.sin(x * .021 + .6) + 1.5 * Math.sin(x * .053), RIVER = 10.5;
