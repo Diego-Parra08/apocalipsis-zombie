@@ -25,13 +25,16 @@ El servidor es gratuito y se duerme cuando nadie juega. Si tarda en abrir la pri
 
 ## Cómo se juega
 
-De día saqueas edificios y haces misiones. De noche defiendes el refugio. Hay cuatro modos:
+De día saqueas edificios y haces misiones. De noche defiendes el refugio. Hay cinco modos:
 
 - **Historia: escapar de la ciudad.** Repara la antena de la torre inclinada, trae medicinas del hospital, enciende el generador del metro y reúne gasolina en el puerto. Luego llama a la lancha y aguanta la última noche.
 - **Historia, segunda parte: la cura.** Rescata a la doctora Soler de la cárcel, consigue tres muestras, haz la vacuna en el colegio, enciende el faro y aguanta en el estadio hasta que llegue el helicóptero. Se sigue desde el final de la primera, con todo lo que llevabas, o se elige en la sala.
 - **Supervivencia: refugio sin fin.** Noches cada vez más duras hasta que caigáis. Se guarda el récord.
 - **Último en pie.** Todos contra todos, dos equipos o parejas, con zombies por medio y un gas que se cierra. Gana quien queda en pie. Cada uno elige en el mapa dónde empieza. Se puede jugar con amigos, contra el ordenador o mezclado, a una partida o al mejor de 3 o de 5.
 - **Contrarreloj.** Hay que cruzar la ciudad, del estadio al muelle, antes de que las bombas lo alcancen todo. Casi todo a pie: quedan cinco vehículos con gasolina para unos 150 metros. Solo o en grupo.
+- **Escondite.** Unos se disfrazan de bidón, silla o caja y se esconden; los otros los buscan a golpes. A quien encuentran pasa a buscar. Con amigos, con el ordenador o mezclado.
+
+La historia tiene cuatro finales, según si te vas o te quedas y a cuánta gente has salvado.
 
 Arriba a la izquierda pone qué hacer en cada momento. En el manual (tecla J) están todos los pasos, lo que ya has hecho y cómo funciona cada cosa; «Llévame» enciende unas flechas en el suelo hasta el sitio. Hay 2900 puertas que se abren, se cierran y se atrancan, tirolinas entre azoteas, accesorios para las armas, un perro que te acompaña, noches especiales y un jefe distinto cada cinco noches. Hay hambre: se come de lo que encuentras, cazas, pescas o plantas, y en la hoguera del refugio se cocina: seis platos, cada uno con su ventaja. Los supervivientes rescatados cambian unas cosas por otras. Si mueres, los zombies van a comerse tu cuerpo y hay unos 35 segundos para salvar la mochila; sale en el mapa de todos. El tablón del refugio guarda las fotos y los récords del grupo. En la ciudad hay nueve lugares con premio, cinco supervivientes que rescatar y suministros que caen de un avión.
 
@@ -63,6 +66,10 @@ Para jugar con amigos: «Jugar con amigos», crea una sala y comparte el enlace 
 | Echar gasolina, reparar el motor | Mantener E detrás o delante del coche | Botón que aparece |
 | Abrir o cerrar una puerta, atrancarla | Un toque de E, mantener E (3 de madera) | Un toque al botón, mantenerlo |
 | Llamar a Rufo o decirle que espere | L | «Más» |
+| Más órdenes para Rufo: ladrar, trucos, llevar material | T, Rufo | «Más», Órdenes |
+| Abrir el paracaídas | Espacio en el aire | «Paracaídas» |
+| Helicóptero: subir y bajar | Espacio, C | «Subir», «Bajar» |
+| Escondite: cambiar de objeto, silbar | Clic, Q | «Cambiar», «Silbar» |
 | Romper una pared | Golpearla con el pico (unos 5 golpes) | «Golpear» |
 | Pantalla completa | Alt+Intro o el botón del menú | Botón del menú |
 
@@ -84,7 +91,7 @@ El botiquín cura casi todo, menos una mordedura.
 
 - La partida se guarda sola cada 20 segundos y al salir. Hay tres huecos.
 - Lo que haces da experiencia. Cada nivel da puntos para ventajas que valen en todas tus partidas: más vida, más sitio en la mochila, fabricar más barato… También desbloquea ropa, colores y cosas para la espalda.
-- Hay 35 logros y una pantalla de estadísticas.
+- Hay 38 logros y una pantalla de estadísticas.
 - El progreso está en cada dispositivo. Para llevarlo a otro: Partidas, «Guardar copia», y en el otro «Cargar copia».
 
 ### Descargarlo
@@ -142,6 +149,8 @@ Si algún día hay que crear el servicio desde cero: *New → Web Service → Pu
 | Descarga y juego sin conexión | `node tools/test/descarga.mjs` |
 | Contrarreloj en grupo, con uno que entra tarde | `node tools/test/contra-multi.mjs` |
 | 8 jugadores en «Último en pie», serie entera | `node tools/test/ultimo-multi.mjs` |
+| Escondite, solo y en grupo | `tools/test/escon.ts` y `node tools/test/escon-multi.mjs` |
+| Saqueadores, nidos y jefes de zona, misiones por radio, helicóptero y paracaídas | `tools/test/saqueadores.ts`, `bichos.ts`, `misiones.ts` y `vuelo.ts` |
 | 10 jugadores, desconexión y reconexión | `npm run prueba:multi` (con `npm start` abierto) |
 
 Más información: [DECISIONES.md](DECISIONES.md), [PENDIENTE.md](PENDIENTE.md), [PROGRESO.md](PROGRESO.md) y [CREDITOS.md](CREDITOS.md).

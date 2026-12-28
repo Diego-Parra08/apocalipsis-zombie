@@ -134,3 +134,22 @@ Diego no estaba delante mientras se hacía el juego, así que aquí queda cada e
 - **Lo que se repite si caéis.** La defensa de la máquina y la batalla del estadio empiezan de nuevo. Lo demás se conserva.
 - **La doctora.** No puede morir: solo te sigue. Perder una escolta larga por un despiste no era divertido. Tiene voz; por la radio suena filtrada.
 - **Paciente Cero.** Salta (con aviso rojo en el suelo), da zarpazos y grita para llamar a otros. El helicóptero no baja mientras siga vivo.
+
+## 27 y 28 de diciembre: la ciudad, tercera tanda
+
+- **El borde de la ciudad.** Nunca es una pared invisible: muro militar al oeste, torres derrumbadas al norte, autopista hundida al sur, contenedores al nordeste, presa en el río y una barrera flotante con minas en el mar. En el aire, una tormenta de ceniza empuja hacia dentro.
+- **Coche por las ruinas.** Los montones de escombros y las torres caídas se pueden subir conduciendo.
+- **«Dónde hay».** Está en el manual, y sale una línea al elegir algo en la mochila o en Fabricar. Los datos se sacan de las cajas de verdad con `tools/test/donde.ts`, así que no se quedan viejos.
+- **Rascacielos.** Un montacargas por fuera en vez de escaleras de 40 pisos. Arriba, premio y, en cuatro, un arma única. Con paracaídas se baja deprisa.
+- **Armas únicas.** Diez, cada una en un sitio distinto. Solo hay una de cada, y nunca hace falta para avanzar.
+- **Helicóptero.** Averiado y sin gasolina: cuesta 12 de metal, 6 piezas y encontrar combustible. No está en «Último en pie» ni en «Contrarreloj», porque los rompería.
+- **Nidos.** Romperlos baja el número de zombies de la ciudad un 6 % cada uno. Así, limpiar tiene efecto.
+- **Historia de cada personaje.** Tres sitios y alguien que conocía. Es opcional y da el arma única «Trueno».
+- **Finales.** Son cuatro, y la pantalla del final da una pista de otro que no se ha visto.
+- **Rufo.** Con una mochila lleva material al refugio él solo. Tarda más cuanto más lejos esté, y mientras tanto no te acompaña.
+- **Apodos.** Cada mañana, cada uno recibe uno distinto según lo que hizo. Los que podrían molestar («Sueño profundo») son de broma, sin insultar.
+- **Cámara lenta.** Solo es de imagen: el juego no se frena, porque con amigos no puede.
+- **Escondite.** Sin zombies y sin armas, para que se entienda en un minuto. Los objetos de adorno usan los mismos modelos que los disfraces. Golpear un objeto de verdad cuesta 2 segundos, para que no valga romperlo todo. A quien encuentran pasa a buscar: nadie se queda mirando.
+- **Saqueadores.** Disparan peor que un zombie muerde: hay tiempo para cubrirse. Desde el primer día completo salen patrullas cada 5 o 7 minutos, solo de día. Una de cada tres va a robar al almacén, y avisa. Si caen, devuelven lo robado.
+- **Voces de los saqueadores.** Hechas con el mismo programa que las demás.
+

@@ -150,6 +150,22 @@ La calidad «Auto» elige sola y baja la resolución si hace falta.
 | Pesca en barca, con peces de hasta 38 kg | Hecha | 120 lances automáticos y prueba en pantalla |
 | Segunda parte de la historia | Hecha | 47 comprobaciones de principio a fin, dos navegadores y pulsaciones al azar. Falta jugarla con amigos |
 
+## 28 de diciembre: la ciudad, tercera tanda
+
+| Petición | Estado | Cómo se comprobó |
+| --- | --- | --- |
+| Borde de la ciudad con cosas que se ven | Hecha | Recorrido por los cuatro lados y desde el aire |
+| Coche que sube por ruinas | Hecha | Prueba automática en las torres caídas: hasta 32 m |
+| «Dónde hay» en manual, mochila y fabricar | Hecha | Los 42 objetos, contra las cajas de verdad; ordenador y móvil |
+| Rascacielos, helicóptero, camión, bici y paracaídas | Hecha | Simulación y pantalla |
+| Nidos, perros, nadadores, escupidores y dos jefes de zona | Hecha | Simulación y pantalla |
+| Dos poderes, trabajos, generador, garaje y muebles | Hecha | Simulación y pantalla |
+| Misiones por radio e historia de cada personaje | Hecha | 4 tipos por 3 dificultades y las 10 historias |
+| Cuatro finales, trucos de Rufo, apodos, cámara lenta, 60 frases y tres juegos | Hecha | Simulación, ordenador y móvil |
+| Escondite | Hecha | 15 partidas automáticas y 4 conexiones contra el servidor |
+| Saqueadores | Hecha | Campamento, patrullas, 24 robos seguidos y pantalla |
+| Las pruebas de antes siguen bien | Sí | Historia entera, segunda parte, 10 conexiones (7,3 KB/s), coche, «Último en pie», «Contrarreloj», combate, heridas y menús |
+
 ## Si se retoma el trabajo
 
 1. `npm install`, `npm run restaurar` y `npm run dev`.
