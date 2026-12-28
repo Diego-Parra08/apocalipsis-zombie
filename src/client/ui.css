@@ -251,3 +251,4 @@ h1{font:400 clamp(44px,min(9.5vw,15vh),118px)/.86 'Rubik Dirt',Impact,sans-serif
 .dos.cua{grid-template-columns:repeat(2,1fr)}
 .esb .vit,.esh .arm,.esh .vit>.n,.esh .vit>.vb.h,.esh .vit>.nvh{display:none!important}
 .ls.dos2{display:grid;grid-template-columns:1fr 1fr;column-gap:.6em}
+.saq{color:#ff8a76}.saq i{display:block;height:3px;width:64px;margin:2px auto 0;background:rgba(0,0,0,.6)}.saq u{display:block;height:100%;background:#ff5a3a}

@@ -35,3 +35,11 @@ for k, t in E.items():
     a = M['s'].generate(t, sid=1, speed=.97); w = f'/tmp/v_elia_{k}.wav'; sf.write(w, a.samples, a.sample_rate); r = k[0] in 'rcvfb'
     subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', w, '-af', f'asetrate={int(a.sample_rate * .965)},aresample=24000,atempo={1 / .965:.4f},silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,' + ('highpass=f=420,lowpass=f=2900,acompressor=threshold=-24dB:ratio=6:attack=2:release=60,volume=6dB,alimiter=limit=.7,' if r else 'highpass=f=95,acompressor=threshold=-20dB:ratio=3:attack=5:release=80,') + 'loudnorm=I=-16:TP=-1.5', '-ac', '1', '-ar', '24000', '-b:a', '40k', f'{OUT}/elia/{k}.mp3'], check=True); os.remove(w); tot += os.path.getsize(f'{OUT}/elia/{k}.mp3')
 if not SOLO: open('src/shared/frases.ts', 'w').write('/** Lo que dice cada personaje (generado por tools/voces.py, que tambien hace los audios de public/v) */\nexport const FRASES: Record<string, Record<string, string>> = ' + json.dumps(TX, ensure_ascii=False) + ';\n'); print('clips', len(V) * (len(K) + len(PING)), 'KB', tot // 1024)
+# Saqueadores: dos voces de hombre y la de La Urraca (textos en src/shared/saq.ts). Con «saq» detras de la carpeta solo hace estas
+if not SOLO or 'saq' in SOLO:
+    G = dict(re.findall(r"(\w+): '([^']*)'", re.search(r'GRITOS[^{]*\{(.*?)\};', open('src/shared/saq.ts').read()).group(1)))
+    for n, m, sp, tono, vel in (('saq0', 'd', 0, .92, 1.08), ('saq1', 's', 0, .95, 1.08), ('saq2', 's', 1, .9, 1.05)):
+        os.makedirs(f'{OUT}/{n}', exist_ok=True)
+        for k, t in G.items():
+            a = M[m].generate(t, sid=sp, speed=vel); w = f'/tmp/v_{n}_{k}.wav'; sf.write(w, a.samples, a.sample_rate)
+            subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', w, '-af', f'asetrate={int(a.sample_rate * tono)},aresample=24000,atempo={1 / tono:.4f},silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,highpass=f=150,acrusher=level_in=1:level_out=1:bits=12:mode=log:aa=1,acompressor=threshold=-20dB:ratio=4:attack=5:release=80,loudnorm=I=-15:TP=-1.5', '-ac', '1', '-b:a', '48k', f'{OUT}/{n}/{k}.mp3'], check=True)

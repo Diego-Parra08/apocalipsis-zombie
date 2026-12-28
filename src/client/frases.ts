@@ -7,7 +7,7 @@ export class Voces { on = true; private t: Record<string, number> = {}; private 
   reinicia() { this.t = {}; this.g = -9e9; }
   /** Decide si toca decirlo ahora. Devuelve true si se dice */
   puede(k: string, ahora = performance.now()) { const r = R[k]; if (!r || !this.on) return false; if (ahora - (this.t[k] ?? -9e9) < r[0] * 1000 || (ahora - this.g < 5500 && r[2] <= this.pr)) return false; if (Math.random() > r[1]) { this.t[k] = ahora - r[0] * 600; return false; } this.t[k] = ahora; this.g = ahora; this.pr = r[2]; return true; }
-  texto(ch: string, k: string) { return k[0] === 'p' && k !== 'perro' ? PING[+k.slice(1)] : FRASES[ch]?.[k] ?? ''; }
+  texto(ch: string, k: string) { return /^p\d$/.test(k) ? PING[+k.slice(1)] : FRASES[ch]?.[k] ?? ''; }
   /** Suena en su sitio; la propia, en el centro y algo mas baja */
   suena(ch: string, k: string, x?: number, y?: number, z?: number) { if (!this.on || !this.texto(ch, k)) return; this.au.habla(`${ch}/${k}`, x, y, z); }
   prepara(ch: string) { if (this.on) for (const k of ['recarga', 'caido', 'horda']) this.au.voz(`${ch}/${k}`); }
