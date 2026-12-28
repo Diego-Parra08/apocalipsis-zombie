@@ -26,7 +26,7 @@ export class Mesh {
 const FN: V3[] = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]];
 const FC = [[[1, -1, 1], [1, -1, -1], [1, 1, -1], [1, 1, 1]], [[-1, -1, -1], [-1, -1, 1], [-1, 1, 1], [-1, 1, -1]], [[-1, 1, 1], [1, 1, 1], [1, 1, -1], [-1, 1, -1]], [[-1, -1, -1], [1, -1, -1], [1, -1, 1], [-1, -1, 1]], [[-1, -1, 1], [1, -1, 1], [1, 1, 1], [-1, 1, 1]], [[1, -1, -1], [-1, -1, -1], [-1, 1, -1], [1, 1, -1]]];
 export function box(m: Mesh, xf: Xf, c: V3, h: V3, layer: number, tint: V3, skip = 0, al = 1, uo = 0) {
-  const t = 1 / CAPAS[layer][1];
+  const t = 1 / (CAPAS[layer] ?? CAPAS[22])[1];
   for (let f = 0; f < 6; f++) {
     if (skip & (1 << f)) continue; const n = qrot(xf.q, FN[f]), P: V3[] = [], uv: number[] = []; const bu = Math.floor((f < 2 ? c[2] : c[0]) * t), bv = Math.floor((f === 2 || f === 3 ? c[2] : c[1]) * t);
     for (const k of FC[f]) { const l: V3 = [c[0] + k[0] * h[0], c[1] + k[1] * h[1], c[2] + k[2] * h[2]]; P.push(xf.a(l)); const u = f < 2 ? (f === 0 ? -l[2] : l[2]) : f === 5 ? -l[0] : l[0], w = f === 2 || f === 3 ? l[2] : -l[1]; uv.push(u * t + uo - (f === 0 || f === 5 ? -bu : bu), w * t - (f === 2 || f === 3 ? bv : -bv)); }

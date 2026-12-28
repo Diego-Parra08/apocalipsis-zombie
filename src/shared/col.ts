@@ -39,6 +39,7 @@ export class ColWorld {
     o[21] = mat; o[22] = id; return o;
   }
   load(boxes: Float32Array, hm: Float32Array, hn: number, holes: Uint8Array, P: number[][] = []) { // boxes: 11 floats (c,h,q,mat)
+    this.orig = []; this.ext = []; this.propio = false; this.dyn.clear(); this.dynArr = []; this.nb = boxes.length / 11; this.puB = new Float32Array(0); this.st = 1;
     if (P.length) { const nb = this.nb = boxes.length / 11, B = new Float32Array(boxes.length + P.length * 11); B.set(boxes); P.forEach((q, i) => { const w = q[6] ?? 1.35, h = q[7] ?? 2.3; B.set([q[0], q[1] + h / 2, q[2], w / 2, h / 2, .045, 0, Math.sin(q[3] / 2), 0, Math.cos(q[3] / 2), PUERTA], (nb + i) * 11); }); boxes = B; }
     this.hm = hm; this.hn = hn; this.holes = holes; const n = this.n = boxes.length / 11; this.d = new Float32Array(n * F);
     for (let i = 0; i < n; i++) { const b = boxes.subarray(i * 11, i * 11 + 11); this.d.set(ColWorld.pack([b[0], b[1], b[2]], [b[3], b[4], b[5]], [b[6], b[7], b[8], b[9]], b[10] % 100, i), i * F); this.d[i * F + 23] = Math.floor(b[10] / 100); }

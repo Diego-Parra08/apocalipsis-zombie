@@ -7,3 +7,8 @@ public/w/n_*.bin
 public/w/*.bin
 tools/test/.*.mjs
 deploy/server_pruebas.mjs
+public/i/n_*.bin
+public/i/*.bin
+public/i/*.raw
+public/w/*.raw
+tools/world/.navq.mjs

@@ -1,3 +1,4 @@
+import { zonaIsla, rio, enBarco, BARCOS } from './isla';
 import { DECO } from './deco';
 export type Cost = Partial<Record<string, number>>;
 export const MATS = ['madera', 'metal', 'tela', 'quimicos', 'piezas'] as const;
@@ -104,10 +105,14 @@ export const PROTO = 6;
 export const DAY = 480, NIGHT = 300;
 export const todOf = (t: number) => { const p = t % (DAY + NIGHT); return p < DAY ? 6.6 + p / DAY * 12.6 : (19.2 + (p - DAY) / NIGHT * 11.4) % 24; };
 export const isNight = (t: number) => t % (DAY + NIGHT) >= DAY; export const nightN = (t: number) => Math.floor(t / (DAY + NIGHT)) + 1;
-export const zoneOf = (x: number, z: number, y = 0) => y < -3.5 ? 'Metro' : x < 304 && Math.abs(z - riverZ(x)) < RIVER + 2 ? 'Río' : x < -200 && z < 0 ? 'Hospital' : x < 200 && z < 0 ? 'Centro financiero' : x < 0 ? 'Barrio residencial' : x < 200 ? 'El Intercambiador' : 'Puerto';
+/** Mapa de la partida que se esta moviendo ahora. Lo pone cada partida antes de hacer nada (el servidor lleva varias a la vez) y, en el cliente, al cargar el mundo */
+export const MAPA = { isla: false, mar: -.65, /** barco que se inunda: su propio nivel */ inu: -99, h: (_x: number, _z: number) => 0 };
+export const zoneOf = (x: number, z: number, y = 0): string => MAPA.isla ? zonaIsla(x, z, y, MAPA.h(x, z), MAPA.mar) : y < -3.5 ? 'Metro' : x < 304 && Math.abs(z - riverZ(x)) < RIVER + 2 ? 'Río' : x < -200 && z < 0 ? 'Hospital' : x < 200 && z < 0 ? 'Centro financiero' : x < 0 ? 'Barrio residencial' : x < 200 ? 'El Intercambiador' : 'Puerto';
 /** El rio cruza la ciudad de oeste a este y desemboca en el puerto */
 export const riverZ = (x: number) => -11 + 4 * Math.sin(x * .021 + .6) + 1.5 * Math.sin(x * .053), RIVER = 10.5;
-export const waterY = (x: number, z: number, y: number) => y < -4 ? -10.75 : (x > 304 && z > -191) || Math.abs(z - riverZ(x)) < RIVER ? -.65 : -99;
+/** Agua de la isla: el rio, el barco que se inunda o el mar, si ahi el suelo queda por debajo */
+function aguaIsla(x: number, z: number, y: number) { const h = MAPA.h(x, z); if (h > -1 && z < 96 && x > 90) { const [d, a, w] = rio(x, z); if (d < w && a > MAPA.mar && y < a + 9 && h < a + .3) return a; } if (MAPA.inu > MAPA.mar && h < 0) { const [u, v] = enBarco(BARCOS.hospital, x, z); if (Math.abs(u) < 1 && Math.abs(v) < 1) return MAPA.inu; } return h < MAPA.mar ? MAPA.mar : -99; }
+export const waterY = (x: number, z: number, y: number): number => MAPA.isla ? aguaIsla(x, z, y) : y < -4 ? -10.75 : (x > 304 && z > -191) || Math.abs(z - riverZ(x)) < RIVER ? -.65 : -99;
 export const PING = ['¡Aquí!', '¡Peligro!', 'Botín', 'Reagrupaos', 'Necesito ayuda', 'Necesito munición', '¡Vamos al refugio!', '¡Gracias!'];
 
 /** Gestos: lo que se lee y la animacion */

@@ -12,8 +12,8 @@ const L: [number, number, number, number, number, string, number, [number, numbe
   [-325, -256.4, PI, 20.6, 2.6, 'Helipuerto', 0, [0, 0], []]];
 /** Se reserva antes de repartir coches y basura */
 export function reservaAltos() { for (const [x, z, a] of L) occ.push([x, z, 3, 3.4, a]); }
-export function altos() { META.asc = []; META.azot = [];
-  for (const [x, z, a, y1, gap, n, u, pr, mas] of L) { const y0 = TR.at(x, z), H = y1 - y0 + 1, xf = new Xf([x, y0, z], ry(a)), yp = H; // yp: suelo de la jaula arriba, un metro por encima del tejado para pasar el antepecho
+/** Un montacargas de obra: mastil, jaula, pasarela de arriba y datos para el juego (META.asc) */
+export function montacargas(x: number, z: number, a: number, y1: number, gap: number, n: string, y0 = TR.at(x, z)) { META.asc ??= []; const H = y1 - y0 + 1, xf = new Xf([x, y0, z], ry(a)), yp = H; // yp: suelo de la jaula arriba, un metro por encima del tejado para pasar el antepecho
     B(xf, [.35, .02, 0], [2.3, .12, 1.7], 8, g(118));
     // mastil de celosia
     for (const dx of [1.25, 1.95]) for (const dz of [-.35, .35]) B(xf, [dx, H / 2 + 2, dz], [.05, H / 2 + 2, .05], 22, NAR, { nc: true }); { const p = xf.a([1.6, H / 2 + 2, 0]), C = ch(p[0], p[2]); box(C.far, xf, [1.6, H / 2 + 2, 0], [.22, H / 2 + 2, .22], 22, [150, 98, 30], 0); } col(xf, [1.6, H / 2 + 2, 0], [.42, H / 2 + 2, .42], 22);
@@ -27,7 +27,9 @@ export function altos() { META.asc = []; META.azot = [];
     // valla de abajo, mando y rotulo
     for (const [cx, cz, hx, hz] of [[-1.72, 0, .03, 1.5], [.4, 1.55, 2.1, .03]] as number[][]) { for (const y of [.35, .75, 1.12]) B(xf, [cx, y, cz], [Math.max(hx, .02), .025, Math.max(hz, .02)], 22, NAR, { nc: true }); col(xf, [cx, .6, cz], [hx, .6, hz], 22); } for (const [px, pz] of [[-1.72, -1.5], [-1.72, 1.55], [2.5, 1.55], [.4, 1.55]]) B(xf, [px, .65, pz], [.045, .65, .045], 22, NAR, { nc: true });
     B(xf, [-1.72, 1.35, -1.5], [.14, .24, .09], 22, [150, 40, 30], { nc: true }); const c = xf.a([1.6, 2.75, -.52]); B(xf, [1.6, 2.75, -.46], [1.15, .36, .03], 22, g(60), { nc: true }); META.carteles.push([n === 'Helipuerto' ? 'HELIPAD' : 'ROOF HOIST', +c[0].toFixed(2), +c[1].toFixed(2), +c[2].toFixed(2), +(a + PI).toFixed(3), 2.2, .62, '#d8a020', '#1c1a16']);
-    if (!META.poi.some((p: any[]) => p[0] === n)) META.poi.push([n, +x.toFixed(0), +z.toFixed(0), 'edificio']); META.asc.push([+x.toFixed(2), +(y0 + .14).toFixed(2), +z.toFixed(2), +(y0 + yp).toFixed(2), +a.toFixed(3), n]); META.ents.push(['luzr', ...xf.a([0, 3.4, -.2]).map(v => +v.toFixed(2)), 1]); META.ents.push(['baliza', ...xf.a([1.6, H + 4.7, 0]).map(v => +v.toFixed(1))]);
+    if (!META.poi.some((p: any[]) => p[0] === n)) META.poi.push([n, +x.toFixed(0), +z.toFixed(0), 'edificio']); META.asc.push([+x.toFixed(2), +(y0 + .14).toFixed(2), +z.toFixed(2), +(y0 + yp).toFixed(2), +a.toFixed(3), n]); META.ents.push(['luzr', ...xf.a([0, 3.4, -.2]).map(v => +v.toFixed(2)), 1]); META.ents.push(['baliza', ...xf.a([1.6, H + 4.7, 0]).map(v => +v.toFixed(1))]); }
+export function altos() { META.asc = []; META.azot = [];
+  for (const [x, z, a, y1, gap, n, u, pr, mas] of L) { montacargas(x, z, a, y1, gap, n);
     if (!pr[0]) continue; // premio
     prop('old_military_crate', new Xf(), [pr[0] + 1.5, y1 + .01, pr[1] + .3], ry(.7), 1); prop('portable_searchlight', new Xf(), [pr[0] - 1.1, y1 + .01, pr[1] - .5], ry(2), 1); loot('azotea', [pr[0], y1 + .02, pr[1]], .3); META.azot.push([pr[0], y1 + .02, pr[1], u, META.asc.length - 1]); for (const [mx, mz] of mas) loot('armas', [mx, y1 + .02, mz], .5); META.ents.push(['luz', pr[0], y1 + 1.8, pr[1], 1]); }
   // helipuerto

@@ -4,6 +4,8 @@ export interface Tiro { id: string; a: V3; b: V3; n: string }
 export const TIROS: Tiro[] = [
   { id: 't0', a: [31, 46.55, -251], b: [-36.19, .24, -339.63], n: 'Torre Prado' }, { id: 't1', a: [58, 28, -218], b: [-8.91, .31, -129.29], n: 'Centro financiero' }, { id: 't2', a: [-140, 19.54, 270.83], b: [-28.61, .34, 263.13], n: 'Bloque Vencido' },
   { id: 't3', a: [289, 14.9, -98], b: [180.6, .26, -72.24], n: 'Puerto' }, { id: 't4', a: [-272, 13.84, -275], b: [-173.01, .45, -229.63], n: 'Hospital' }, { id: 't5', a: [-74, 13.84, 124], b: [-183.81, .19, 132.93], n: 'Barrio residencial' }];
+/** Las del mapa en el que se juega (la isla trae las suyas en los datos del mapa) */
+export const tiros = (meta: any): Tiro[] => meta?.tiros ?? TIROS;
 export const TIRO_REF: Tiro = { id: 'tr', a: [-248, 8.29, 142.58], b: [-246.82, .34, 70.22], n: 'Refugio' };
 export const ALTO = 2.42; export const VEL = 12.2;
 export const largo = (t: Tiro) => Math.hypot(t.b[0] - t.a[0], t.b[1] - t.a[1], t.b[2] - t.a[2]); export const giro = (t: Tiro) => Math.atan2(t.b[0] - t.a[0], t.b[2] - t.a[2]);

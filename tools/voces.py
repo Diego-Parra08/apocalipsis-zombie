@@ -43,3 +43,8 @@ if not SOLO or 'saq' in SOLO:
         for k, t in G.items():
             a = M[m].generate(t, sid=sp, speed=vel); w = f'/tmp/v_{n}_{k}.wav'; sf.write(w, a.samples, a.sample_rate)
             subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', w, '-af', f'asetrate={int(a.sample_rate * tono)},aresample=24000,atempo={1 / tono:.4f},silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,highpass=f=150,acrusher=level_in=1:level_out=1:bits=12:mode=log:aa=1,acompressor=threshold=-20dB:ratio=4:attack=5:release=80,loudnorm=I=-15:TP=-1.5', '-ac', '1', '-b:a', '48k', f'{OUT}/{n}/{k}.mp3'], check=True)
+# El Capitan, en la escena del abordaje. Con «cap» detras de la carpeta solo hace estas
+if not SOLO or 'cap' in SOLO:
+    os.makedirs(f'{OUT}/cap', exist_ok=True)
+    for k, t, m, tono in (('c1', '¡Al abordaje!', 's', .86), ('c2', 'Las mochilas. Todas.', 's', .8), ('c3', 'Dejadlos. El mar hará el resto.', 's', .8), ('c0', '¿Qué es ese ruido?', 'd', .97)):
+        a = M[m].generate(t, sid=0, speed=.92); w = f'/tmp/v_cap_{k}.wav'; sf.write(w, a.samples, a.sample_rate); subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', w, '-af', f'asetrate={int(a.sample_rate * tono)},aresample=24000,atempo={1 / tono:.4f},silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,highpass=f=80,acompressor=threshold=-20dB:ratio=4:attack=5:release=80,loudnorm=I=-15:TP=-1.5', '-ac', '1', '-b:a', '48k', f'{OUT}/cap/{k}.mp3'], check=True)

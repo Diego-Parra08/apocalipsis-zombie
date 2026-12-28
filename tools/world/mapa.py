@@ -1,7 +1,7 @@
 # Dibuja el mapa de la ciudad visto desde arriba (public/w/mapa.webp, 1600x1600, norte arriba)
 import numpy as np, cv2, math
 S=1600; K=2
-gm=np.fromfile('/tmp/a/gm.raw',np.uint8).reshape(800,800,4); b=open('public/w/ter.bin','rb').read(); h=np.frombuffer(b[:801*801*2],np.int16).reshape(801,801).astype(np.float32)/200
+gm=np.fromfile('public/w/gm.raw',np.uint8).reshape(800,800,4); b=open('public/w/ter.bin','rb').read(); h=np.frombuffer(b[:801*801*2],np.int16).reshape(801,801).astype(np.float32)/200
 hh=cv2.resize(h[:800,:800],(S,S),interpolation=cv2.INTER_CUBIC); g=cv2.resize(gm,(S,S),interpolation=cv2.INTER_LINEAR).astype(np.float32)/255
 asf=np.array([88,84,80.]); ace=np.array([134,126,112.]); are=np.array([178,154,116.]); hie=np.array([92,104,58.])
 c=asf*(1-g[...,:1])+ace*g[...,:1]; c=c*(1-g[...,1:2]*.75)+are*g[...,1:2]*.75; c=c*(1-g[...,2:3]*.7)+hie*g[...,2:3]*.7
