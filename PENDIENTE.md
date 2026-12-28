@@ -25,7 +25,9 @@ Cosas que no se han podido hacer o comprobar sin Diego.
 - **Último en pie con amigos de verdad.** Probado con 8 jugadores simulados y 2 del ordenador, con retraso de red. Falta ver si el daño, la zona y los tiempos gustan jugando de verdad.
 - **Contrarreloj con amigos de verdad.** Los tiempos están calculados con jugadores automáticos que no se distraen. Si resulta muy fácil o muy difícil, se cambia en `RITMO`, en `src/shared/contra.ts`.
 - **Hambre.** Baja unos 65 puntos por día y noche. Falta ver si jugando de verdad molesta o se queda corta (`src/shared/vida.ts`).
-- **Segunda parte de la historia con amigos de verdad.** Se ha probado por trozos, con dos navegadores y con un guion que la recorre entera. Falta ver si la defensa de la máquina (90 s), el Paciente Cero y el estadio (115 s) gustan o hay que ajustarlos. Los números están en `src/shared/parte2.ts`.
+- **La isla con amigos de verdad.** Se ha probado entera con un guion, con 4 conexiones y con pulsaciones al azar. Falta ver si la defensa del laboratorio (60 s), la plataforma (115 s) y el Paciente Cero gustan o hay que ajustarlos. Los números están en `src/shared/parte2.ts`.
+- **Sonidos de la isla.** Las olas, la cascada, la selva, el chapoteo y la tos están hechos por ordenador y nadie los ha oído todavía. Si alguno suena raro, se cambia en `tools/sonidos_isla.py`.
+- **Velocidad en la isla.** La selva pide hasta un 45 % más de dibujo que la zona más cargada de la ciudad. En un ordenador flojo el ajuste automático baja la calidad, pero falta medirlo en uno de verdad.
 - **Tiempo para salvar la mochila.** 40, 35 o 30 segundos según la dificultad (`AGUANTA`, en `src/shared/cuerpos.ts`). Si resulta corto o largo, se cambia ahí.
 - **Escondite con amigos de verdad.** Probado con 4 conexiones y con jugadores del ordenador. Falta ver si 25 segundos para esconderse y 2 para volver a golpear son buenos (`src/shared/escon.ts`).
 - **Saqueadores.** Falta ver jugando si salen demasiado o si aciertan demasiado. La puntería está en `dispara` y el tiempo entre patrullas en `tick`, en `src/shared/saq.ts`.

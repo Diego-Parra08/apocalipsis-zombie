@@ -130,7 +130,7 @@ Diego no estaba delante mientras se hacía el juego, así que aquí queda cada e
 - **Trueque.** Cada superviviente ofrece tres tratos al día, distintos y con existencias limitadas para todo el grupo. Se paga también con lo del almacén.
 - **Platos.** Seis, uno por cada mezcla de dos ingredientes, para que se aprendan solos. Solo cuenta la ventaja del último que se come. Los «platos calientes» de partidas viejas siguen valiendo.
 - **Pesca en barca.** El peso depende de la distancia a la orilla. A partir de 8 kilos hay que tirar varias veces, siempre con el mismo gesto. La barca tiene que estar parada, y se pesca con el botón del poder, que dentro de un vehículo no se usaba.
-- **Segunda parte.** Seis pasos seguidos, en sitios de la ciudad que en la primera parte eran opcionales: cárcel, estadio, feria, iglesia, colegio y faro. Se puede empezar por ella; en ese caso se sale con una pistola y algo de material.
+- **Segunda parte.** Seis pasos seguidos. Al principio era en la ciudad; desde el 28 de diciembre es en una isla (más abajo).
 - **Lo que se repite si caéis.** La defensa de la máquina y la batalla del estadio empiezan de nuevo. Lo demás se conserva.
 - **La doctora.** No puede morir: solo te sigue. Perder una escolta larga por un despiste no era divertido. Tiene voz; por la radio suena filtrada.
 - **Paciente Cero.** Salta (con aviso rojo en el suelo), da zarpazos y grita para llamar a otros. El helicóptero no baja mientras siga vivo.
@@ -153,3 +153,17 @@ Diego no estaba delante mientras se hacía el juego, así que aquí queda cada e
 - **Saqueadores.** Disparan peor que un zombie muerde: hay tiempo para cubrirse. Desde el primer día completo salen patrullas cada 5 o 7 minutos, solo de día. Una de cada tres va a robar al almacén, y avisa. Si caen, devuelven lo robado.
 - **Voces de los saqueadores.** Hechas con el mismo programa que las demás.
 
+## 28 de diciembre: la isla
+
+- **Otro mapa.** Mide lo mismo que la ciudad, 800 por 800 metros. Solo se descarga al llegar (unos 8 MB) y la escena del barco tapa la espera.
+- **El abordaje.** Dura unos 34 segundos y se puede saltar. Salen los personajes de verdad de cada jugador, con su ropa. Mientras la ves, nada te puede hacer daño; jugando solo, la partida se para.
+- **Se pierde todo.** Las armas y la mochila se las quedan los saqueadores, y se recuperan en su poblado. El nivel, las ventajas y las obras del refugio se conservan. Se empieza con los puños, y por la playa hay cajas con lo básico.
+- **La playa es tranquila.** Hasta que te alejas 75 metros casi no aparecen zombies, para que dé tiempo a entender qué ha pasado.
+- **El refugio.** Es un ferry varado, con las mismas mesas, almacén, radio y patio que el de la ciudad. Así no hay que aprender nada nuevo.
+- **Marea.** De día, el mar está 2 metros más bajo. Al anochecer sube, tapa las pasarelas bajas y los zombies salen del agua. Las altas y las tirolinas siguen sirviendo.
+- **Nadar.** No se puede disparar en el agua. Se sale por la arena o por una rampa. Bajo el agua sin aire se aguantan 5 segundos.
+- **El borde.** Arrecife con olas, barcos hundidos y minas. Más allá, una corriente empuja hacia la bahía, también a las lanchas. Nunca es una pared invisible.
+- **Encargos e historia de cada personaje.** Son solo de la ciudad, porque sus sitios están allí. En la isla, los rescatados siguen trabajando y cambiando cosas.
+- **Partidas viejas de la segunda parte.** Pasan solas a la isla, al principio del primer paso.
+- **Barcos.** Chapa pintada con chorretones de óxido, dibujada por el propio juego, sin texturas nuevas que descargar.
+- **Sonidos del mar, la cascada, la selva y la tos.** Hechos con `tools/sonidos_isla.py` a partir de ruido filtrado, sin grabaciones de nadie.

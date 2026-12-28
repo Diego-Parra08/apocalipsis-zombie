@@ -166,6 +166,19 @@ La calidad «Auto» elige sola y baja la resolución si hace falta.
 | Saqueadores | Hecha | Campamento, patrullas, 24 robos seguidos y pantalla |
 | Las pruebas de antes siguen bien | Sí | Historia entera, segunda parte, 10 conexiones (7,3 KB/s), coche, «Último en pie», «Contrarreloj», combate, heridas y menús |
 
+## 28 de diciembre: la isla (segunda parte)
+
+| Petición | Estado | Cómo se comprobó |
+| --- | --- | --- |
+| Otro mapa: isla con selva y ciudad de barcos varados | Hecha | Todos los sitios y las 224 cajas se alcanzan andando; recorrido en pantalla de día y de noche |
+| Escena del abordaje, que se puede saltar | Hecha | Vista por partes en pantalla, desde la ciudad y empezando por la isla |
+| Perder todo y recuperar la mochila en el poblado | Hecha | Simulación, solo y con 4 conexiones |
+| Seis capítulos hasta el helicóptero | Hecha | Guion de principio a fin |
+| Marea, nadar, inundación del barco hospital | Hecha | Simulación y pantalla |
+| Bordes con cosas que se ven | Hecha | Arrecife, pecios, minas, acantilados y corriente |
+| La ciudad sigue igual | Sí | Al generarla de nuevo sale idéntica, archivo por archivo |
+| Datos y memoria | Sí | 2 KB/s por jugador en la playa, 6,9 KB/s con 10 jugadores en la ciudad; servidor con los dos mapas: 175 MB |
+
 ## Si se retoma el trabajo
 
 1. `npm install`, `npm run restaurar` y `npm run dev`.

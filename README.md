@@ -1,6 +1,6 @@
 # Apocalipsis Zombie
 
-Juego 3D cooperativo de supervivencia zombie en una ciudad en ruinas. Solo o con hasta 9 amigos.
+Juego 3D cooperativo de supervivencia zombie en una ciudad en ruinas y en una isla de barcos varados. Solo o con hasta 9 amigos.
 
 - **Jugar en el navegador:** <https://apocalipsis-zombie-f9g5.onrender.com>
 - **Descargar para Windows:** [Apocalipsis-Zombie-Instalador.exe](https://github.com/Diego-Parra08/apocalipsis-zombie/releases/latest/download/Apocalipsis-Zombie-Instalador.exe)
@@ -21,14 +21,16 @@ El servidor es gratuito y se duerme cuando nadie juega. Si tarda en abrir la pri
 | ![Contrarreloj](capturas/contrarreloj.jpg) | ![Ciervos](capturas/ciervos.jpg) |
 | ![Pesca](capturas/pesca.jpg) | ![Huerto](capturas/huerto.jpg) |
 | ![Cocinar](capturas/cocina.jpg) | ![Cambiar cosas con un superviviente](capturas/trueque.jpg) |
-| ![Pescar en barca](capturas/barca.jpg) | ![El helicóptero de la segunda parte](capturas/helicoptero.jpg) |
+| ![Pescar en barca](capturas/barca.jpg) | ![El abordaje](capturas/abordaje.jpg) |
+| ![La isla: poblado de los saqueadores](capturas/isla-poblado.jpg) | ![La isla: cascada y cueva](capturas/isla-cascada.jpg) |
+| ![La isla: crucero varado](capturas/isla-crucero.jpg) | ![La isla: el helicóptero del final](capturas/helicoptero.jpg) |
 
 ## Cómo se juega
 
 De día saqueas edificios y haces misiones. De noche defiendes el refugio. Hay cinco modos:
 
 - **Historia: escapar de la ciudad.** Repara la antena de la torre inclinada, trae medicinas del hospital, enciende el generador del metro y reúne gasolina en el puerto. Luego llama a la lancha y aguanta la última noche.
-- **Historia, segunda parte: la cura.** Rescata a la doctora Soler de la cárcel, consigue tres muestras, haz la vacuna en el colegio, enciende el faro y aguanta en el estadio hasta que llegue el helicóptero. Se sigue desde el final de la primera, con todo lo que llevabas, o se elige en la sala.
+- **Historia, segunda parte: la isla.** Otro mapa. La lancha que sale de la ciudad es asaltada en alta mar y despiertas en una playa sin nada. Hay selva, una cueva detrás de una cascada, un monte y siete barcos varados unidos por pasarelas. Saca a la doctora Soler del poblado de los saqueadores, recupera tu mochila, consigue tres muestras, haz la vacuna mientras se hunde el barco hospital, enciende la antena y aguanta en la plataforma petrolífera hasta que llegue el helicóptero. De noche sube la marea, tapa las pasarelas bajas y los zombies salen del agua. Se sigue desde el final de la primera parte, o se elige en la sala.
 - **Supervivencia: refugio sin fin.** Noches cada vez más duras hasta que caigáis. Se guarda el récord.
 - **Último en pie.** Todos contra todos, dos equipos o parejas, con zombies por medio y un gas que se cierra. Gana quien queda en pie. Cada uno elige en el mapa dónde empieza. Se puede jugar con amigos, contra el ordenador o mezclado, a una partida o al mejor de 3 o de 5.
 - **Contrarreloj.** Hay que cruzar la ciudad, del estadio al muelle, antes de que las bombas lo alcancen todo. Casi todo a pie: quedan cinco vehículos con gasolina para unos 150 metros. Solo o en grupo.
@@ -44,6 +46,7 @@ Para jugar con amigos: «Jugar con amigos», crea una sala y comparte el enlace 
 | --- | --- | --- |
 | Moverse y mirar | WASD y ratón | Pulgar izquierdo y derecho |
 | Correr | Mayús | Empujar la palanca más allá del borde |
+| Nadar | Igual que andar, y Mayús para ir más deprisa | La palanca |
 | Saltar, agacharse, rodar | Espacio, C, X | «Saltar»: un toque, deslizar hacia abajo, dos toques |
 | Pasar por encima o trepar | Espacio junto al obstáculo | «Saltar» junto al obstáculo |
 | Manual | J, o la pestaña del inventario | Tocar la misión, arriba a la izquierda |
@@ -116,7 +119,7 @@ Abre <http://localhost:8080>. No hace falta instalar nada más: la carpeta `depl
 
 ```bash
 npm install
-npm run restaurar   # descomprime la ciudad en public/w
+npm run restaurar   # descomprime la ciudad (public/w) y la isla (public/i)
 npm run dev         # juego en http://localhost:5173 (en solitario)
 npm run build       # vuelve a preparar deploy/
 ```
@@ -127,7 +130,7 @@ npm run build       # vuelve a preparar deploy/
 | `src/shared` | Reglas del juego, zombies, choques y datos de armas y personajes |
 | `src/client` | Gráficos, sonido, controles, menús y voz |
 | `src/server` | Servidor de salas |
-| `tools/world` | Generador de la ciudad |
+| `tools/world` | Generador de los dos mapas (`bash tools/world/build.sh`) |
 | `tools/test` | Pruebas automáticas |
 | `deploy` | Lo que se publica |
 
@@ -143,7 +146,8 @@ Si algún día hay que crear el servicio desde cero: *New → Web Service → Pu
 | Prueba | Orden |
 | --- | --- |
 | Historia completa con jugador automático | `npm run prueba:historia` |
-| Segunda parte de la historia, muerte y mochilas, comida y trueque | `tools/test/parte2.ts`, `cuerpos.ts` y `vida.ts` |
+| La isla de principio a fin, muerte y mochilas, comida y trueque | `tools/test/parte2.ts`, `cuerpos.ts` y `vida.ts` |
+| La isla con 4 jugadores en el servidor | `node tools/test/isla-multi.mjs` |
 | 10 noches de supervivencia | `npm run prueba:noches` |
 | Coche con pasajeros en cooperativo | `node tools/test/coche-multi.mjs` |
 | Descarga y juego sin conexión | `node tools/test/descarga.mjs` |
