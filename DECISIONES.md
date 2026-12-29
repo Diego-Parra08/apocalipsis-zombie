@@ -59,6 +59,8 @@ Diego no estaba delante mientras se hacía el juego, así que aquí queda cada e
 - **Retos.** Siempre hay dos. Dan material y, cada tres, 5 de vida máxima (25 como mucho).
 - **Fluidez.** Cada píxel se calculaba entre dos y tres veces; ahora casi siempre una. La resolución interna baja sola si la tarjeta gráfica no llega a 60 fotogramas por segundo, y un filtro devuelve la nitidez. En Ajustes se puede desactivar. En Baja y Media el filtro es ligero, porque el de más calidad (FSR) costaba 4 ms en la gráfica de Diego.
 - **Nitidez en móviles.** La resolución automática del móvil va aparte (`src/client/gfx/nitidez.ts`). Solo mira los fotogramas por segundo, baja si va mal varios segundos seguidos, no pasa de 384 líneas (320 si va a tirones) y vuelve a subir en cuanto hay margen. Antes podía quedarse en 238 líneas, borroso, aunque sobraran fotogramas, y ese valor se guardaba para la siguiente partida.
+- **Marcas del mapa.** Una por persona y sin límite de tiempo. Se quita al llegar (si antes se estuvo lejos), al marcar otro sitio o al volver a pulsarla. Si alguien se desconecta, su marca se esconde y vuelve con él. En Último en pie los rivales ya no ven tus marcas.
+- **Nombre obligatorio.** Para crear o entrar en una sala hay que escribir un nombre; en solitario no se pide.
 - **Memoria.** Los móviles usan texturas de objetos más pequeñas, para que el navegador no cierre la página.
 
 ## Segunda tanda del 26 de diciembre
