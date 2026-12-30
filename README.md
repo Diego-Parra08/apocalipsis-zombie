@@ -38,7 +38,7 @@ De día saqueas edificios y haces misiones. De noche defiendes el refugio. Hay c
 
 La historia tiene cuatro finales, según si te vas o te quedas y a cuánta gente has salvado.
 
-Arriba a la izquierda pone qué hacer en cada momento. En el manual (tecla J) están todos los pasos, lo que ya has hecho y cómo funciona cada cosa; «Llévame» enciende unas flechas en el suelo hasta el sitio. Hay 2900 puertas que se abren, se cierran y se atrancan, tirolinas entre azoteas, accesorios para las armas, un perro que te acompaña, noches especiales y un jefe distinto cada cinco noches. Hay hambre: se come de lo que encuentras, cazas, pescas o plantas, y en la hoguera del refugio se cocina: seis platos, cada uno con su ventaja. Los supervivientes rescatados cambian unas cosas por otras. Si mueres, los zombies van a comerse tu cuerpo y hay unos 35 segundos para salvar la mochila; sale en el mapa de todos. El tablón del refugio guarda las fotos y los récords del grupo. En la ciudad hay nueve lugares con premio, cinco supervivientes que rescatar y suministros que caen de un avión.
+Arriba a la izquierda pone qué hacer en cada momento. En el manual (tecla J) están todos los pasos, lo que ya has hecho y cómo funciona cada cosa; «Llévame» enciende unas flechas en el suelo hasta el sitio. Hay 2900 puertas que se abren, se cierran y se atrancan, tirolinas entre azoteas, accesorios para las armas, un perro que te acompaña, noches especiales y un jefe distinto cada cinco noches. Con armas de filo se cortan brazos y piernas a los zombies. Los coches se mejoran en el taller o en el garaje del refugio: blindaje, motor, depósito, pala con pinchos, rejas, ruedas y focos. Hay hambre: se come de lo que encuentras, cazas, pescas o plantas, y en la hoguera del refugio se cocina: seis platos, cada uno con su ventaja. Los supervivientes rescatados cambian unas cosas por otras. Si mueres, los zombies van a comerse tu cuerpo y hay unos 35 segundos para salvar la mochila; sale en el mapa de todos. El tablón del refugio guarda las fotos y los récords del grupo. En la ciudad hay nueve lugares con premio, cinco supervivientes que rescatar y suministros que caen de un avión.
 
 Para jugar con amigos: «Jugar con amigos», crea una sala y comparte el enlace o el código de 4 letras.
 
@@ -93,7 +93,7 @@ El botiquín cura casi todo, menos una mordedura.
 ### Progreso
 
 - La partida se guarda sola cada 20 segundos y al salir. Hay tres huecos.
-- Lo que haces da experiencia. Cada nivel da puntos para ventajas que valen en todas tus partidas: más vida, más sitio en la mochila, fabricar más barato… La ropa no depende del nivel: en la sala, «Ropa y mochila» tiene siete conjuntos por personaje, gorras, gafas, pañuelos y cuatro mochilas, todo disponible desde el principio.
+- Lo que haces da experiencia. Cada nivel da puntos para ventajas que valen en todas tus partidas: más vida, más sitio en la mochila, fabricar más barato… La ropa no depende del nivel: en la sala, «Ropa y mochila» tiene siete conjuntos por personaje, gorras, gafas, pañuelos y nueve cosas para la espalda (mochilas, katana, escudo…), todo disponible desde el principio. También se cambia en el armario del refugio, sin salir de la partida.
 - Hay 38 logros y una pantalla de estadísticas.
 - El progreso está en cada dispositivo. Para llevarlo a otro: Partidas, «Guardar copia», y en el otro «Cargar copia».
 
@@ -146,6 +146,7 @@ Si algún día hay que crear el servicio desde cero: *New → Web Service → Pu
 | Prueba | Orden |
 | --- | --- |
 | Historia completa con jugador automático | `npm run prueba:historia` |
+| Cortar a los zombies, armario del refugio y mejoras del coche | `tools/test/cortes.ts` y `armario-multi.mjs` |
 | La isla de principio a fin, muerte y mochilas, comida y trueque | `tools/test/parte2.ts`, `cuerpos.ts` y `vida.ts` |
 | La isla con 4 jugadores en el servidor | `node tools/test/isla-multi.mjs` |
 | 10 noches de supervivencia | `npm run prueba:noches` |

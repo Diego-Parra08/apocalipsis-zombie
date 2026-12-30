@@ -194,3 +194,17 @@ Diego no estaba delante mientras se hacía el juego, así que aquí queda cada e
 - **Leo.** Se llamaba Leo pero salía con el cuerpo de Alba. Ahora tiene cuerpo de hombre.
 - **De pie.** Las piernas van menos abiertas cuando el personaje está quieto.
 - **Texto de girar el personaje.** Quitado de la sala. Se sigue pudiendo girar arrastrando.
+
+## 30 de diciembre: espalda, zombies con ropa, cortes, armario y coches
+
+- **Fuera el extintor, la guitarra y el peluche.** En su lugar: hacha y cuerda, escudo antidisturbios y radio militar. Se quedan la katana y la señal de stop, hechas de nuevo y con su correa cruzada por el pecho.
+- **Señal de stop.** Por detrás parpadeaba porque tenía dos caras en el mismo sitio. Ahora la parte de atrás es chapa gris, con dos barras y tornillos.
+- **Carcaj.** No se elige: sale solo al usar el arco. Si la espalda está libre va ahí, y si no, en la cadera.
+- **Ojos.** Los dibuja el juego: blanco, iris del color de cada personaje, pupila y brillo. Antes tenían una sombra pintada encima.
+- **Zombies con ropa variada.** Cada uno sale con colores distintos en la camisa y el pantalón, sin modelos nuevos ni más piezas que dibujar.
+- **Cortar.** Solo con cuchillo, machete, hacha o espada, y solo a los caminantes y los corredores. Sin un brazo pegan más flojo. Sin una pierna se arrastran despacio, no trepan y no entran por las ventanas.
+- **Puertas.** Un toque, aunque sea lento, siempre abre o cierra. Atrancar es mantener 1,2 segundos, y el aviso de mantener no sale hasta pasado un momento. Si estás mirando la puerta, va antes que lo que haya detrás.
+- **Armario del refugio.** Está al lado de la puerta grande, en la ciudad y en el ferry. Es la misma ropa que en la sala, y los demás ven el cambio al momento. El poder no se cambia ahí.
+- **Coches.** El blindaje, el motor y el depósito ya existían. Se han añadido la pala con pinchos, las rejas, las ruedas de campo y los focos, con tres niveles cada uno, y se ven en el coche. Se ponen en el taller de la ciudad o en el garaje del refugio. Las motos solo llevan ruedas, motor y depósito.
+- **Versión del juego en grupo.** Sube a la 7. Quien tenga abierta la página vieja recibe el aviso de cerrarla y abrirla otra vez.
+- **Botón de actualizar en el móvil y en la web.** Al abrir el juego, y al volver a él, se compara lo que se está usando con lo último que hay en el servidor. Si no coincide, sale «Hay una versión nueva» con un botón, igual que en el programa de Windows. Si el juego está descargado, dice cuántos MB va a bajar. Solo sale en la portada, nunca en mitad de una partida.

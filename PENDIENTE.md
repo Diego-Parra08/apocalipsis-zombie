@@ -35,3 +35,5 @@ Cosas que no se han podido hacer o comprobar sin Diego.
 - **Escondite con amigos de verdad.** Probado con 4 conexiones y con jugadores del ordenador. Falta ver si 25 segundos para esconderse y 2 para volver a golpear son buenos (`src/shared/escon.ts`).
 - **Saqueadores.** Falta ver jugando si salen demasiado o si aciertan demasiado. La puntería está en `dispara` y el tiempo entre patrullas en `tick`, en `src/shared/saq.ts`.
 - **Ropa y mochilas en móviles de verdad.** Medido en el ordenador: preparar una mochila tarda unas centésimas la primera vez. Falta ver si se nota en un móvil flojo al entrar alguien nuevo.
+- **Cortes y mejoras del coche con amigos.** Falta ver jugando si se cortan demasiados brazos y piernas (`FILO`, en `src/shared/sim.ts`) y si la pala con pinchos hace el coche demasiado fuerte (`UPG`, en `src/shared/veh.ts`).
+- **Puertas en el móvil.** Un toque de hasta casi un segundo abre la puerta en las 2904 del mapa. Falta confirmarlo con un dedo de verdad.

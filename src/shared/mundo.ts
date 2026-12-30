@@ -1,5 +1,5 @@
 // Lo que pasa en la ciudad por su cuenta: suministros en paracaidas, supervivientes que rescatar, hordas de paso y los lugares con premio
-import { P2 } from './parte2'; import type { Sim, Pl, Zo } from './sim'; import { W, Z, DAY, NIGHT, isNight, zoneOf, CHARS, UNI } from './defs'; import { UPG } from './veh'; import { GAR } from './refugio2';
+import { P2 } from './parte2'; import type { Sim, Pl, Zo } from './sim'; import { W, Z, DAY, NIGHT, isNight, zoneOf, CHARS, UNI } from './defs'; import { UPG, cabeUpg } from './veh'; import { GAR } from './refugio2';
 const hyp = Math.hypot;
 export interface Sup { /** ropa */ lk?: number[];  n: string; ch: string; of: string; pre: string; fr: string }
 /** Supervivientes: cada uno ayuda en el refugio de una manera */
@@ -30,7 +30,7 @@ export class Mundo {
   /** Taller: chapa, motor, deposito, arreglo y color */
   mejora(p: Pl, m: any) { const s = this.s, T = s.meta.taller, c = s.vs.get(m.i | 0); if (!T || !c || c.dead || c.burn > 0 || !((hyp(c.x - T[0], c.z - T[2]) < 13 && s.near(p, T, 14)) || (s.plus.tiene('garaje') && hyp(c.x - GAR.x, c.z - GAR.z) < 7 && hyp(p.x - GAR.x, p.z - GAR.z) < 10))) return; const no = (t: string) => s.out(p.id, { t: 'no', m: t }), ok = (t: string) => { c.d = true; s.ev.push(['snd', 'martillo', c.x, c.y, c.z]); no(t); s.out(p.id, { t: 'taller' }); };
     if (m.q === 'color') { c.tint = (c.tint + 1) % 6; ok('Pintura nueva'); return; } const F = s.spec(c); if (m.q === 'arregla') { if (c.hp >= F.hp) { no('El coche ya está bien'); return; } const k = { metal: 10, piezas: 3 }; if (!s.can(p, k, s.kcost(p))) { no('Hacen falta 10 de metal y 3 piezas'); return; } s.pay(p, k, s.kcost(p)); c.hp = F.hp; ok('Motor como nuevo'); return; }
-    const u = UPG[m.q as string]; if (!u) return; c.up ??= [0, 0, 0]; const L = c.up[u.i]; if (L >= 3) { no('Ya está al máximo'); return; } const k = u.cost[L]; if (!s.can(p, k, s.kcost(p))) { no('Te faltan materiales'); return; } s.pay(p, k, s.kcost(p)); const h = c.hp / F.hp; c.up[u.i]++; c.hp = Math.round(h * s.spec(c).hp); ok(`${u.n}: nivel ${c.up[u.i]}`); }
+    const u = UPG[m.q as string]; if (!u || !cabeUpg(c.k, m.q)) return; c.up = Array.from({ length: 7 }, (_, i) => c.up?.[i] ?? 0); const L = c.up[u.i]; if (L >= 3) { no('Ya está al máximo'); return; } const k = u.cost[L]; if (!s.can(p, k, s.kcost(p))) { no('Te faltan materiales'); return; } s.pay(p, k, s.kcost(p)); const h = c.hp / F.hp; c.up[u.i]++; c.hp = Math.round(h * s.spec(c).hp); ok(`${u.n}: nivel ${c.up[u.i]}`); }
   /** Premios que solo salen en su sitio. Devuelve false si el botin es de los corrientes */
   botin(p: Pl, k: string, L: any[], g: (it: string, a: number, b?: number, pr?: number) => void, arma: (pool: string[], pr: number) => void): boolean { switch (k) {
     case 'playa': g('venda', 1, 2); g('comida', 1); g('madera', 3, 6); arma(['tuberia', 'cuchillo', 'palanca'], 1); return true;

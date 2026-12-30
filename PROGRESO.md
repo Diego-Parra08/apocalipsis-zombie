@@ -182,6 +182,20 @@ La calidad «Auto» elige sola y baja la resolución si hace falta.
 | La ciudad sigue igual | Sí | Al generarla de nuevo sale idéntica, archivo por archivo |
 | Datos y memoria | Sí | 2 KB/s por jugador en la playa, 6,9 KB/s con 10 jugadores en la ciudad; servidor con los dos mapas: 175 MB |
 
+## 30 de diciembre: espalda, zombies, armario y coches
+
+| Petición | Estado | Cómo se comprobó |
+| --- | --- | --- |
+| Señal de stop bien por detrás y katana sujeta | Hecha | Vistas de cerca en pantalla |
+| Hacha y cuerda, escudo, radio y carcaj automático | Hecha | De cerca en pantalla |
+| Ojos | Hecha | Los 10 personajes de cerca |
+| Zombies con ropa variada | Hecha | Calidad alta y baja |
+| Cortar brazos y piernas | Hecha | `tools/test/cortes.ts` y pantalla |
+| Armario en el refugio | Hecha | Ordenador, 667×375 y dos jugadores (`tools/test/armario-multi.mjs`) |
+| Pala, rejas, ruedas y focos para el coche | Hecha | `tools/test/cortes.ts` y tres coches en pantalla |
+| Botón de actualizar en el móvil | Hecha | `tools/test/actualiza.mjs`, en tamaño de móvil |
+| Puertas con un toque | Hecha | Las 2904 puertas, con toques de 80, 400 y 900 ms |
+
 ## Si se retoma el trabajo
 
 1. `npm install`, `npm run restaurar` y `npm run dev`.
