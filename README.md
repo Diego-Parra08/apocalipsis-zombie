@@ -93,7 +93,7 @@ El botiquín cura casi todo, menos una mordedura.
 ### Progreso
 
 - La partida se guarda sola cada 20 segundos y al salir. Hay tres huecos.
-- Lo que haces da experiencia. Cada nivel da puntos para ventajas que valen en todas tus partidas: más vida, más sitio en la mochila, fabricar más barato… También desbloquea ropa, colores y cosas para la espalda.
+- Lo que haces da experiencia. Cada nivel da puntos para ventajas que valen en todas tus partidas: más vida, más sitio en la mochila, fabricar más barato… La ropa no depende del nivel: en la sala, «Ropa y mochila» tiene siete conjuntos por personaje, gorras, gafas, pañuelos y cuatro mochilas, todo disponible desde el principio.
 - Hay 38 logros y una pantalla de estadísticas.
 - El progreso está en cada dispositivo. Para llevarlo a otro: Partidas, «Guardar copia», y en el otro «Cargar copia».
 

@@ -4,11 +4,11 @@ const hyp = Math.hypot;
 export interface Sup { /** ropa */ lk?: number[];  n: string; ch: string; of: string; pre: string; fr: string }
 /** Supervivientes: cada uno ayuda en el refugio de una manera */
 export const SUP: Sup[] = [
-  { n: 'Carmen', ch: 'medica', of: 'Enfermera', pre: 'Cura a quien descanse en el refugio.', fr: '¡Menos mal! Creía que no quedaba nadie.' },
-  { n: 'Julián', ch: 'ingeniero', of: 'Carpintero', pre: 'Repara solo las barricadas y las torretas.', fr: 'Sacadme de aquí y os arreglo lo que haga falta.' },
-  { n: 'Nora', ch: 'policia', of: 'Tiradora', pre: 'Dispara a los zombies desde la azotea por la noche.', fr: 'Dadme un rifle y una ventana.' },
-  { n: 'Paco', ch: 'repartidor', of: 'Cocinero', pre: 'Cada mañana reparte comida y vendas.', fr: 'Llevo días a base de latas. Vámonos.' },
-  { n: 'Leo', ch: 'mecanica', of: 'Radioaficionado', pre: 'Consigue el doble de envíos de suministros.', fr: 'Desde la torre oía el avión. ¡Puedo llamarlo!' }];
+  { n: 'Carmen', ch: 'medica', lk: [2, 0, 0], of: 'Enfermera', pre: 'Cura a quien descanse en el refugio.', fr: '¡Menos mal! Creía que no quedaba nadie.' },
+  { n: 'Julián', ch: 'ingeniero', lk: [5, 0, 4], of: 'Carpintero', pre: 'Repara solo las barricadas y las torretas.', fr: 'Sacadme de aquí y os arreglo lo que haga falta.' },
+  { n: 'Nora', ch: 'policia', lk: [6, 50, 0], of: 'Tiradora', pre: 'Dispara a los zombies desde la azotea por la noche.', fr: 'Dadme un rifle y una ventana.' },
+  { n: 'Paco', ch: 'repartidor', lk: [4, 0, 0], of: 'Cocinero', pre: 'Cada mañana reparte comida y vendas.', fr: 'Llevo días a base de latas. Vámonos.' },
+  { n: 'Leo', ch: 'quimico', lk: [4, 3, 3], of: 'Radioaficionado', pre: 'Consigue el doble de envíos de suministros.', fr: 'Desde la torre oía el avión. ¡Puedo llamarlo!' }];
 /** La doctora de la segunda parte: no cuenta como los otros cinco */ export const GENTE: Sup[] = [...SUP, { n: 'Elia', ch: 'medica', lk: [5, 0, 0], of: 'Doctora', pre: 'Ya puede trabajar en la vacuna.', fr: '' }];
 export interface Np { i: number; x: number; y: number; z: number; yaw: number; e: number; p: number; path: number[][] | null; pi: number; rp: number; per: number; ref: number; v: number; an: number; cd: number }
 interface Caja { id: number; x: number; y: number; z: number; t: number; op: number[]; cae: number }

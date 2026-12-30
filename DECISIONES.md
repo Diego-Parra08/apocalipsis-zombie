@@ -90,7 +90,7 @@ Diego no estaba delante mientras se hacía el juego, así que aquí queda cada e
 - **Encargos.** Cada superviviente rescatado pide algo y da un premio y una mejora para todos. Son opcionales.
 - **Pelea final.** Hay bloques para cubrirse, barriles que explotan y una grúa que suelta un contenedor encima del Coloso.
 - **Dificultad.** Fácil, Normal y Difícil. En Difícil se gana más experiencia.
-- **Ropa.** Colores, dibujos y cosas para la espalda que se consiguen al subir de nivel. No dan ventaja.
+- **Ropa.** No da ventaja. Desde el 30 de diciembre está toda disponible sin niveles.
 - **Interiores.** Los muebles nuevos son 82 piezas ligeras que se repiten, no mallas propias en cada habitación: la primera versión añadía 105 MB a la ciudad y esta, 3 MB. Se colocan dejando libres las puertas, los rellanos y el centro. Se comprueba que se sigue llegando a las mismas cajas que antes (2278 de 2327; el resto ya estaba cerrado).
 - **Pico.** Al abrir un hueco desaparecen los muebles pegados a ese trozo de pared. Ya no deja abrir donde hay otra pared justo detrás.
 - **Carteles en inglés.** Las pintadas y los letreros de la ciudad están en inglés porque Diego lo pidió. Los menús, el manual, las misiones y las notas siguen en español.
@@ -182,3 +182,15 @@ Diego no estaba delante mientras se hacía el juego, así que aquí queda cada e
 - **Al entrar se empieza de cero.** El juego recordaba el coche de la partida anterior y metía al jugador en un coche que ya no existía. Ahora cada entrada borra todo lo que quedaba de la anterior.
 - **Cortes de conexión en el coche.** Si se corta la conexión y se vuelve antes de 45 segundos, el jugador vuelve a su mismo asiento, si sigue libre.
 - **Entrar con el código a una partida empezada.** Primero se ve la sala, para elegir personaje, y se pulsa «Entrar en la partida». En «Último en pie» y «Escondite» se espera a la siguiente, porque entrar a mitad no sería justo. El código se ve en el menú del juego.
+
+## 30 de diciembre: ropa, mochilas y barco
+
+- **Conjuntos ya combinados.** Diego eligió conjuntos hechos, de estilo realista y táctico. Hay seis por personaje, además de la ropa original, que no cambia. Cada uno tiñe por separado la parte de arriba, el chaleco, el pantalón y el casco, y conserva arrugas, costuras y cuadros.
+- **Sin niveles.** Toda la ropa se puede usar desde el principio. Los niveles siguen dando ventajas.
+- **Cada personaje recuerda su ropa.** Al cambiar de personaje no se pierde lo elegido.
+- **Cuatro mochilas.** Excursión, militar, urbana y bandolera. Van a la medida de cada cuerpo, con sus correas. Son solo de aspecto.
+- **Accesorios.** Quien ya lleva casco o gorro no puede ponerse otro encima. Nadia lleva visera y solo le cabe un pañuelo al cuello.
+- **El robo.** En la lancha está la mochila de cada jugador. Los saqueadores se la llevan puesta y no se vuelve a ver hasta recuperarla en el poblado.
+- **Leo.** Se llamaba Leo pero salía con el cuerpo de Alba. Ahora tiene cuerpo de hombre.
+- **De pie.** Las piernas van menos abiertas cuando el personaje está quieto.
+- **Texto de girar el personaje.** Quitado de la sala. Se sigue pudiendo girar arrastrando.

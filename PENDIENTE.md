@@ -34,3 +34,4 @@ Cosas que no se han podido hacer o comprobar sin Diego.
 - **Entrar tarde con el código, en móviles de verdad.** Probado con conexiones simuladas en los cinco modos y con dos navegadores. Falta verlo con vuestros teléfonos.
 - **Escondite con amigos de verdad.** Probado con 4 conexiones y con jugadores del ordenador. Falta ver si 25 segundos para esconderse y 2 para volver a golpear son buenos (`src/shared/escon.ts`).
 - **Saqueadores.** Falta ver jugando si salen demasiado o si aciertan demasiado. La puntería está en `dispara` y el tiempo entre patrullas en `tick`, en `src/shared/saq.ts`.
+- **Ropa y mochilas en móviles de verdad.** Medido en el ordenador: preparar una mochila tarda unas centésimas la primera vez. Falta ver si se nota en un móvil flojo al entrar alguien nuevo.
