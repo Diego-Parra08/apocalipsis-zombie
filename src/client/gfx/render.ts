@@ -1,8 +1,8 @@
 import * as THREE from 'three'; import { U, PARS, setMode } from './shaders'; import { World } from './world';
 export type Lv = 'baja' | 'media' | 'alta' | 'ultra';
 export const QL: Record<Lv, any> = {
-  baja: { lod: 6, tex: 'l', near: 34, det: 16, prop: 34, grass: 13, aniso: 1, gseg: 4, px: .72e6, out: 2.1e6, up: 1, fsr: false, msaa: 0, sh: 1024, shR: 42, far: 1024, ao: 0, bloom: 1, rays: 0, spots: 1, pts: 2, env: 0, zl: [9, 22], shEvery: 2, dpr: 2 },
-  media: { lod: 11, tex: 'l', near: 58, det: 28, prop: 52, grass: 24, aniso: 4, gseg: 4, px: 1.5e6, out: 2.4e6, up: 1, fsr: false, msaa: 0, sh: 1536, shR: 55, far: 2048, ao: 0, bloom: 1, rays: 1, spots: 2, pts: 4, env: 1, zl: [14, 34], shEvery: 2, dpr: 2 },
+  baja: { lod: 6, tex: 'l', near: 34, det: 16, prop: 34, grass: 13, aniso: 1, gseg: 4, px: .72e6, out: 2.1e6, up: 1, fsr: false, msaa: 0, sh: 1024, shR: 42, far: 1024, ao: 0, bloom: 1, rays: 0, spots: 1, pts: 2, env: 0, zl: [9, 22], shEvery: 1, dpr: 2 },
+  media: { lod: 11, tex: 'l', near: 58, det: 28, prop: 52, grass: 24, aniso: 4, gseg: 4, px: 1.5e6, out: 2.4e6, up: 1, fsr: false, msaa: 0, sh: 1536, shR: 55, far: 2048, ao: 0, bloom: 1, rays: 1, spots: 2, pts: 4, env: 1, zl: [14, 34], shEvery: 1, dpr: 2 },
   alta: { lod: 24, tex: 'h', near: 110, det: 62, prop: 85, grass: 40, aniso: 8, gseg: 2, px: 2.4e6, out: 3.7e6, up: 1, fsr: true, msaa: 4, sh: 2048, shR: 70, far: 2048, ao: 1, bloom: 1, rays: 1, spots: 3, pts: 6, env: 1, zl: [22, 50], shEvery: 1, dpr: 2 },
   ultra: { lod: 42, tex: 'h', near: 175, det: 105, prop: 125, grass: 60, aniso: 16, gseg: 2, px: 4.6e6, out: 8.3e6, up: 1, fsr: true, msaa: 4, sh: 4096, shR: 95, far: 2048, ao: 2, bloom: 1, rays: 1, spots: 4, pts: 8, env: 1, zl: [34, 80], shEvery: 1, dpr: 2 },
 };

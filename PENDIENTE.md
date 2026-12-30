@@ -6,7 +6,8 @@ Cosas que no se han podido hacer o comprobar sin Diego.
 
 - **Voz con micrófonos y altavoces de verdad.** La conexión, el volumen según la distancia, las paredes, los silencios y la reconexión se probaron con 8 navegadores y micrófonos simulados. Falta comprobar el eco y el ruido con cascos y altavoces reales, y en redes móviles.
 - **Móviles reales.** Los controles táctiles se probaron con toques simulados a tamaño de móvil en Chrome. No se ha podido probar en un iPhone con Safari ni medir la velocidad en un Android.
-- **Nitidez en el móvil que se veía borroso.** Corregida y probada con móviles simulados (`tools/test/nitidez.ts`). Falta confirmarlo en ese móvil: «Mostrar FPS» debe marcar una segunda cifra de 384 o más.
+- **Sonido a trompicones en un Redmi Note 10 Pro.** Se han quitado las causas más probables, pero no se ha podido oír en ese móvil. Si sigue, probar sin micrófono para saber si es la voz.
+- **Coche en móviles reales.** Medido con simulaciones y con dos navegadores (`pasajero.ts`, `pasajero.mjs`). Falta la impresión en los dos móviles.
 - **Fotogramas por segundo con el juego a la vista.** El tiempo de dibujo ya está medido en el PC de Diego, pero con la ventana oculta el navegador limita los fotogramas. En Ajustes, «Mostrar FPS» enseña los fotogramas por segundo y la resolución.
 - **Mando.** Se ha probado con uno simulado: andar, disparar, menús y elegir sitio en «Último en pie». Falta uno físico.
 - **Voces.** Un programa de reconocer voz entiende bien el 98 %, después de volver a grabar las peores. Falta que alguien las oiga y diga si alguna suena rara.
