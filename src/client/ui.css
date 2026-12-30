@@ -257,3 +257,5 @@ h1{font:400 clamp(44px,min(9.5vw,15vh),118px)/.86 'Rubik Dirt',Impact,sans-serif
 /* listas largas del manual en pantallas bajas: dos columnas para no encoger la letra */
 @media(max-height:520px){.ls.dosc{display:grid;grid-template-columns:1fr 1fr;column-gap:.4em}.ls.dosc .ln{text-align:left;line-height:1.05;gap:.35em;padding:.1em .15em}.ls.dosc .ln em{display:none}}
 #ui input.mal{border-color:#ff6a4a;box-shadow:0 0 0 2px rgba(255,106,74,.35)}
+/* fotogramas por segundo: a la izquierda del minimapa */
+.fps{position:absolute;right:calc(max(16px,env(safe-area-inset-right)) + clamp(110px,17vh,180px) + 10px);top:max(14px,env(safe-area-inset-top));font-size:12px;line-height:1.2;color:var(--dim);text-shadow:0 1px 3px #000;white-space:nowrap;pointer-events:none}.fps:empty{display:none}.t .fps{right:calc(max(12px,env(safe-area-inset-right)) + clamp(96px,26vh,150px) + 8px);top:max(8px,env(safe-area-inset-top))}
