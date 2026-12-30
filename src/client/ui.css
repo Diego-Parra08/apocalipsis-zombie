@@ -259,3 +259,6 @@ h1{font:400 clamp(44px,min(9.5vw,15vh),118px)/.86 'Rubik Dirt',Impact,sans-serif
 #ui input.mal{border-color:#ff6a4a;box-shadow:0 0 0 2px rgba(255,106,74,.35)}
 /* fotogramas por segundo: a la izquierda del minimapa */
 .fps{position:absolute;right:calc(max(16px,env(safe-area-inset-right)) + clamp(110px,17vh,180px) + 10px);top:max(14px,env(safe-area-inset-top));font-size:12px;line-height:1.2;color:var(--dim);text-shadow:0 1px 3px #000;white-space:nowrap;pointer-events:none}.fps:empty{display:none}.t .fps{right:calc(max(12px,env(safe-area-inset-right)) + clamp(96px,26vh,150px) + 8px);top:max(8px,env(safe-area-inset-top))}
+/* codigo de la sala en el menu de la partida */
+.codp{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;padding:6px 10px;margin:0 0 8px;border-left:3px solid var(--amb);background:rgba(13,12,10,.55)}.codp b{font-size:26px;letter-spacing:.14em;line-height:1}.codp small{flex:1 0 100%;color:var(--dim)}
+.hud:has(.con.on) .subt{bottom:calc(38% - 44px)}@media(max-height:520px){.hud:has(.con.on) .subt{bottom:calc(max(8px,env(safe-area-inset-bottom)) + 136px)}.sala .ficha .row{bottom:-12px}#ui .sala .ficha .row button{min-height:38px;padding:4px 10px;font-size:16px}}@media(max-height:400px){.sala .ficha .row{bottom:-8px}}

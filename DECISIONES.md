@@ -176,3 +176,9 @@ Diego no estaba delante mientras se hacía el juego, así que aquí queda cada e
 - **Partidas viejas de la segunda parte.** Pasan solas a la isla, al principio del primer paso.
 - **Barcos.** Chapa pintada con chorretones de óxido, dibujada por el propio juego, sin texturas nuevas que descargar.
 - **Sonidos del mar, la cascada, la selva y la tos.** Hechos con `tools/sonidos_isla.py` a partir de ruido filtrado, sin grabaciones de nadie.
+
+## 30 de diciembre: entrar en la sala
+
+- **Al entrar se empieza de cero.** El juego recordaba el coche de la partida anterior y metía al jugador en un coche que ya no existía. Ahora cada entrada borra todo lo que quedaba de la anterior.
+- **Cortes de conexión en el coche.** Si se corta la conexión y se vuelve antes de 45 segundos, el jugador vuelve a su mismo asiento, si sigue libre.
+- **Entrar con el código a una partida empezada.** Primero se ve la sala, para elegir personaje, y se pulsa «Entrar en la partida». En «Último en pie» y «Escondite» se espera a la siguiente, porque entrar a mitad no sería justo. El código se ve en el menú del juego.

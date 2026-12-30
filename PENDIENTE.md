@@ -31,5 +31,6 @@ Cosas que no se han podido hacer o comprobar sin Diego.
 - **Sonidos de la isla.** Las olas, la cascada, la selva, el chapoteo y la tos están hechos por ordenador y nadie los ha oído todavía. Si alguno suena raro, se cambia en `tools/sonidos_isla.py`.
 - **Velocidad en la isla.** La selva pide hasta un 17 % más de dibujo que la zona más cargada de la ciudad (antes, un 45 %). En un ordenador flojo el ajuste automático baja la calidad, pero falta medirlo en uno de verdad.
 - **Tiempo para salvar la mochila.** 40, 35 o 30 segundos según la dificultad (`AGUANTA`, en `src/shared/cuerpos.ts`). Si resulta corto o largo, se cambia ahí.
+- **Entrar tarde con el código, en móviles de verdad.** Probado con conexiones simuladas en los cinco modos y con dos navegadores. Falta verlo con vuestros teléfonos.
 - **Escondite con amigos de verdad.** Probado con 4 conexiones y con jugadores del ordenador. Falta ver si 25 segundos para esconderse y 2 para volver a golpear son buenos (`src/shared/escon.ts`).
 - **Saqueadores.** Falta ver jugando si salen demasiado o si aciertan demasiado. La puntería está en `dispara` y el tiempo entre patrullas en `tick`, en `src/shared/saq.ts`.
