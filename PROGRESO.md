@@ -196,6 +196,16 @@ La calidad «Auto» elige sola y baja la resolución si hace falta.
 | Botón de actualizar en el móvil | Hecha | `tools/test/actualiza.mjs`, en tamaño de móvil |
 | Puertas con un toque | Hecha | Las 2904 puertas, con toques de 80, 400 y 900 ms |
 
+## 1 de enero: menús, avisos, reaparición, mochila y vida propia
+
+| Petición | Estado | Cómo se comprobó |
+| --- | --- | --- |
+| Menús sin botones ni textos cortados | Hecha | `tools/test/menus.js`: 436 pantallas en nueve tamaños |
+| Avisos que no tapan | Hecha | En pantalla, con un zombie delante, en ordenador y móvil |
+| Reaparecer dentro del refugio | Hecha | `tools/test/cuerpos.ts`, ciudad e isla, diez a la vez |
+| Mochila de minuto y medio | Hecha | `tools/test/cuerpos.ts` |
+| Ver mi propia vida | Hecha | Barra y número con 115, 60 y 25 de vida |
+
 ## Si se retoma el trabajo
 
 1. `npm install`, `npm run restaurar` y `npm run dev`.

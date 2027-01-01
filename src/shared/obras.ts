@@ -2,7 +2,8 @@
 import { MAPA, type Cost } from './defs'; import { postes, TIRO_REF } from './tirolinas';
 /** c: cajas con las que se choca [x, y, z, medio ancho, medio alto, medio fondo, giro] */
 export interface Obra { id: string; n: string; ico: string; d: string; cost: Cost; p: [number, number, number]; c?: number[][] }
-const Y = .2; export const OBRAS: Obra[] = [
+const Y = .2; /** Donde se reaparece: la sala grande del refugio, igual en la ciudad y en la isla */
+export const REAP: number[][] = [[-252, 150], [-249.5, 152], [-254.5, 152], [-247, 149.5], [-257, 150], [-254.5, 148.7], [-249.5, 148.7], [-252, 153], [-247, 152.5], [-257, 152.5]].map(([x, z]) => [x, .25, z]); export const OBRAS: Obra[] = [
   { id: 'camas', n: 'Dormitorio', ico: 'casa', d: 'Si caes, vuelves con toda la vida y tu mochila aguanta 15 segundos más.', cost: { madera: 24, tela: 14 }, p: [-260.4, Y, 152.6], c: [150, 151.75, 153.5, 155.25].map(z => [-262.6, Y, z, 1, .3, .46, 0]) },
   { id: 'luces', n: 'Luces', ico: 'foco', d: 'Se acabó la oscuridad. Los trepadores ya no se atreven a subir por las paredes.', cost: { metal: 18, piezas: 10 }, p: [-253.8, Y, 156.3] },
   { id: 'enfermeria', n: 'Enfermería', ico: 'medicinas', d: 'Te cura poco a poco dentro del refugio. Cada mañana hay un botiquín para cada uno.', cost: { tela: 16, quimicos: 14, metal: 8 }, p: [-242.2, Y, 148.4], c: [[-242.2, Y, 146.7, .95, .5, .4, 0], [-240.3, Y, 146.7, .35, .7, .3, 0]] },

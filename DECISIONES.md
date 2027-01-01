@@ -208,3 +208,12 @@ Diego no estaba delante mientras se hacía el juego, así que aquí queda cada e
 - **Coches.** El blindaje, el motor y el depósito ya existían. Se han añadido la pala con pinchos, las rejas, las ruedas de campo y los focos, con tres niveles cada uno, y se ven en el coche. Se ponen en el taller de la ciudad o en el garaje del refugio. Las motos solo llevan ruedas, motor y depósito.
 - **Versión del juego en grupo.** Sube a la 7. Quien tenga abierta la página vieja recibe el aviso de cerrarla y abrirla otra vez.
 - **Botón de actualizar en el móvil y en la web.** Al abrir el juego, y al volver a él, se compara lo que se está usando con lo último que hay en el servidor. Si no coincide, sale «Hay una versión nueva» con un botón, igual que en el programa de Windows. Si el juego está descargado, dice cuántos MB va a bajar. Solo sale en la portada, nunca en mitad de una partida.
+
+## 1 de enero: menús, avisos, reaparición, mochila y vida propia
+
+- **Fichas que no se veían enteras.** En las armas, el botón «Equipar» quedaba hasta 28 píxeles por debajo del borde, y en «Dónde hay» se perdía la última fila. Ahora cada ficha encoge la letra lo justo para que quepa todo, botones incluidos (`encaja`, en `src/client/menus.ts`). En pantallas muy bajas, las listas del manual se parten en dos columnas para no dejar la letra diminuta. Con la mochila a rebosar, las casillas se deslizan con el dedo.
+- **Avisos.** Van arriba del todo, en el hueco de la hora, con letra más pequeña. «Noche superada», los logros, los niveles y los retos ocupan una o dos líneas. Las cartas y los avisos de jefe, con zombies encima, solo enseñan el título, y el resto sale cuando pasa el peligro.
+- **Avisos rojos.** «Te han mordido» o «¡El motor arde!» no se veían nunca: se ocultaban a la vez que la barra de vida del jefe, porque compartían nombre.
+- **Mi vida.** La barra propia estaba siempre llena por lo mismo: el juego movía la del jefe en su lugar. Ahora baja, se ve «60/115» y parpadea cuando queda poca.
+- **Reaparecer.** En la sala grande del refugio, en diez sitios comprobados uno a uno en la ciudad y en la isla. Si hay algo construido encima o alguien en el sitio, se usa otro. El principio de la partida sigue siendo en la puerta.
+- **Mochila.** Aguanta minuto y medio en las tres dificultades, y el tiempo empieza cuando su dueño reaparece. El dormitorio sigue dando 15 segundos más.
