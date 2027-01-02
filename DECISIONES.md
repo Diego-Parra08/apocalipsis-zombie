@@ -217,3 +217,7 @@ Diego no estaba delante mientras se hacía el juego, así que aquí queda cada e
 - **Mi vida.** La barra propia estaba siempre llena por lo mismo: el juego movía la del jefe en su lugar. Ahora baja, se ve «60/115» y parpadea cuando queda poca.
 - **Reaparecer.** En la sala grande del refugio, en diez sitios comprobados uno a uno en la ciudad y en la isla. Si hay algo construido encima o alguien en el sitio, se usa otro. El principio de la partida sigue siendo en la puerta.
 - **Mochila.** Aguanta minuto y medio en las tres dificultades, y el tiempo empieza cuando su dueño reaparece. El dormitorio sigue dando 15 segundos más.
+
+## 2 de enero: equipar un arma
+
+- **Equipar no parecía hacer nada.** El arma cambiaba de sitio, pero en la mano seguía la de antes, aunque ya estuviera guardada. Ahora la que se equipa pasa a la mano. Si se llevaba un arma de fuego en la mano, sustituye a esa. El botón «Equipar» sale también en la pestaña Mochila.
